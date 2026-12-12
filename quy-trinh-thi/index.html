@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quy trình tổ chức thi thử — Cổng thi tiếng Anh trực tuyến TDU</title>
+<meta name="description" content="Hoạt cảnh 11 bước: một bài thi đi qua hệ thống như thế nào, từ lúc chuẩn bị đề đến khi thí sinh nhận điểm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Quy trình thi thử — tài liệu gửi Trung tâm Ngoại ngữ (12/2026).
+   Ý đồ: cả hệ thống là một mô hình giấy gấp đặt trên tờ giấy thi ô ly.
+   Màu theo logo TDU: xanh mực (#1f2a5e), xanh trời (#4683bb).
+   Đỏ con dấu CHỈ dùng cho việc giáo viên quyết định; vàng dạ quang = AI. */
+:root{
+  --muc:#1f2a5e; --muc-dam:#151d45; --troi:#4683bb; --troi-chu:#2c679f; --troi-nhat:#dbe7f6;
+  --giay:#f3f6fb; --giay-trang:#fbfcfe; --ke:#cdd6e6;
+  --dau:#d42a20; --da-quang:#ffd84d; --la:#16794a;
+  --chu:#1a2147; --chu-phu:#4a5375;
+  --ban:#1a2350;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --tay:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--chu);font-size:17px;line-height:1.6;
+  background-color:var(--giay);
+  background-image:linear-gradient(rgba(70,131,187,.075) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(70,131,187,.075) 1px,transparent 1px);
+  background-size:24px 24px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--troi);outline-offset:2px}
+.an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ================= SÂN KHẤU 3D ================= */
+.san-khau{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;
+  background:var(--ban);color:#fff;isolation:isolate}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.san-khau:not(.da-bat-dau)::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(26,35,80,.94) 0,rgba(26,35,80,.78) 30%,rgba(26,35,80,0) 58%)}
+.lop-nhan{position:absolute;inset:0;z-index:3;pointer-events:none}
+
+.thanh-tren{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;
+  padding:14px clamp(16px,3vw,40px);background:linear-gradient(rgba(26,35,80,.92),rgba(26,35,80,0))}
+.thanh-tren img{width:42px;height:42px;border-radius:50%;background:#fff;flex:none}
+.ten-he{font-weight:700;font-size:15px;line-height:1.25}
+.ten-he span{display:block;font-weight:400;font-size:13px;opacity:.78}
+.thanh-tren nav{margin-left:auto;display:flex;gap:2px}
+.thanh-tren nav a{color:#fff;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;opacity:.86}
+.thanh-tren nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+
+/* Màn mở đầu */
+.mo-dau{position:absolute;z-index:4;left:clamp(16px,4.5vw,64px);top:50%;transform:translateY(-56%);
+  width:min(540px,calc(100% - 32px));transition:opacity .5s ease,transform .5s ease}
+.san-khau.da-bat-dau .mo-dau{opacity:0;transform:translate(-24px,-56%);pointer-events:none;visibility:hidden;
+  transition:opacity .4s ease,transform .4s ease,visibility 0s .4s}
+.mo-dau h1{font-size:clamp(34px,4.7vw,60px);line-height:1.06;letter-spacing:-.028em;font-weight:800;margin:0 0 16px;text-wrap:balance}
+.mo-dau .ghi-tay{font-family:var(--tay);font-size:clamp(21px,2vw,25px);color:var(--da-quang);
+  margin:0 0 18px;transform:rotate(-1.2deg);transform-origin:left}
+.mo-dau p{font-size:18px;line-height:1.55;margin:0 0 28px;max-width:42ch;color:rgba(255,255,255,.88)}
+.mo-dau .nut-hang{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Nút */
+.nut{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;
+  padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(255,255,255,.07);
+  color:#fff;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background .15s,border-color .15s}
+.nut:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55)}
+.nut:disabled{opacity:.38;cursor:default}
+.nut.chinh{background:#fff;color:var(--muc);border-color:#fff}
+.nut.chinh:hover{background:#e8eef9}
+.nut svg{width:18px;height:18px;flex:none}
+.nut.vuong{width:46px;padding:0}
+.san-khau .nut:focus-visible,.san-khau .cham:focus-visible,.nhan:focus-visible{outline:3px solid var(--da-quang);outline-offset:2px}
+
+/* Phiếu lời giải thích — kiểu trang vở: lề đỏ, dòng kẻ */
+.phieu{position:absolute;z-index:4;left:clamp(16px,3vw,40px);top:82px;width:min(420px,calc(100% - 32px));
+  max-height:calc(100% - 82px - var(--dk-cao,96px) - 14px);overflow:auto;overscroll-behavior:contain;
+  color:var(--chu);border-radius:4px 10px 10px 4px;padding:20px 24px 22px 40px;
+  background-color:#f8fafd;
+  background-image:linear-gradient(90deg,transparent 22px,rgba(212,42,32,.42) 22px,rgba(212,42,32,.42) 23.5px,transparent 23.5px),
+                   repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,131,187,.13) 27px 28px);
+  box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 26px 60px rgba(4,8,30,.5);
+  transition:opacity .45s ease,transform .45s ease}
+.san-khau:not(.da-bat-dau) .phieu,.san-khau.toan-canh .phieu{opacity:0;transform:translateX(-20px);pointer-events:none;visibility:hidden;
+  transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.phieu .noi-dung{transition:opacity .16s ease}
+.phieu.doi .noi-dung{opacity:0}
+.phieu-dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.pha{font-weight:700;font-size:14px;color:var(--troi-chu)}
+.dem{font-size:14px;color:var(--chu-phu)}
+.dem b{color:var(--muc);font-size:16px}
+.phieu h2{font-size:24px;line-height:1.22;letter-spacing:-.015em;margin:0 0 12px;color:var(--muc);text-wrap:balance}
+.p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 12px}
+.khi{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--chu-phu);margin-left:4px}
+.khi svg{width:16px;height:16px}
+.phieu p{margin:0 0 12px;font-size:16px;line-height:28px}
+.yen{margin:4px 0 0;padding:10px 0 0;border-top:1.5px dashed rgba(31,42,94,.22)}
+.yen-nhan{font-family:var(--tay);font-size:22px;color:var(--la);line-height:1;display:block;margin-bottom:4px}
+.phieu .so-do{font-family:var(--tay);font-size:20px;line-height:1.4;color:var(--muc);margin:2px 0 0;
+  background:linear-gradient(transparent 58%,rgba(255,216,77,.65) 58%);display:inline}
+.doc-tien{position:absolute;left:0;right:0;bottom:0;height:4px;background:transparent}
+.doc-tien i{display:block;height:100%;width:0;background:var(--troi)}
+@keyframes chay-thanh{from{width:0}to{width:100%}}
+.nut-thu{display:none}
+
+/* Thanh điều khiển */
+.dieu-khien{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:22px;
+  padding:16px clamp(16px,3vw,40px) max(16px,env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(26,35,80,0),rgba(26,35,80,.9) 45%)}
+.nut-nhom{display:flex;gap:8px;flex:none}
+.tien-trinh{flex:1;display:flex;gap:clamp(12px,2vw,26px);min-width:0;justify-content:flex-end;flex-wrap:wrap}
+.nhom-pha{display:flex;flex-direction:column;gap:7px}
+.ten-pha{font-size:13px;color:rgba(255,255,255,.72);white-space:nowrap}
+.cham-hang{display:flex;gap:6px}
+.cham{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:transparent;
+  color:#fff;font-weight:600;font-size:13px;cursor:pointer;display:grid;place-items:center;padding:0;
+  transition:background .2s,transform .2s,border-color .2s}
+.cham:hover{border-color:#fff}
+.cham.da-qua{background:rgba(70,131,187,.6);border-color:transparent}
+.cham[aria-current="step"]{background:#fff;color:var(--muc);border-color:#fff;transform:scale(1.14)}
+
+/* Nhãn số trên mô hình */
+.nhan{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;
+  border:0;border-radius:999px;padding:3px;background:#fff;color:var(--muc);font-weight:600;font-size:13px;
+  box-shadow:0 4px 14px rgba(8,12,40,.3);cursor:pointer;white-space:nowrap;will-change:transform}
+.nhan .so{width:24px;height:24px;border-radius:50%;background:var(--muc);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.nhan .ten{display:none;padding-right:8px}
+.san-khau.toan-canh .nhan .ten{display:inline}
+.nhan.dang{background:var(--muc);color:#fff}
+.nhan.dang .so{background:var(--da-quang);color:var(--muc)}
+.san-khau:not(.co-3d) .lop-nhan{display:none}
+
+.goi-y-toan-canh{position:absolute;z-index:4;left:50%;top:84px;transform:translateX(-50%);display:none;
+  background:rgba(255,255,255,.95);color:var(--muc);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;
+  box-shadow:0 8px 24px rgba(8,12,40,.3)}
+.san-khau.toan-canh .goi-y-toan-canh{display:block}
+
+.dang-tai{position:absolute;z-index:4;right:clamp(16px,3vw,40px);top:84px;font-size:14px;color:rgba(255,255,255,.75)}
+
+/* Khi máy không dựng được 3D: vẫn đọc đủ nội dung */
+.thay-the{display:none;position:absolute;inset:0;z-index:1;background:var(--ban)}
+.thay-the::before{content:"";position:absolute;right:5%;top:15%;width:min(50%,720px);height:62%;transform:rotate(-2.5deg);
+  border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.45);background-color:#f3f6fb;
+  background-image:linear-gradient(90deg,transparent 34px,rgba(212,42,32,.45) 34px,rgba(212,42,32,.45) 36px,transparent 36px),
+    linear-gradient(rgba(70,131,187,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(70,131,187,.14) 1px,transparent 1px);
+  background-size:auto,28px 28px,28px 28px}
+.san-khau.khong-3d .thay-the{display:block}
+.san-khau.khong-3d #c3d{display:none}
+.thay-the .so-lon{position:absolute;right:calc(5% + min(25%,360px));top:46%;transform:translate(50%,-50%) rotate(-2.5deg);
+  font-family:var(--tay);font-size:min(40vh,300px);line-height:1;color:rgba(31,42,94,.17)}
+.thay-the .bao{position:absolute;right:clamp(16px,3vw,40px);bottom:calc(var(--dk-cao,96px) + 14px);max-width:320px;font-size:14px;color:rgba(255,255,255,.72);text-align:right}
+
+/* ================= CÁC MỤC BÊN DƯỚI ================= */
+.muc{padding:clamp(56px,8vw,100px) 0}
+.muc+.muc{padding-top:0}
+.khung{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.muc h2{font-size:clamp(28px,3.4vw,40px);line-height:1.14;letter-spacing:-.022em;color:var(--muc);margin:0 0 12px;font-weight:800;max-width:26ch;text-wrap:balance}
+.dan{color:var(--chu-phu);max-width:62ch;margin:0 0 36px;font-size:18px}
+
+.vai{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:13.5px;
+  font-weight:600;white-space:nowrap;border:1.5px solid}
+.vai-tt{color:#1f2a5e;background:#e6ebf7;border-color:#c3cde6}
+.vai-gv{color:#a31d15;background:#fdeceb;border-color:#f1b9b4}
+.vai-gt{color:#3c4670;background:#eef0f6;border-color:#cfd5e5}
+.vai-ts{color:#1f5d93;background:#e3effa;border-color:#b5d0ec}
+.vai-ht{color:#11683f;background:#e5f4ec;border-color:#b3dcc6}
+.vai-ai{color:#6b5200;background:#fff4c2;border-color:#f0d873}
+.vai-dp{color:#5a3d82;background:#f1ecf8;border-color:#d6c8ea}
+.vai-kt{color:#7a4a12;background:#fbefe2;border-color:#ecd0ad}
+.vai-hd{color:#0d5e66;background:#e2f3f4;border-color:#a9d8dc}
+
+/* Bảng 11 bước theo 4 chặng */
+.bang{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cot-pha h3{font-size:16px;font-weight:700;color:var(--muc);margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--muc)}
+.cot-pha ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.the-buoc{width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:3px 12px;padding:14px;
+  border:1px solid #d3dbea;border-radius:4px 10px 10px 4px;background:#fff;cursor:pointer;color:inherit;font-size:16px;
+  box-shadow:inset 3px 0 0 rgba(212,42,32,.38)}
+.the-buoc:hover{border-color:var(--troi);background:#fbfdff}
+.the-buoc .so{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--muc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.the-buoc .tieu{font-weight:700;line-height:1.3}
+.the-buoc .khi-ngan{font-size:14px;color:var(--chu-phu);line-height:1.4}
+
+/* Lịch thi thử */
+.quy-mo{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 30px;font-size:16px}
+.quy-mo div{display:flex;flex-direction:column}
+.quy-mo b{font-size:22px;color:var(--muc);line-height:1.2}
+.quy-mo span{color:var(--chu-phu);font-size:14.5px}
+.lich{list-style:none;margin:0;padding:0;border-top:2px solid var(--muc)}
+.lich>li{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--ke)}
+.lich-khi{font-weight:800;color:var(--muc);font-size:18px;line-height:1.3}
+.lich-khi span{display:block;font-weight:500;color:var(--chu-phu);font-size:14.5px;margin-top:2px}
+.lich-viec p{margin:0 0 10px;display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:baseline}
+.lich-viec p:last-child{margin-bottom:0}
+.lich-viec .vai{justify-self:start}
+
+/* Cam kết */
+.cam-ket{border-top:2px solid var(--muc)}
+.cam-ket>div{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--ke)}
+.cam-ket h3{font-size:22px;margin:0;color:var(--muc);line-height:1.25;letter-spacing:-.01em}
+.cam-ket p{margin:0 0 8px;max-width:64ch}
+.kiem-chung{font-family:var(--tay);font-size:21px;color:var(--la);line-height:1.35}
+.kiem-chung::before{content:"✓ "}
+
+/* Vai trò */
+.cuon{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bang-vai{width:100%;border-collapse:collapse;font-size:16px;min-width:760px;background:rgba(255,255,255,.6)}
+.bang-vai th,.bang-vai td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--ke)}
+.bang-vai thead th{font-size:14.5px;color:var(--chu-phu);font-weight:600;border-bottom:2px solid var(--muc)}
+.bang-vai tbody th{white-space:nowrap}
+.bang-vai .so-nguoi{display:block;margin-top:6px;font-size:13.5px;font-weight:500;color:var(--chu-phu)}
+
+/* Hỏi đáp */
+.hoi-dap{border-top:2px solid var(--muc);max-width:860px}
+.hoi-dap details{border-bottom:1px solid var(--ke)}
+.hoi-dap summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 40px 18px 0;list-style:none;position:relative;color:var(--muc)}
+.hoi-dap summary::-webkit-details-marker{display:none}
+.hoi-dap summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:400;color:var(--troi)}
+.hoi-dap details[open] summary::after{content:"–"}
+.hoi-dap details p{margin:0 0 20px;max-width:68ch}
+
+.chan-trang{background:var(--muc);color:rgba(255,255,255,.86);padding:40px 0 48px;font-size:15px}
+.chan-trang .khung{display:flex;gap:18px;align-items:flex-start}
+.chan-trang img{width:52px;height:52px;border-radius:50%;background:#fff;flex:none}
+.chan-trang p{margin:0 0 6px;max-width:72ch}
+.chan-trang b{color:#fff}
+
+/* Hướng dẫn chi tiết (sinh từ huong_dan_to_chuc_thi_thu.md bằng gop_huong_dan.py) */
+.pham-vi{max-width:72ch;margin:0 0 18px;padding:12px 16px;background:#fff8dc;border-left:4px solid var(--da-quang);font-size:15.5px}
+.hd-cong-cu{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.nut-hd{border:1.5px solid var(--muc);background:#fff;color:var(--muc);font-weight:600;font-size:15px;border-radius:999px;padding:8px 18px;cursor:pointer}
+.nut-hd:hover{background:var(--troi-nhat)}
+.muc-luc{columns:2 300px;column-gap:32px;margin:0 0 26px;padding-left:0;list-style:none;font-size:16px}
+.muc-luc li{margin:0 0 6px;break-inside:avoid}
+.muc-luc a{color:var(--troi-chu)}
+.hd-noi-dung{border-top:2px solid var(--muc)}
+.chuong{border-bottom:1px solid var(--ke)}
+.chuong>summary{cursor:pointer;list-style:none;position:relative;padding:18px 44px 18px 0}
+.chuong>summary::-webkit-details-marker{display:none}
+.chuong>summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:30px;color:var(--troi)}
+.chuong[open]>summary::after{content:"–"}
+.chuong>summary h3{margin:0;font-size:21px;color:var(--muc);line-height:1.3}
+.chuong .than{padding:0 0 26px;max-width:980px}
+.chuong .than h4{font-size:18px;color:var(--muc);margin:24px 0 10px}
+.chuong .than p,.chuong .than li{max-width:76ch}
+.chuong .than ul,.chuong .than ol{padding-left:24px;margin:0 0 14px}
+.chuong .than li{margin:0 0 6px}
+.chuong .than li ul{margin:6px 0 0}
+.chuong .cuon{margin:0 0 16px}
+.bang-hd{width:100%;border-collapse:collapse;font-size:15.5px;min-width:620px;background:rgba(255,255,255,.65)}
+.bang-hd th,.bang-hd td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--ke)}
+.bang-hd thead th{font-size:14px;color:var(--chu-phu);font-weight:600;border-bottom:2px solid var(--muc)}
+.bang-hd td:first-child{font-weight:600;color:var(--muc)}
+.trich{margin:0 0 16px;padding:14px 18px;background:#fff;border-left:4px solid var(--troi);font-size:16px}
+/* ================= MÀN HÌNH NHỎ ================= */
+@media (max-width:1100px){
+  .tien-trinh .ten-pha{font-size:12px}
+  .cham{width:28px;height:28px;font-size:12px}
+}
+@media (max-width:900px){
+  .bang{grid-template-columns:1fr 1fr}
+  .thanh-tren nav{display:none}
+}
+@media (max-width:859px){
+  .san-khau{min-height:560px}
+  .dieu-khien{flex-direction:column-reverse;align-items:stretch;gap:12px;padding-top:10px;background:rgba(21,29,69,.96)}
+  .tien-trinh{justify-content:space-between;gap:8px;flex-wrap:nowrap}
+  .ten-pha{font-size:11.5px}
+  .cham-hang{gap:4px}
+  .cham{width:26px;height:26px;font-size:12px}
+  .cham[aria-current="step"]{transform:scale(1.08)}
+  .nut-nhom{justify-content:space-between}
+  .nut{height:42px;padding:0 14px;font-size:14px}
+  .nut.vuong{width:42px}
+  .phieu{left:0;right:0;top:auto;bottom:var(--dk-cao,120px);width:auto;max-height:min(48%,calc(100% - var(--dk-cao,120px) - 90px));
+    border-radius:14px 14px 0 0;padding:16px 18px 18px 34px;
+    background-image:linear-gradient(90deg,transparent 18px,rgba(212,42,32,.42) 18px,rgba(212,42,32,.42) 19.5px,transparent 19.5px),
+                     repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,131,187,.13) 27px 28px)}
+  .san-khau:not(.da-bat-dau) .phieu,.san-khau.toan-canh .phieu{transform:translateY(24px)}
+  .phieu h2{font-size:20px;margin-bottom:8px}
+  .phieu p{font-size:15.5px;line-height:26px}
+  .nut-thu{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--troi-chu);font-weight:600;font-size:14px;padding:4px 0;cursor:pointer}
+  .phieu.thu-gon .an-khi-gon{display:none}
+  .phieu.thu-gon h2{margin-bottom:0}
+  .mo-dau{top:auto;bottom:calc(var(--dk-cao,120px) + 18px);transform:none}
+  .san-khau.da-bat-dau .mo-dau{transform:translateY(16px)}
+  .san-khau:not(.da-bat-dau)::before{background:linear-gradient(0deg,rgba(26,35,80,.96) 0,rgba(26,35,80,.86) 45%,rgba(26,35,80,0) 75%)}
+  .mo-dau h1{font-size:clamp(30px,8.4vw,40px)}
+  .mo-dau p{font-size:16px;margin-bottom:18px}
+  .lich>li{grid-template-columns:1fr;gap:10px}
+  .cam-ket>div{grid-template-columns:1fr;gap:10px}
+  .thay-the::before{right:5%;left:5%;width:auto;top:12%;height:34%}
+  .thay-the .so-lon{right:50%;top:29%;font-size:22vh}
+  .thay-the .bao{display:none}
+  .goi-y-toan-canh{white-space:nowrap;font-size:13.5px}
+}
+@media (max-width:560px){
+  .bang{grid-template-columns:1fr}
+  .lich-viec p{grid-template-columns:1fr;gap:4px}
+  .ten-he span{display:none}
+}
+@media (max-height:700px) and (min-width:860px){
+  .phieu{top:72px}
+  .phieu h2{font-size:21px}
+  .phieu p{font-size:15px;line-height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .san-khau{display:none}
+  .muc{padding:18pt 0 !important;break-inside:avoid-page}
+  .the-buoc{box-shadow:none;break-inside:avoid}
+  .hoi-dap details{display:block}
+  .hoi-dap details>*{display:block}
+  .chan-trang{background:#fff;color:#333}
+  .chan-trang b{color:#000}
+  .hd-cong-cu,.muc-luc{display:none}
+  .chuong>summary::after{display:none}
+  .bang-hd{min-width:0;font-size:10.5pt}
+  .chuong{break-inside:auto}
+  body.chi-in-hd .muc:not(.huong-dan),body.chi-in-hd .chan-trang,body.chi-in-hd .thanh-tren{display:none}
+}
+</style>
+</head>
+<body>
+
+<section class="san-khau" id="san-khau" aria-label="Hoạt cảnh quy trình thi thử">
+  <canvas id="c3d" aria-hidden="true"></canvas>
+  <div class="thay-the" aria-hidden="true">
+    <div class="so-lon" id="so-lon">1</div>
+    <div class="bao">Máy này chưa hiển thị được mô hình 3D. Nội dung từng bước vẫn đầy đủ trong khung giải thích.</div>
+  </div>
+  <div class="lop-nhan" id="lop-nhan"></div>
+
+  <header class="thanh-tren">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAABgFBMVEWYnKrh4uTjYFpbYYvjnJepq8tWXHW4zeFpbpQ7RGoxOWMvOWfx4t97hZrlHBkaI1U2Q1zghHmQnMEA//9ha309P3ztxrwtNj9SaZLiRDljZnNtlre/0ObWvsrk7LI8hLygnrREUXFPVoI+fbt/f/9gjcI+Qma4wb25xbREf8A+ToI6QV8/h8b9/f0AAAAiLWEiLF1JhLwZJlgoNGRHhcHo6e4lMlzmKSZvd5LT2eSxuMkdK2GQl61MVnfFydU5RGzP1Npkaoy3xNIRHFBDS3Lb4+r+/v5aZIekqbmZo7SFiqZviK1+fn5SWoOMqMdVVVVvlbl4g5mmq8MyO2g6RG1wmcNKU3eYtM8AAFWDiJtKfbOutLs4QmpaZHoeMVtQV3hFTHJ7osdkaovlIxwAAP8eMGLUVlBCSXLYNy92fKFbZIZyeZIAAH9rc5PcJBry1dHbKCQAVVVGTGbzycWIkpzut7KOlKw6RWtVVapZY4fpmJHHzOHa4d3VdXDlNCsAf39ODEhaAAAAgHRSTlMeDv9X/xtV/zNlrWb/L//s////Af8M/wT//zb/Ef8M//+igv8C/zn/Fv9emf//AP7+//79///+//////7////+////////BP//////Av//A////9Oy/47/A////8j//nKR/07/Af//qf//UzQCR////wN2////KJEDZP//////AnubrOcAADlwSURBVHja1X2He9tGti8ttySbvtle7t573y2vSIBmCBgAUVjFJsoS1SKruMcliRNv4njjlP3X3zkDzGBmMACLZN9dfN9mZZsiOb85vdbW3sizefPmTfGHS7XatWt/lZ/bf/3rtXu12iXxkuc3Nzc33sg3q72Bw//tN+kPG7Xfv337YO8koWXP7t7B7bf/8/fZ0X/zt81/egA2f5V9zO8vH+ztUmpb8DQa+F+LEPYH9rNNbIKPRW2b4XD59xkF/GrznxaAjZuf4v/9+bt7L/eo61J2WGLDY8kPpdkPAIFNLPhXxIS6dPed72spCDc3/vkA2HiOp9/47u2XJy6l7M7Z2Ul2XmJ4rBSZDKEGQENPXv6fq3j6T59v/jMB8GCTnf7ywQkct5FSPNIAzU5q224ini4+STdx7exfG0wcWCmzwB9ODi4z6XjzwT8JAOyuLt278wEcHg/LTp+ezk26fW80DJpNp/A042Br5PWjxCUdJAfkDRt/zWrQ3Tv3rjIM/vEB2GB3/+XLXbz6lN/Z2W06aYVB01md+TjNduhNEotRip29BZDEO/f+yD7gHxoARvq/v3Piuuzbu2fs5mnXC9u91YWeXjzciZBlHj5kQgHp6OTgSzj+p5v/sAAggV66tsdYnUs6azIeNFeXfJoDL2II8jejJ9dqF8wJFwfA3/DdDhjpnyHZwhdOWkN/9ZyPP/ASlB6ZhqD0znsXCkHt4m5/494eiC2L0Sue3guc1Qt5nIBhgAoScaV795ATfvkPBMAvn8Pxn8LxCTNsQPbTCzu9ggFqR9Cq7sn3AMHzX/6jAIC3//TEJXZ2RW5reqGn5xi0QLjYqank7iIEF2EZ1C5C7W88fcdlFpyLpD/yV1/T448YGbhoLlMGweb/OAAbyPsnSPVA/HBBk9dx+RIZTPsu0wpoMJ48vQAIzgfAA9D7nz9iFh8enz6JV1/7Ez/BTzpj5tHel+c2jWrnpP7aAW1k5h71mqtv5PHHNNUJtuX+a+2cRFA71/Vfur17hh4ssMASx/d9Z2lhABC4KA4tevvSuYigdh7D5/Ndmno7hO4sKvma3mQSRf3pshAcUZAC+NHWyb3zGEa1cwg/oH48PiW258+lxwb5jR+5Xgwe4A6ZqIQTh543CuaCwLNIwyVAgfTO1eX5YEkA/r62dm/XbaQ2ehTMcfjQS1r5WVudYfpDQBIJvCCyo1EYtqLpanM2R8UtEDzMXdx9CnbRmwTg07WrB9RusDhWMph1eDxZGBGS4zTutPiPXicSdBESMs2AaEXzkMG0i3yAAvgOHOTBmwIAqO3LXXRQwfBxR84MX2YnZK/4kZKQ/2XbzcHwXTLi5+/Y/K+dhMwnU0dupg92v1yODWrLXP/GbRblA+QnlYo/OIryY086/fzWkxy2Ccn+ENvEy+/WnjOA0OwzfQCxs4ONtU/fAAAbz9e+22NGuUtoOOPLgZBr8EsdiVPD9U7yF+2Q7N77hOZw9qK5VeSQEusMTeS9z5dQiIsC8AClH4peEH792VQKZ+UEHggh4FPSyl8CjB9mfyvBsno0v43AiMAmEEa+tzgb1BZl/43bLotzzrx+Lu454feSTvYbbSrR+uqAkCMZCEl0KuyUhOWQDEESAFPayAY3XycAYPs9cplLSqL5zP6wQzkz9zkWsStTAFAGIxJPVhPFJ6JJMiqVC3HUQFHYsPauoop+XQDcXKudUJa/IN6cFAq3HaSGALiyGRYqsU+zm+8Tq8KcCkHbBFG3FAJnh4XNwC58bzEaqC1k+3++y+xv4g7m5U8n6YxXg1ErAgOH8ivuEkkLhMRup8xSBcCfMkFKn5S9KKCpVUSfLmQRzA8ABKAug+2H1x+VSD8nLPKF16FRfxz0ZIG40yH5C3c63fSFlRQgVKbnltndfoQIQFji8iLKoDa/8Q/an9iuW07+w67BtRl2aKALxCYlY/GCbiYbQRi2Z5wfxMUADOAyx9NpEQsyEkwUbl40ACD+DyBfCQpQ6DXtGXSJbbibOLf6QkJ9/afVQedUMMvRLALodBH78QfDMkmBEUlggwUQqC1yfmCwUvYfhOCdjQ3XEnV2OBa2wMLrTFIyCmxh8YDCyAE03XFgE3ZyPymVwCAIAABiP5obgdqc57/0CH1fMP4qVFWLUAMJgLeTC0Sh/0OaDJvNwKMSP8EruZAP/2J4/35mS8Yjo6WQggwIYHD+UW1OBGrznh9qF6yHpFslp5qKgSOEAKFNcQI7DLJ38MPTqHXqKVLTI3QLIYg9k5HVtjJLKfOUm0Y/zO8SzCq7J7X51GFtrvPXHrG0FJlhoO8QWpRj4O4NOH0m/W/lhMm7BQpuuUnUanlGadjvaKQ/NWojZ4J5WWKfzEcDtXnv3248JP0Z1o9Dc49vVRLzfUavQahli0KDNe3EQWCmstgi2svbhA7NygCdVfvk6jwI1OY7PzwPZfu1TAqbzNlux/4kNB0q+SBZIArY6iSaGRgRu/utYxRGWJpg7c1DA7U59P+/uhj6m+P8q063wCXNo2hccqfTyQIhUZBuI53h4G/aRpfEI6y4ZO/SbARmUwDoPwj9WCb5ZjgT0ek0vqBkgZd7VVy4VnwlhgDQwMZ5KQCM6gNQK+Sh6cMcQxawT5LXkhsrEAD8RTf9JGfglNHAQ7CINs4FwM01sH+xvK9v+lYJLfjo7UaZpXiOpzkIIs3GAGZzY6E7ekajBEsxb89ShtUAPF/7njashy6ZGK913CHdQZFULz47HHuWpl/ghqfSRQRGBLBQ4faMQGGt+v7vgf9Trv8D2+roWYEmRDuc5oVnCZte9IMqAHIdOgQlHZrsAQjbNui1ahqoVSrAq7sEY99l9p+fhH3SsVqaOUe6o9eQJvUldoO4etSOWg43QLvBYGBSSTZGi7+rVAW1KgX45z3MPiq5G809G4I5RjpKauxjctpefb0PHA0DyF43Zt5WLg30+0FJ2NitNAcqAPh04w44gK4crC6kJdCVHSZQASzs8tgLVl/3A34/u/BBEjKKG5aqDowPVCvDWoUAvAypf0pIRfgrYDoPLgQqY4ZZesN5vYePB/6OsACa0U5YZQ4ENjMHDirEQK1cAGQCcFQZ8cPr9lptkNKkG4bhnKfo9ZrtYGsYHmZvMwjac9cKYD5wItkdlR7aCGJEkMJ5Wo5ArVQAXN1lAZBqA7g1glvAG4gnFun0Z6ez4OSHd9ez59bdDIDx+nq9vn53K2jOkRDzJ51AEvVu05yPFcoQa/TLBWGtzALceITJf25tlWYkomk35HcxywLqtQ/363DsW+vsvPDTVg4Af7a3ZpcVe6P8fLaJQ1ttRRnajb1Si7BWZgF8T8kZFKPNSH80abfNndDqULm/tZ8enZ2dnT8HoJ7+uZ6BsH84gyEGsfA+d4xueW6P+xQS6JA5ZaW8cwOwufYWq30iM+P/3S0OxQyoDm/9S72eXzQcFv6UsUCP/Utd/AsSwnCOzFOgphNzsO2+4p9hfe2XJWLACMDGFxsnWO1vlK+OcjmeN6/c49cuP1sCgHqdA8B+rNdvDWfVnKCeN5vdgfLXTxCAUmvACMAXawfYvWUQAPFOlCSRFLIKohkH/4HLqO1bdXa79bo4KQfAxyPjP9Q5KdTr41laYfAJEOnUWJGiaiMQA1hvf8fsFNSMDPAlakDiFiy60O6kfT0ilttLfsg8MiPJXt8af8zN1/UMAHHRdc4CfsYSsijgrBWXisR2t+OZqqq7sdaYAlFJ8Aogd35zXgq4dIJlzyQsOtneIJiOwO5pdPnFTvqDEA2CDwykEO/jUTJydPY1JshlQFPjDvzTde5xbpca1k5LA8AfniaNTmSI1EHGDJngwVwAQAwAak7cYgggtb0xBQj2IWcPr8O8ca/oj/l3129JdL66VQpAWxcP9fXt7O3b8C/lEITHkkIKoyQaeQa6RRUNgXJggs15APj7Wo1iAYiry5cwN7niRBig0cicyvG3Mq5eX+9xQtfuGfSdxB3qc8gNDfZPd8vcMf738dEkmWBqdmIM3fiYMGrQtwxMUDP4QHvY9lBggEBGBARw6oLFZtfHOeSkDA9/yb4MQN0AQD3/Rz+XDuwZlomCYewHT6D9MBX8YccyyqIhFFI1GicbX8wG4AvmA0AMpJDfUBBpu1WG3/V9+ab3OYQ6nQsAbuka8m7ONilU6/tBmS1AqXfspPoY3LIS072PRA0BspkAQBYIfYCGFeg5Ti75myFPb5aq/K1cljG539auUwfgUADAKSH7dOc/1jkfgV4wE8EgK0GJQpZ1LpEXP1Db7BMUAbiDKoM8KbrgH0zYN8hs/4CUAXB9ez3XdMzA4fd5V+J1dq/bHIB12QrMNUd7XeKkMmE4GmQKOVhNyn23ETABcR+tfVENABAAmBdQ/K6ZIeHUh8JcdH656vHtEgAOx+vC2Gd3B2LcLwo7MwDZv3HFsS+fH4nAaB0FvFCqVRYbSrkDS9s+1+VgzSABAQDdwvoRQTiD4oDRqbC3PTP5j+uyuafI9N6+bO8bAUhfkF31dZkt2K+EfnVWxqsqL8Hynr2NjSoANtfeAwJ4SMz27QB7VYTisU1SqbmvqbMUiH0nl2nrEkDb0l9nqOB/uBFwN5cj/BXjdlVm0o0rA2nQZ1MIEisAbGxu7BEkgBKJ24QoI88Qj0wgtceF8+tXqtjD24psqPN/25Is5LrKBOvjw/LctEYAbUdPLwMXgCrcKAWA5QHK0kCsgBeK3lNz0OkarmI4rpcAkJEAmMP8kKlw4KwuhwPq3Aw+zKWI4kI65pr8kR4cCge6JQ9OgU4CKgts7LEq+DJCah1hSpai/dkam8yNXPypLCDE+pZ0+hyAbdUX4mhtZy6TAgD4iSajKAinhfoU3VP18Xat3T+XssDNtcsW2kClkiTOynJDp3VqfMGWfGbF7hNULUnIej0HYF3CLsh1YL0QQwCcxqbY61HH1iVA2NFIYMxae79X/OKaTgB20QnQ+BwEAS0LFQ7ZRa4Xn3EvPyt3egUAd28pAPhmHShQ2vbN+XONc6dJp1UgAXBydy+VUMBNDAOABNiZFZWN8rKnYq3ouun4uSY8XK8Lc69e3xFHrXMABF/4WWxIUZBMR5RcUHes0j9kDKdFawgE4WVZCigUsIdRgNnJ3bZdnvxxtgyHr+cq31cuUwCQR0LqXGNsrZux3C71DKWKuzhyR5NiRAtIAFodTjaMFPDF2ucsDDA7yDco8uCgEoG6dK67/JwMACcndkHgvSyGWDe+0X75/YhQcrNFnzg92glNBjHYAk8lj6Am9QIcYFOyOzMa6xRDxYdPtlQEinKgLoIfGaXnADgyAOvZt75eN1lU5fcvU4KLxcQjEy1DkBy0HGQJflkAALwAHFNRagNU8sQ4j+HB3X0s2zq6i9/jR8GXjAsAcJvJGWtvkFpEkj90aNAFGJw7oiw86ZgihqywAi5ZihDXcgK4bWMtwBK53fY2CqscAX+7IL/ruX2X+8o89OuM6/wvhBl8/ZZBAcqGcDBeL37VaWtMs1aWAbH/ZNLkaOfIEeKayAVe2rWgE3Wy+Pl726m6vuvkf1M3aLBME7YlAH7r5OyeAXAorGMtfojvEEjnB/iKxmgk3Lg+j1fEemQEqqndvIayJnTgU5AAZ2S4+Pn3NfHFaaCuR8DaqznBpxSdAuALN6jOjYCmZgKxP0jnR5+7bhAIgZcXkYU8ZqY5hWdQ9JsbQ7kQ3IPhJFqNmzOYI1m7JYVyxcub42IImJs9h8Lmqd9ystPmKTHhBugiQL5/9LnxTYpigNfReOIoQasQF4Bkqa4FNlko2NUL/j0SjRDA4woBkAu8ej0UCMTjAgPzWL9fAOCW8HlvpYfs/aEoRPPzg5PAranDElUIOnDMu7Y6bb1kAALEn6/9LwUArAeEUKCmA51u4mHAKfYqBEA991lBh/klnjF7yZZs4+YAxLdEnOQ/0t8P1pUwwLpC/862BGu7LDSQGqs/nLpeqLb4MHsYxOAXmhDcBVj0QEiU/WroDsoydcM8qZvqKYHA9XUlzFHPNeGhMHpkANLISSYmtDgI0H9+13dzifn/6tvmLxYxN8CHfgz4yCDWxCDky4VDUOPpcIsUkmFjT9R7N7rm4TiB4smrgum6nOxNX3OYZ0jYEVMh2P4tDx9nmu16biukv1r/g1Cyzl0eN6kr4UO9uypYdTy31TSGkXHoB88U1kQsGP5aNZ2aPBMUuAmM+KOtwDDOxGCrXVcQEP48/v9+L7tDKJUYb29vhxkA++O0diKToluZ08xdZwgBCJa7qwWQjTGyVmcCMzZKWtudBJts38n0QI0bAdBioMWUR7yJ6yjuDfoUMBiUaoCcB2T13F5fl0s/6pxl29uHbb+XE6/Tg+oZECb/fjczFv9FAMB+azwUyej9uh5zMTABpIO73fIJDNCZYxNIlW4IAP6OHAAAqL/SP5biIFAZkBSyZe2iucq+W1vjkJyU71YZFP5WOw8SC+TgB1Ej6u+v6wDUDQbhHww1zGrxHCsZ+bsA4FPggEYhGZDEOunoAPxBN/l5gYNAQEoRpuDMUUjtbEt5BRYjFV7edn1dsbA0ucvfwE2mM3r6oQUyM4draVMImMGFirhCCfZkoEvA9fUCAun/2vJreOEHHGWeQvJAEnFKEDQeZypFVg+KF8IT5U65u555RBDVSttJ0gGNb2FTgM7iVNf+WpNWpo/ryuH5H9q5nhQ0sDVfHX1vS+TVWJ40P792/xyA8ez3PeppORLggTQ8XGPpoMtoHOjus0dUHog1R+lQ50c5hl8/VAVlVZlDUYj9IT/pfi+nfyk8xplNKaepKOkNND0AbZAHkhp8xzorVoQEWpm81s3InMD1ulb2pOt8RCB1ZDSydL55ceXKTz+t/PTTlVcvvtE7CHkmvS7OH29LHpOkIupSGNVMUDjKRQsOtdAlPOFaAKpiWSwsNPQqt+XmaPUIW7fyki5JKolSr5w1wXXRrv+rKyu/+/k+e95///6z+z+vrFz5tWqw7qvnb2+rDnZdsjHrRRLwhThoQdVQh2i5/JBVTbGwSA2Hgt2jWFUdGxq/8071UA+xOu3huh60Vb5dbr1sK7oaTn/j/o2vb8jP/fs3bqx89JUSXf2DFABsK/KmnkOe/t9Y/+5HacEYTPGB08Ns16Dlq5WUwAMgBH6TscABToUwdHtNbTYXdzj9eJx0xqbyV0MOSAKB2y9ybeWLlZ+f3TA+X3/9eOWKEmgbN/Pwj+we1SXGYyVE1wvOUH/UZ4dvTL5lKcJYlfDd1CHiMmCPTQUxCo9s3nenpCDGP9xez8sbFa+gbkrj/Xrl8dfaue8rGKy8kBCIJU1SVxktFzzjQ9PUAvjKHRjoHJwOjVNpxlgzxIQA1s7V2BBvYyyot8NmXNPyLphesC1zpFoMqSHw7srjktvP4fh65Suzx6mp/wzt7UNzzAZaWEO8+kGrpJQAZ22gEKiBCPiSWiYRwFl9MAxmJMu2FHMvz3LCf+XJyi9WZh2fPY9fFdStJmgEFPttZ0ZFvW8udfBx2ghYw38DAH619jbmA87V8OkfmmQBkoJU83zl6xvzPV+vOIXzq/X06U9bFZbFgCv+Ph9fFRSEAH0bDl/LcuKaFRDPMSJP5YTDsSmPNRYK6quV+zfmfd7/LGeDLdXzkd65kixF9f5RRgrOEy2VCpWT74AQgCUWGyeFWEg8q0/A8PFO+27BLxoLq9z56efHj298/WwmE9xHbXAjR2DrFk84yzbw/uG87alBZgEMkx/V1HlaOrpZu7n2OUSItL7/aWvGlED0w4vfIYMgk4S3bm3LNU3OV9+8eLWy8vONZ+Ws8OwGmESvrnzzlaOQ1r9rJLBdmNvda2+Xuf/Q9QsD2ruasx/jWhesna1hWYyl54TDTtIaD8ubd9DHgxjOVkEGSZYBNP+YbundF1dWfr5vYIf7z35e+ejKuwZ28wMwC28JZVtk/ebWuOAQOLxIfdJPLYKOkvbvJTATA0YuIQCXoZScJJoMPf62FXWTqO8ZVUBqlwEERVJk3xY4tKp/8KsrnxUB+OzKr6v6rbayBGKB93ptrEovRIZ85Onm1OtiKMsFi2CgUnWEihAaCmu/AU9Il4HOiEMfeqddGrWeDPT2Fy7sb63f1cnACbbaM1XKn356/H5OBu8//unFzF/xt7aLWt/PU42a4PZa40lmCacTvqZaizOY/3vMEnwHp+ONjb4E/tiySacblIbC6jMFchkZfPT4/Yz4H3/0zVy/4vR01bMvWUVakmTQwUhutBP0jKoLpKBl724AAJcwZV6WE3TCBLti9VjorXruk6Ree9BbAoKVx/eZ7ffN6jLP9a319VuSb7DvaB19bqui9SwAY9iG4ukaNshZVklWHAY3EHencLZ9RTNlvt/WEisVwDZ89tkLI/KO41SbXtvrqmlcX9e+Z/WIlhgHI1I0hC7jagBj1VPch45gQzNUr24sYOsH5q05wWAIXcXhIIiLnOJc+UiXIPFgB+UvPlHkDY3CtO2Nlbx5XUo95kTuz4qMWvQXAMD3zBAuUnDPox3z0Oj2LcXrSz/+rsEudeKjfkL5BilYkNFtjSrppBn2kzN1/xZNsB2i4IF9PF5X4zH1QqZ0xvyaCAG4DQD8G3YXF+sikPlL5qbmwUBBBKbjt73UmbbZPjWabVzC8IQZg14YuenrxR42K0UvaRVzk/HWeh5sr8vF93M+2EgFerCG0RC30GcAzN+xykY3bovIZ+b4bV03nYaIjSD5frl055YpyxZ76QYR8Wq2XomtLmAOeXG+GGjAuhKL2F5ICGF+iO4BANgipUVDfoDmCNKPSxMXGfDZ/RuOn61AKD7Z6XAVhzYjxTW+PltAxzZXdQtM7W8pLLC+kDYeYZL4ZKO2tovhoJEWCyR0Wur7NXPKw7BXkdN8XILxML08y7bFxjDxM87lJBPpSkd8ZYTysuz3UjJA0qHjIgRjSR9dXwSAIbBAI7lU2/jA1nvkYLQjDL7zRlM+uOYvvi4Due4zxGPwMonLN0MZ7pMdyYXpBHzuSDNiM+IFTgUCSH90cauEFxf0ofDDb20tAkCAM2bo1dolVh+sEOSTyIeQ77gfdT+MWgBDoDLI4f8WsUjHVKWYnaZA/PJ52L+TyE8bUWCpoPgF9TflP7BdDsRutQt++PYyAMQZAN8xAJQ3FcLv3XgKMCSahLibjkFYv7tqlmQZzSqkX/gzjoF+SDD/GtpEObZC+Ol/LOk/4MYWTBPugu4vFMVihdG12ucMgLiiFLbXCjU7MGW7Yo1aC/mUf2VLp4LCsaA1gcbAiq5605kisCUW4BTFhEGjAAGv01hID0JYEAC4XLuGANBKmyFQE2uZK3ioew2TTO1xGihSsY4LW0FqW+J0RSEgkBC0ka5ntT4JTCSwiEPiCADwa1QqELWFv5fpf1UwQvlErvVtXZJnRJ3uorP0v7Tz38nvW3qJoAlBXGhTRZJx1BvLRVjzDv1GZ+By7W1qLxYS9gsEAI3rMFhBv7uKP53/YUvduqNYrSnQ9KAIBE8HWj19FhgGAH5R+wVSwCIAXFfau2G4LRqwVs74lpXfmSVfpS1TsaX82fDi/NLzF0ufAnVeAAHspOlJ9be32to0T63aSQ2JRCkAb9OyaUGOeRNUW0l+o9EkS6wcAM7DOecq1G8p/67qCVv5nVwHZFJUvBg9heyrB1Kdad7j74Vb0yBot7wf4rjpBxNfndSO7mDKAkUA/HCSoDlUdFzYuAfeA5VOapJklz0nwZe8xF6AV5hNyW04Vq2gA0A7fNGxi2uPtTJAHLFk/aL2Vw0Av48F92G6Ixkiat2gMBAIABAEQHLVnVs6rwkAuwgA1Lp0hRSoa5aQD6MFXNe1hT+uOv14d9bL2h2NBQYwHRDyJhBOSyanky6AOCxaHcImb6UbYTWKNTpA9oxD2hVXbbARxWdmVixWUGsA/JDgfmff91tjGNccwCBzR5sIAK0TGQByRDietjqwM5TNonGaw64WLrv7L7kECEhDt12tpW9/NsmbQLF4gXNQKBZq88Sol2qBZrcAQKMIAHOG5AU6TivRARB9AX10+oz3I2w4db26AQS7oDKVX7HNwGU7vRGA7IKwcWNLs0xVAPyoSAEvQQjCJ6o55L6WUlYXR0BENMgJQFg4ms0KLi8L70BSYSccwBOOYJ822z/OXtKQdJ9k57DYR9IfQwjxGEKJXj9h7wKBFNJoaCaUwKsvSOBjFQCe7GilNa9NdTbuhKtBqI9SaUOXe0NPBWC/J00mUZlSXFIDT9IP1QyJE0PNEkn3BEruP1eHbGWrN1CULyRnjiZslXWq92yTiIm5LbCt7d7J3ikLQLWjVQMAv6BKp4wzDWN9RGPcUgFoi+nu6vd5yO8Ugxd4EmPkD+uu4WWu4hjgnKPybcUwIQq9TNclBl6zRLd3e11N7/R4rWsG6U5/1WAIXUMW4ArSGSVu3DzV56MrIdN9kYDocxVgKdYK3lc07FWNScZtLYqJg7Rfua/XD7uEyBakLBO4L7etFXJ1I1UrjkoAyHPDbRwL7esUECjIbecS4My2bE0wI+dTrz2zudMmQvoBFnD9dDTLHJ9O4Jeo4jax8GIe0pye6v3zO8pQubjQPUXfrmFy3OKjF9osRjPRZIA6s0zUPJxiH67q+BJqCNw5fhy3Y23EWxCJMIiNq3HUOj74lXa7HeumeNvDJTqqPsS3ybfXFAYLi9BuEGnt9Q5NvUEojwBYYzn7GKoyMVSR6+VtKZLRzwRf8fjN46PTLrPGXLd7eiSxuLNjWzSTg8qmCKe9g7/C7Nzu6c6x6na3bCJ/ZkoPYvStU5wr4/aPBsHwCPxVLejhMwC+hJCYrUWEwFOW6sJjr9Mq2frkavEK/fjNb0+ZEgMN5nJjVJ7FmC6LhN/rxtLExiTT/nZmwrrRUaxIZBu33diyGWGbMlupXeumn486KdZDYtg5U6v9EbM2mrEHAdNWGADhDkYT2lGLa+SgqiwCwDOjO7L9lOZ5wAfJb4yi6xgdSzPp2PXlq0uCvi3iKuK/hJxFckqg3UdNKplHxtmHIkadejV058dCFzGe/GptA7eH6oOTjt0OOXNRm3XKJqtHJPf50/2D6gKsOLXVZD+JuW9wntNmvhIHLqeVt/3bxM7jQZJZBUAGilS2SR49ZSRQPv4XqjxGoaHMJWArg69CYoQaAGz2M6JNSjY/BrkbiKk1Yumh2h+ThsE3RC0Js/3CXErlWbkQh9xwoGTtylSrRqMTpK4c4sIVzn4GDIBLkBpzjYXCsAG55R2V5nInbPN1eiLcux0bScTgBjE7mJz2+DYCsYbKy/S85kRmsr4wPzqIGoRQS3eJ5n9C/G1MjR0sMzZhSsQNNdS92+2h1KBpq1EuobrB9swOxGsGmqgWG0pKQQ40CCnnyL4Oah2XG1KLDj7wkAL2WHrcWhy/iDErZmpUAy72bG5WHxHN5bMlj4lqozpgSBcVeQNLzh1kmAnP9jTW8jAE/Q578Tvs4/c7EAUSzoIE4LrMc3NbMpM0WV6smXeoFqPDnLFVom4mxMpvX00dKOY+NAW7srTpDfsMA+QFQzY72Im6YEsEZXdoYYHEU2YLL7YTA9Z5sTS/4u/EmOJ2zzgtxrb54UFdSXDDuMqHxFbyRwov5FIa9lc3iPtJW/ESolTTFeSYf4oxPbQqDIUuDnPJsEQGTcGGvRAH/QXSx5ORqlrSpDAOoTjivhgpCf9w8+0TqVaB2MaMMM+ScVSPSeMM4uFabqw5fRLRQsE/lEEl0SRKAJ5GcehvE8YFWPQ/WZkcCjLJFg1GsxIs00LpUpsd/8xCACKpCMcQzxImzhm/1kDOpyp8khFEXsS1w9aKoj3V1xyuZltbeNqjEWNPCEKgTtdL/dpZ3xS0EGuFkr6d7z1kdsRgMIs/jiM0gzP3Tswi85itrAb75fCpYOxQCECtQELwgARqZvs00OWuFFxeS653KzA57EKFKQJQKAmlslTRgw7W1XK/ZIyz1KOkarpUPOraRE6JcHIdkuropwBgSKhdnRDgr3SoiLmwoMtOXDHxTCsM9YolQhaWysLwDPzSiVIQg+af/3EroachEns76ZfGKdB610IbO7yJvWHIduWiUAdAF5US33ACPiZKOADF27cl5DnUDryjtYZH2D98wKrFcZS8ZmmNIqiyjnL1UWwcZ8yxg/4OeK1ydFPS2V1iTBRzXjcAoCRZpIoxV4iA3Ptg6cEGeosjU53uKNSTwbHjq84wmytX2wQ10LA1Q6oNDOYX9+nI9p4Xucxzo7ae8BRf1yOWXZELkQEoSalwAkgkuZrHEhkEjA4+jHZ0geDpUwH7g1Wp7q/N6kOwYwRbZhCAkTq4XpcvWqS4C/oV1t1TPVmjEOyQ5GVihbs1yQDbkPxhJoPHM7FyEY2kJsFrtTVWKAx9heTAMPdsh2zKMPTN1dgIJaKPzyh04Htqz9ER80P0q8/MVy5Rm65izeicUCkDFIbhjf3fEskHtvL0umkdUGBrehInikxE4OQJakGYKvcgbZsjeolAITHutbSdcvIVqRn9/L0iYrhPYdzoLKD7TNybtoUKOyVKqU0WDkn/OygUgKiKjzVP5RMBWEj4JTQPp42T6NpUd8pF/eJMMkuJyki1DuRYNGkXC53EnwjXTCGzV9UMq2QLi8b+5ocNSyF+UVbhGgIiWx15HaQDI9Gbkdg+wbZuwESxv7HW2fcovkXlmqygo01bPyZaOZdM7TnPStUMKPaoK5WBf+hmcur4w27yYV5U3mDV1Tl7STLloaQelCIS8u2qYZYOScaZggggRRD8ti8k+5TwWfOsefqRVb1UtTcqzhnsEu6uKok6diciTM2UbVr3jVNawDWBxcqn3s4Qmweklghsj2jG0Fhw5PUjiJKjiAUZy2LDtiVxQDENn9qFpn1buIcMk5P9Vj/pdHurcrvCDsrnrHkahmr9m2WsEuHqHsrei9MZQyI7boqChxXdQmrRM5pGd+0k+uRoGDSdOdaRQRgbIuO8toOccvdFMZJ5hQ2jEfPthQkv8/CcYrOA9TJrn/8VG6itOVNZtSQ4Eth5ZXvFngVXDnraCkMImdxkpe5gq3jhwk1FzSBspSgMZciLBdWoBUtSUT14C0qjwnwFH6OvYoACjtBoFAKjXuAP8eqxSmYcGxeN23khoyq/wbDs8fgFNK0Fy29h9Y8hpCH4icpmhVRbQE7LOocLm7FEQMe2xAgNtASK7dOgm1jTXT8sMbabbkOq5JSMEzlOH7fPv3/REZvGz4hlLsbQCSCMZ8UDXcsSQ1RgjM5tWpio7FtIufLl6bbBUYfaqv4W3NnodBc6ojMHTEfM+LTsgkVRnH/jd3+oljIQgZTH6GD/NFqG2piNSIPxWFOUP7oNU8EC6jM7GlV1tv/XMNzxWpPuEc9fJV1oEPN2wvC4fLPWj8csBGoX+wgK4axRJxlUtwpgMcLvxSAlNkyusF29sDrX1/VEmDKlKgEqXNQf24NvvShvI+OqZdhpCOvApbDLLSzp23aOsQ+L5YdzBIoNT74Xh0nVNDUMweGM9Q15mBqAom43DwqiUx+kAuXGkg2QlUZ0jUEKEOlwdFspe1JMYUvkOEimNL3Q1H3uDD5x5eYq4hZtAIyEQctrNKgokyZn0jA1HKdn4AGn0GSjB89Zdimv9MGOlmKPH1TaeVnc1qa0zB2WQ+j4qvTlkWeY5dn8FsnAFYG1UWnXbzQtGacHg9NgpOTfpYGK4BKD8qpesDopWkN9xgSp/Q9BOmOv5k5eH6e6AxIAaupEUqfENS/WQTKguBOwcisqMMJUtNKvSjN0MBz439JARdCHrHuwsm0gaBSTB0wVph1dblldTAD3TiXL3jK4w5baYCYe0c1VWOjpHyUs729XbgWFHH103As0cZ7gNtF3srGy+VBV27Yq50r3TcPKUQ6y8KQuMnvHHq+1EvXUWryjAEDRc25wpmvZapkEHm4IrZkPZ1CtA5tH9J4nFoWHEft/kwCALbu7OFd5UkUAxsH7Ee5siLT4CUhr+NvOUMRFCp0/ll0EwC5UmovrbdssDq7bZEGrgmihCzuVPZ2z5qpeJG2DDnigD1YuCQoEXgszJf20Uua4UGdBJsd6Qg59EDcPjo5TSWFp1ZFFCiikkU9zvUVRe1Idg+N2WVFEC0ZggR0PZaejWF8xYGMs5Lk2Wvs7TGyQ4sQ06GrrdKxpkKVzh7rRERxr/d9dHicX9jDrVLeqWEDVAiLCchZLsUAsrUAMvOMZTtQASkst9GHoxBsUu+9DNAJcfbQ2iwxKPCfFh2HASj+x+R63cWUinZE+dsYyid7g9DkgsxIjcpcJxyHf9nFK8jAQ0zblnuUoYS4MfOdRiQ/WBcFRHK4OPHCN7aAZFJbX2MjgA5c5HDBToLwQwWcN41LTV76wpi/qSaR7lllAzprxthhhdmTpkDzqbKxIye5/B5oRTRefi0CK5YGF8frcHI4KcaUw2/mOgaEP0dQrq3/l3UO8tEGqAWD5f7UjrgiAVHSkmviQECSyz4XtUm6/TP35I9r/obIuwjItWMAVG+w7B7rZnJHbUbiVMG0/Mn3yMVYE2lRJ/0rBQWCChlL3VVCDhW4DKshnSNSCKeybZEqhWVqIS/tlxboxprAbL4srNlKXsJAfgJWefLscCEPCUitFHvgxYp5qMfqdT+jySF7lW0YB+T/JCeEmJap6SKGVywtNLdwl4w88WDCBGaHnhkVLGwc2mFZ6pUn3T3ycTPlIBZAU9My29VIAlIOcj6EIhBdBGNQgVWQAO78wOz3RliQ3ZVByWu3yP6ERUkHwbnHNDmxdNC1aYssWG4VVa2ErK+CcBJUVR8aWeTj0UX6RVC6Cq0qPQ+WdfaxUpBb7RqNZMRQY49CHNdn62AiL+UGbxlVbMFgQlJ5mWzndHQ/7E6ezaq6orfrGqWWT24//5RKlPbgIQF4e1cgDlF1SGClhzXN+VrVDtIwh6xdmGbGSZWuuYdnaALVqOPPTmIGp98opFYzHLpaMmClAcwXyPIeXpc2UniRqPn87HI3U2VE7XrE4krhPS5etwcJNu1iUOSE7xSE2jlG/GBrdHgomYOXhcut8HhFSO8oa+R0EatEcDwFEBktokDALiMr1U1pwFCM4Fev2cOEiWzWjwTaYmOpiTDTA0nS2JWdAISEk2BkRYMMbWewrST484qkxnBzlZpGyhkT/UMbAqvnzcjGmIE33D/5iv8+cH5o3zx0XJACbp/xF+cpNKBUoVtabmlm6oSn0ga1QtjIFAn36vJgfCuRdN2odhdN2s6eEgp1es30MmbEocd3c0DhN6weVvnTLKP8nfT8zBBuNssLpbN/iRvnW2c21exY2N7Rm0vuImCoLQ6mPXh6Wkn9jfxrPkl7Nppx+O3NV6UDNabB8BSouiKZmff0EB+fA9KyblWt3Gxguac8sNIa5RoZPgYWkWapf9MZbxrntq/MVtD9MDQQiGg7chvG9FC7dIeYoSRODXo2TNBhcwgJYMYXD9SaVo3R9KNaP4qaJM4DGqVwwgj8hcx8vAwB6FyxafMataKDh0LhWu63etJEEUE8R62nV4mXIFAMJYBWrwd4XISk4JMu2GtM5vVOSGzwosbGCtDVdLkHWFP5lWhtI05W/RdbrangYdk2uBla6evvBg+rl61A6jOFR/Rs7oncOFnBbVSQdukSeGgY2RHN1+aftUSFYaJn/09dufGAKX3ZRocxcvo4rl1hjjx4aCj8IuPgjtHrschylyRsXmbcbmlquevExZsci/mBabACKwUgGaRqA9Uc6ZYkO9Ss5tL9qrGewHikq0AxAjWKwWY8O9tKVK06fkO7Mudshtg0g658WKbZ5PIJYpUsMD2TyIR1UvGQW/22Y2V80x42qKppYcTgOEv5O8gLMAABC95hbPCk40kACP0ADb38uKxxPeKprSsgR8cKPYoAs7TjHwKfWLJmWY5MkqFwGTcAQ+IsjtsQV7VScofpXZem0GQBIlr9DiKGRbEr9AKAZzym/PP348RFrJGxYVE0S5YGAFAYGQqsgOKqrLHygzCQKywYAYI8TPCd/LHCAAYC/gxxkmU79K4yAcN3hcrIMTp8Gi+nsURk0KwEe9hbrgcol3zQySAl443u6BDQCgHkyVno3KSrSKF7m9M7g1MZmT9e1550WQtGod71F+lgmUa4GA8P4TNw1Wzy/CYAHa5dOGg1TO2rXW0aZf9sl2YRFW+kLMvUHimJw7AjAUoPhvBaEIyqhncmouGEQk0FXVRuwFAAggctY/NIo2FNNunB/prPD8rjGYmi7ckYSKG2oLEzmJQInxpwIzM0ZFKpTfJb7z1ZrzQMASIoDTGsUuwkDVAVGd+ar0lxJC0UfNc2+KCmOt88eMmEBbtlphcXxjeFrhJBBm7SLPW7UaAKUA4BJAoxjFx2v0J5MTOr41x9V8QDmCpk53yDzjRfCsR6VDTFw45+ZJpI3o8S0cB0+ndZMDFACAASNv8QUYqPoE3iukSavPP6q6ssepzOW6TzjwbJZOq1BNfe/ePbKbInruqON9SAN0ABGAigBALPF2BRsaKg0f62VZ1dmsCjsvcrMANe1bW0KRCYTUwUIBUIlE2iUT3x/Zd65iW6jYdYAFQBAwQBGBuicTcXf/DzP18FioXSig2T+KdOhCO6CCOfRtc7v7lcSneIEN3Cp1OZCAAC/1HZZe6c3s8YRno++vvH4m/THWdF6Vi7m2gVHwMVY2WgwM2C0+i58yLsOLC16dmWOTxzj5Cp0AkvOXwoAhsdYJcGMaM6Vz/B5DHsiVvCHn+balQDxvwE4gx7Uxk/6kz76gsMSX9D0iSvZJz5mn32lenw0C4PdKz1/OQCsaIRxZ7UmfgWLMu7zPTErv159/c+V3z0TS/qe/fyqMpoAXdGsSf7m2uIAgFf0iHVk0XjGogy+KuV3r1bfyOOIT7yx8lX16GBWXLx3qfyQVQCgNYC5dJLMEMmv5vkyF0sEP6cfWa16HNYWQXavljNAJQAYHNllkcgZibhfMxa4v/LGzr/67u+eMQi+mbVCAQn4vQoGqAYgDRJjbKAagZ/SHWGPv3lzFPA1W9L57KNqBxltT/q08vzVALBkGYqRynJEVMmvXqzceP/VGwNg5f79z6789Oz+ijPj/ATyIJ+uLQ/AxqcsNlBtDlx5HxcFOa++fmM88NWNx7ic5tXjGy+qDACcV3MAsvwcAKz9EjeyVvRlMQ7I7uHFZxetBJ0S6Xtl5U+pAfrZT6ulCzQgIwN7VTfWqs8/CwAsJP9Xq2FXIOAI1n/3ItUAVrq2SkyQF++KNUWlU5LYvKJHG1UKYC4AEIE99FfOiHee8wzCuLdIm5Q/6s+Yeb9aOSWK1Wru1WaefzYAqAxxLe85EfgtLj6DDrqZWSIHZp+lF9+Klv2wUVpZeTLH+ecAABGAGKFlaFGf/+nR7nEc7GBdxKRkfRbGjqcwvo/w4bftZffAMvlv2XOdfx4A4G2u7qX9aZNluwAD1v3oY6zXA584ieKYLSALx94TQRawKBxTMmMR3F0uBt1Ki893a9UGwAIAwBtdOklrO6Ml2TIcZNFZlnYd2J3YhyGfAEdr59Tt0EkgjTYRaa1ombICJ5tzB/f/fO2iAEhpALeUkuVuJWu6HJNsgNYYYYhxAImfDtIjT8T6p7w166i/xAeh/Q8+8N589z8vAIjAI5tNsKXB8pIQEnSpHAmidLqAnU506EMEeszbWRqNtpjcsngGiqWAyFzyfyEA4O02oLcQi1+XrHfBB8Jz6W83RyzLwAGIsSQh4LNuxQc4dNHKAkgTI6rWHPp/UQDwDQ9cjOaRpdWhj+XTx2I2bxNHl7R55D6LPk6IVKO1qBB4Qpj/5x7Mf/75AUCT8jYGyUAZRMvVfATElsPMEgDA+lYad8EgvugE3FkIan/CqmmwDmyW/bsUAPiwMKH9cFaNSPkUT3lkF9bBZ+X0MNIjCz5iaagoWB8s0oMeAPvjrG/wf9cerL0eAG6ufbebNckeLWWgULnT3c8BaMPNpXPAfVkINJP5tW6IEqrRaOy+t8j9L0oBn4I6ZGRGlmEDbBkYGwGIMfLmCUtAUH7Snpf8+2wOD7HmVn/LAQBvDsMWGqk+XFQbsANvyeYx4S1YMYiArL5hB20FAcCc9YXQH4qdMA16cGlG/OO8AKB0fbqLk1wBhv5iZmFMzhpyP4qDAEx5+yXvAkdLQNSrz2d0YHWsy7Jul9fmF/9LAoD8VdvDoUBgGNOFCmY+Jq7SgI91K1n2FdtCMiwwlC1mbdLefNePuyca1snns8I/FwEACoJLBxRLipEI4sVkYKQV7mTt2tjIwL3/FreX2fir2dfvwRdxMZO7OPkvCQBS2Zcn2Yobd+QsIgM9LW9LPuYNN0I8Mnbox70fh3QO9zvEbR3QY2Dv3ltbUPwtDwA+f76TrQku7uIqmZwSQpJeMaMdYRn7VN59DSSNe+NtOpqt+2Fdq3t2BlbEoxoLYL4xAGD6xLXdrCVmLj6AWe2TxO4oAQWo3k0BwCK/ptz7OYGM6WAmaeE4fpgthGn8p2vpQIw3RwEgbP4IkgCpAMYbeXMZBT3Yq34UyGrQhp1WzWkEm70Wj7T0cFkxrito0DvfLS79zwsAQ/zLXRzjgQ5ScSXyjLlQqz7sG8KnGyXREvXkDu7De4ixP4rc/+nSx1geAGS5S2AVNVjihLhjf8Gwdwx74Ho9Z5kom4Nz4ljnGdg+V5e//vMBwD639pL5R6gQ6NHyQ9MWI348flp66O69tZzwvxgA1h4A6b0FKyoa2Y4dL379x/dHCZvjDcKP7j3FJpe1/zkAgAig+OzeLpOGGC2yW8HrPT6slQAV6YI71qC7ty+di/ovBAD2DTaunfDWcOinOFeLzAzaj9i+Ppb23b3953NS/wUBwL5FCgGy5UMscgyciz+9E3hZ7wxa4bu3axdx/IsBYO0BQvB0N1u8nq4NvGBWiMfddPQumB3E2r29sbaE4/PaAGAe0trGvb1sqxTbidzduTA6YBP8s01z4PSe3Lt0Uce/OAAYFay9dSefF8foYHpuzehPWZ9RVlTboPTOW3j7Dy7qe18YABkEV2+f0HRtalb0PBktPE9WWjw3mvApkkztAet/h0LnwcV96wsEADUCmqSX70A5NFuRmu3igbm2c5TA6mQ/ODpNMiBT0nc/uHMZ6f7mLy/yK18sABkEtXuPqJgn46ZF0AmsAAh8Z566mHgwitJts6jx0x21Ln10mQ2A3bzgL3zRAMDDxtTVru3tMlnI1uy6WaMkDAyFLbwBLELXXQDYEN2E9X5HrajLGqbEWHYg/Id0d+9pTbz1PzwAa5mCvnTtYBdlYrZCkGbdAGmPKMyRnfRbLQ+fVmsCIyTSc2f/nLagY9MK8P3Btf9eu2DOf90AACs8R17YeO/2o104OmmI+ScQ/KMNU+OstESRT5ek7u6j2+nY1+ebr+mLvi4A8PSpoXbpvdsvTyi7VCIPYEfiVlpnxfgpjDjDc/Ly9nt/TAlq8/V9y9cIQEoIKRbvvXXt/76zSym1pLF4oNhAWcg00EBVB887L7//vJZaOs83X+83fM0AMBC46Np4663vDw72PnBp+mRjA6l43A/27hxcvvwWL2+/ufn6v90bAIANJ7l5U3guGxtXLz99++2379w54M+dt39x7enlq3ldP7x8c+ONfLX/Dz5px2fr45IhAAAAAElFTkSuQmCC" alt="Logo Trường Đại học Thành Đông">
+    <div class="ten-he">Cổng thi tiếng Anh trực tuyến TDU<span>Quy trình tổ chức kỳ thi thử</span></div>
+    <nav aria-label="Các mục của trang">
+      <a href="#cac-buoc">Các bước</a>
+      <a href="#lich">Lịch thi thử</a>
+      <a href="#vai-tro">Nhân sự</a>
+      <a href="#yen-tam">Cam kết</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+      <a href="#huong-dan">Hướng dẫn chi tiết</a>
+    </nav>
+  </header>
+
+  <div class="mo-dau" id="mo-dau">
+    <h1>Một bài thi đi qua hệ thống như thế nào</h1>
+    <div class="ghi-tay">Kỳ thi thử cho một lớp 20–30 thí sinh, tại phòng máy, một ca 90 phút</div>
+    <p>Theo chân một bài thi qua 11 bước, từ lúc ban tổ chức phân công đến khi thí sinh nhận điểm qua email. Xem hết khoảng ba phút.</p>
+    <div class="nut-hang">
+      <button class="nut chinh" id="nut-bat-dau" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        Bắt đầu xem
+      </button>
+      <a class="nut" href="#lich">Xem lịch thi thử</a>
+    </div>
+  </div>
+
+  <article class="phieu" id="phieu" aria-live="polite">
+    <div class="noi-dung">
+      <div class="phieu-dau">
+        <span class="pha" id="p-pha">Trước ngày thi</span>
+        <span class="dem" id="p-dem">Bước <b>1</b>/11</span>
+      </div>
+      <h2 id="p-tieu">Đề thi được soạn sẵn và kiểm tra kỹ</h2>
+      <div class="an-khi-gon">
+        <div class="p-meta"><span id="p-vai"></span>
+          <span class="khi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="p-khi"></span></span>
+        </div>
+        <p id="p-noi"></p>
+        <div class="yen">
+          <span class="yen-nhan">Trung tâm yên tâm vì</span>
+          <p id="p-yen"></p>
+          <p class="so-do" id="p-so" hidden></p>
+        </div>
+      </div>
+    </div>
+    <button class="nut-thu" id="nut-thu" type="button" aria-expanded="true">Thu gọn</button>
+    <div class="doc-tien" aria-hidden="true"><i id="doc-tien"></i></div>
+  </article>
+
+  <div class="goi-y-toan-canh" id="goi-y">Bấm vào một con số trên bản đồ để xem bước đó</div>
+  <div class="dang-tai" id="dang-tai">Đang dựng mô hình 3D…</div>
+
+  <div class="dieu-khien" id="dieu-khien">
+    <div class="nut-nhom">
+      <button class="nut vuong" id="nut-truoc" type="button" aria-label="Bước trước" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="nut" id="nut-chay" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="bieu-tuong-chay"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        <span id="chu-chay">Tự chạy</span>
+      </button>
+      <button class="nut vuong" id="nut-tiep" type="button" aria-label="Bước tiếp theo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="nut" id="nut-toan-canh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z M9 4v13.5 M15 6.5V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        Toàn cảnh
+      </button>
+    </div>
+    <nav class="tien-trinh" id="tien-trinh" aria-label="Chọn bước"></nav>
+  </div>
+</section>
+
+<main>
+  <section class="muc" id="cac-buoc">
+    <div class="khung">
+      <h2>Mười một bước, bốn chặng</h2>
+      <p class="dan">Bấm vào một bước để xem lại hoạt cảnh của bước đó ở đầu trang.</p>
+      <div class="bang" id="bang-buoc"></div>
+    </div>
+  </section>
+
+  <section class="muc" id="lich">
+    <div class="khung">
+      <h2>Lịch tổ chức kỳ thi thử</h2>
+      <p class="dan">Kỳ thi thử dùng đúng quy trình của kỳ thi thật. Khác biệt duy nhất: thầy cô chấm tay bài viết song song để so với điểm AI, làm căn cứ quyết định dùng cho kỳ chính thức. Việc chi tiết của từng người nằm ở phần <a href="#huong-dan">Hướng dẫn chi tiết</a> cuối trang.</p>
+      <div class="quy-mo">
+        <div><b>20–30</b><span>thí sinh, một lớp</span></div>
+        <div><b>1 ca, 90 phút</b><span>làm bài trên máy tính của phòng máy</span></div>
+        <div><b>Máy thi đã khóa</b><span>chỉ mở được trang thi, điện thoại gửi trước giờ thi</span></div>
+        <div><b>2 người tại phòng</b><span>một giám thị và một điều phối viên</span></div>
+      </div>
+      <ol class="lich">
+        <li><div class="lich-khi">Trước 2 tuần</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-tt">Trưởng ban</span><span>Giao việc, chốt quy định và quyết định trước cho các tình huống thường gặp, để ngày thi không cần lãnh đạo ngồi tại chỗ.</span></p>
+            <p><span class="vai vai-hd">Hỗ trợ hệ thống</span><span>Cấp tài khoản, giao bộ cài trình duyệt thi cho kỹ thuật viên, thử tải đúng số thí sinh của kỳ thi.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Trước 1 tuần</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-dp">Điều phối viên</span><span>Nhận danh sách thí sinh từ giáo vụ. Gửi giấy báo thi, quy định phòng thi và thông báo dùng AI chấm bài viết cho thí sinh, phụ huynh.</span></p>
+            <p><span class="vai vai-dp">Điều phối viên</span><span>Chốt đề với tổ chuyên môn, đối chiếu đề trên máy với bản in. Tập huấn chung một buổi cho điều phối viên, kỹ thuật viên, giáo viên duyệt.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Trước 1–3 ngày</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-kt">Kỹ thuật viên</span><span>Cài trình duyệt thi hàng loạt, chặn mạng ngoài, kiểm tra máy hai lần, mỗi phòng thử trọn một bài kể cả phần nghe. Chuẩn bị hai máy dự phòng mỗi phòng.</span></p>
+            <p><span class="vai vai-dp">Điều phối viên</span><span>Tạo ca thi, làm bài thử bằng đáp án chuẩn, phát mã dự thi, in phiếu và xếp theo phòng. Phổ biến 30 phút cho giám thị.</span></p>
+            <p><span class="vai vai-tt">Trưởng ban</span><span>Nghe các nhóm báo sẵn sàng, quyết định thi hay hoãn.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Ngày thi<span>60–30 phút trước giờ</span></div>
+          <div class="lich-viec">
+            <p><span class="vai vai-kt">Kỹ thuật viên</span><span>Mở sẵn trình duyệt thi tới màn nhập mã trên mọi máy, kể cả máy dự phòng.</span></p>
+            <p><span class="vai vai-gt">Giám thị</span><span>Mỗi phòng một người: đối chiếu giấy tờ có ảnh, thu điện thoại và thiết bị cá nhân, đọc quy định phòng thi.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Ngày thi<span>90 phút làm bài</span></div>
+          <div class="lich-viec">
+            <p><span class="vai vai-ts">Thí sinh</span><span>Gõ mã dự thi, làm bài. Hết giờ bài tự nộp. Máy hỏng thì giám thị chuyển sang máy dự phòng, bài vẫn còn nguyên.</span></p>
+            <p><span class="vai vai-gt">Giám thị</span><span>Đi lại quan sát, ghi biên bản mọi việc bất thường.</span></p>
+            <p><span class="vai vai-dp">Điều phối viên</span><span>Một người theo dõi bảng trực thi của mọi phòng: ai chưa vào, ai đang làm, ai đã nộp.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Ngay sau ca</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-ht">Hệ thống</span><span>Thí sinh thấy điểm sơ bộ phần máy chấm ngay khi nộp.</span></p>
+            <p><span class="vai vai-ai">AI chấm viết</span><span>Đề xuất điểm bài viết, thường xong trong ngày.</span></p>
+          </div></li>
+        <li><div class="lich-khi">1–3 ngày sau</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-gv">Giáo viên</span><span>Chấm tay bài viết trên bản in trước, chưa xem điểm AI. Sau đó duyệt từng bài trên hệ thống.</span></p>
+            <p><span class="vai vai-tt">Trưởng ban</span><span>Đồng ý công bố. Điều phối viên gửi thư kết quả.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Trong 30 ngày</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-gv">Giáo viên</span><span>Nhận đơn phúc khảo ngay trên trang giáo viên. Một giáo viên khác người đã duyệt xem lại bài.</span></p>
+          </div></li>
+        <li><div class="lich-khi">Khoảng 1 tuần sau ca</div>
+          <div class="lich-viec">
+            <p><span class="vai vai-hd">Hỗ trợ hệ thống</span><span>Lập báo cáo kỳ thi thử: điểm AI lệch điểm thầy cô bao nhiêu, bao nhiêu bài phải xem kỹ, sự cố đã gặp, góp ý của thí sinh.</span></p>
+            <p><span class="vai vai-tt">Trưởng ban</span><span>Họp tổng kết, quyết định bước tiếp theo.</span></p>
+          </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="muc" id="yen-tam">
+    <div class="khung">
+      <h2>Năm điều trung tâm có thể yên tâm</h2>
+      <p class="dan">Mỗi điều đi kèm việc làm cụ thể và, khi có, con số đã đo trên bản chạy thử.</p>
+      <div class="cam-ket">
+        <div><h3>Không mất bài</h3>
+          <div><p>Bài được lưu liên tục trong suốt giờ thi. Máy hỏng thì giám thị chuyển thí sinh sang máy dự phòng mở sẵn trong phòng, nhập lại mã là bài cũ hiện lại. Hết giờ, hệ thống tự thu bài.</p>
+          <div class="kiem-chung">150 thí sinh vào thi cùng lúc, không mất bài nào.</div></div></div>
+        <div><h3>AI đề xuất, giáo viên quyết định</h3>
+          <div><p>Không điểm nào tới thí sinh khi giáo viên chưa duyệt và Trưởng ban chưa đồng ý công bố. Mỗi lần sửa điểm đều được ghi lại: ai sửa, lúc nào, điểm cũ và điểm mới.</p>
+          <div class="kiem-chung">Trong kỳ thi thử, thầy cô chấm tay trước rồi mới duyệt từng bài.</div></div></div>
+        <div><h3>Chấm đúng, không dễ dãi</h3>
+          <div><p>Máy nhận cách viết đúng (chữ hoa, viết tắt, số viết bằng chữ) nhưng không nhận câu sai. Câu viết lại khác đáp án mẫu do giáo viên quyết từng câu.</p>
+          <div class="kiem-chung">Hơn 400.000 câu sai mô phỏng: không câu nào được chấm đúng.</div></div></div>
+        <div><h3>Chống gian lận nhiều lớp</h3>
+          <div><p>Máy thi bị khóa, chỉ mở được trang thi. Điện thoại và thiết bị cá nhân được gửi trước giờ thi. Giám thị trong mỗi phòng, thí sinh ngồi cạnh nhau không cùng đề, mọi thao tác trong giờ thi đều được ghi nhận.</p>
+          <div class="kiem-chung">Đề đã từng dùng công khai bị chặn khỏi ca thi thật. Thư kết quả không kèm đáp án.</div></div></div>
+        <div><h3>Công bằng và riêng tư</h3>
+          <div><p>AI không biết tên thí sinh. Thí sinh không đồng ý dùng AI thì giáo viên chấm tay, vẫn được thi đầy đủ như mọi người. Dữ liệu được ẩn danh hoặc xóa khi có yêu cầu, theo Luật Bảo vệ dữ liệu cá nhân.</p>
+          <div class="kiem-chung">Phúc khảo một lần bấm, do giáo viên khác người đã duyệt xem lại.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="muc" id="vai-tro">
+    <div class="khung">
+      <h2>Ít người, vì máy làm phần lặp lại</h2>
+      <p class="dan">Kỳ thi 10 phòng (200–300 thí sinh) chỉ cần 13–14 người có mặt ngày thi, khoảng 1,3 người mỗi phòng. Kỳ thi thử một phòng cần 2 người tại phòng. Việc chi tiết, lịch theo giờ và cách xử lý sự cố nằm ở phần <a href="#huong-dan">Hướng dẫn chi tiết</a> cuối trang.</p>
+      <div class="cuon">
+        <table class="bang-vai">
+          <thead><tr><th scope="col">Vai trò</th><th scope="col">Kỳ thi 10 phòng</th><th scope="col">Thi thử 1 phòng</th><th scope="col">Việc chính</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="vai vai-gt">Giám thị</span></th><td>10, mỗi phòng 1<span class="so-nguoi">+1 dự phòng ở hành lang (khuyến nghị)</span></td><td>1</td><td>Đối chiếu giấy tờ, thu điện thoại, coi phòng, chuyển thí sinh sang máy dự phòng khi máy hỏng, ghi biên bản</td></tr>
+            <tr><th scope="row"><span class="vai vai-dp">Điều phối viên</span></th><td>1 cho cả kỳ thi</td><td>1</td><td>Tạo ca, phát mã, theo dõi bảng trực thi cả 10 phòng, cấp lại mã, gửi thư kết quả. Kiêm thư ký</td></tr>
+            <tr><th scope="row"><span class="vai vai-kt">Kỹ thuật viên</span></th><td>1–2, đi vòng các phòng</td><td>Trực gọi</td><td>Cài máy hàng loạt trước ngày thi, xử lý trình duyệt thi và mạng, thoát máy thi đúng cách</td></tr>
+            <tr><th scope="row"><span class="vai vai-gv">Giáo viên duyệt</span></th><td>2–3, sau ngày thi</td><td>2, chấm tay song song</td><td>Duyệt điểm bài viết, quyết câu viết lại, xem lại bài phúc khảo. Có thể chính là các giám thị</td></tr>
+            <tr><th scope="row"><span class="vai vai-tt">Trưởng ban</span></th><td colspan="2">Lãnh đạo hiện có, không trực tại chỗ</td><td>Chốt trước quyết định cho các tình huống thường gặp, đồng ý công bố kết quả</td></tr>
+            <tr><th scope="row"><span class="vai vai-hd">Hỗ trợ hệ thống</span></th><td colspan="2">Trực từ xa</td><td>Chuẩn bị hệ thống, thử tải, tập huấn, trực sự cố, lập báo cáo; không chấm, không sửa điểm</td></tr>
+            <tr><th scope="row"><span class="vai vai-ht">Hệ thống</span> <span class="vai vai-ai">AI</span></th><td colspan="2">Không cần người</td><td>Phát đề, giữ giờ, lưu và thu bài, chấm trắc nghiệm, đề xuất điểm bài viết, tổng hợp điểm, gửi thư</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="muc" id="hoi-dap">
+    <div class="khung">
+      <h2>Câu hỏi thường gặp</h2>
+      <div class="hoi-dap">
+        <details><summary>Thí sinh có phải cài ứng dụng hay tạo tài khoản không?</summary>
+          <p>Không. Thí sinh ngồi vào máy phòng thi đã mở sẵn trang thi, gõ mã dự thi in trên phiếu và email nhận kết quả, kiểm tra đúng họ tên rồi bấm Vào thi.</p></details>
+        <details><summary>Mất mạng hoặc máy hỏng giữa giờ thì sao?</summary>
+          <p>Mất mạng: thí sinh cứ làm tiếp, bài tự gửi lên khi có mạng lại. Máy hỏng: giám thị chuyển thí sinh sang máy dự phòng mở sẵn trong phòng, thí sinh nhập lại mã, bài cũ hiện lại. Đồng hồ không chạy lại từ đầu và không tự cộng thêm giờ; trường hợp mất nhiều thời gian do Trưởng ban quyết định.</p></details>
+        <details><summary>Nếu AI chấm sai thì sao?</summary>
+          <p>AI chỉ đề xuất điểm. Giáo viên đọc bài và đề xuất của AI, sửa điểm nếu cần rồi mới duyệt; chưa duyệt thì chưa có điểm gửi đi. Kỳ thi thử chính là để đo AI lệch thầy cô bao nhiêu, trước khi trung tâm quyết định dùng cho kỳ thật.</p></details>
+        <details><summary>Thí sinh hoặc phụ huynh không muốn bài viết được gửi cho AI?</summary>
+          <p>Thí sinh tự chọn “Không đồng ý” ngay trên trang thi trước khi nhận đề, hoặc báo điều phối viên trước kỳ thi. Khi đó bài viết không được gửi cho AI ở bất kỳ bước nào và giáo viên chấm tay. Thí sinh vẫn được thi và chấm đầy đủ như mọi người.</p></details>
+        <details><summary>Bao lâu thì thí sinh có điểm?</summary>
+          <p>Điểm sơ bộ phần máy chấm (tối đa 8 trên 10) hiện ngay khi nộp bài. Điểm chính thức trên thang 10, gồm cả bài viết, gửi qua email sau khi giáo viên duyệt và Trưởng ban đồng ý công bố; trong kỳ thi thử là 1–3 ngày.</p></details>
+        <details><summary>Cần bao nhiêu người để tổ chức?</summary>
+          <p>Kỳ thi 10 phòng (200–300 thí sinh) cần 13–14 người có mặt ngày thi: 10 giám thị (mỗi phòng một), 1 giám thị dự phòng, 1 điều phối viên, 1–2 kỹ thuật viên. Sau ngày thi, 2–3 giáo viên duyệt bài trong 1–2 ngày, có thể chính là các giám thị. Lãnh đạo không phải trực; nhóm hỗ trợ hệ thống trực từ xa. Kỳ thi thử một phòng chỉ cần 2 người tại phòng.</p></details>
+        <details><summary>Trung tâm cần chuẩn bị thiết bị gì?</summary>
+          <p>Phòng máy đủ máy cho thí sinh cộng hai máy dự phòng mỗi phòng, tai nghe có dây cho mọi máy, mạng ổn định. Kỹ thuật viên cài trình duyệt thi khóa máy theo hướng dẫn của nhóm hỗ trợ hệ thống. Điều phối viên cần một máy tính có mạng, đặt ở chỗ thí sinh không nhìn thấy màn hình.</p></details>
+        <details><summary>Thí sinh có gian lận được không?</summary>
+          <p>Kỳ thi dùng nhiều lớp cùng lúc: máy thi bị khóa, chỉ mở được trang thi; điện thoại và thiết bị cá nhân được gửi trước giờ thi; giám thị trong mỗi phòng; thí sinh ngồi cạnh nhau không cùng đề; mỗi mã dự thi chỉ dùng cho một người và khóa lại sau khi nộp. Không biện pháp đơn lẻ nào chặn được mọi kiểu gian lận, nên người coi thi tại phòng vẫn giữ vai trò chính. Chi tiết cách vận hành chỉ lưu hành trong ban tổ chức.</p></details>
+      </div>
+    </div>
+  </section>
+  <!-- HUONG-DAN:BAT-DAU -->
+  <section class="muc huong-dan" id="huong-dan">
+    <div class="khung">
+      <h2>Hướng dẫn tổ chức thi, bản chi tiết</h2>
+      <p class="dan">Việc cụ thể của từng người, lịch theo ngày và theo giờ, cách xử lý sự cố, cách giữ thông tin, cùng các mẫu in sẵn. Bấm vào từng mục để mở.</p>
+      <p class="pham-vi"><b>Phạm vi lưu hành.</b> <b>Phụ lục A</b> (Quy định phòng thi) được phép phổ biến cho thí sinh. Các phần còn lại <b>chỉ lưu hành trong ban tổ chức</b>.</p>
+      <div class="hd-cong-cu">
+        <button type="button" class="nut-hd" id="hd-mo-het">Mở tất cả</button>
+        <button type="button" class="nut-hd" id="hd-in">In phần hướng dẫn</button>
+      </div>
+      <ul class="muc-luc"><li><a href="#hd-1">1. Hình thức thi và nguyên tắc</a></li><li><a href="#hd-2">2. Nhân sự tối giản</a></li><li><a href="#hd-3">3. Việc của từng vai trò</a></li><li><a href="#hd-4">4. Điều kiện an toàn khi thi 10 phòng cùng lúc</a></li><li><a href="#hd-5">5. Lịch tổng thể (T = ngày thi)</a></li><li><a href="#hd-6">6. Ngày thi theo giờ (giờ thi = H)</a></li><li><a href="#hd-7">7. Xử lý sự cố — ai làm, làm gì</a></li><li><a href="#hd-8">8. Bảo mật thông tin</a></li><li><a href="#hd-pl-a">Phụ lục A — Quy định phòng thi (được phổ biến cho thí sinh)</a></li><li><a href="#hd-pl-b">Phụ lục B — Lời phổ biến đầu giờ (giám thị đọc, khoảng 3 phút)</a></li><li><a href="#hd-pl-c">Phụ lục C — Phiếu kiểm tra máy thi (kỹ thuật viên, mỗi phòng một tờ)</a></li><li><a href="#hd-pl-d">Phụ lục D — Biên bản phòng thi (mẫu)</a></li></ul>
+      <div class="hd-noi-dung">
+<details class="chuong" id="hd-1"><summary><h3>1. Hình thức thi và nguyên tắc</h3></summary><div class="than">
+<div class="cuon"><table class="bang-hd"><tbody><tr><td>Phòng thi</td><td>Phòng máy của trường. Mỗi phòng 20–30 thí sinh</td></tr><tr><td>Cách thi</td><td>Máy chạy <b>trình duyệt thi khóa máy</b>: chỉ mở được trang thi, không mở được trang web hay ứng dụng khác. Điện thoại và thiết bị cá nhân gửi trước giờ thi</td></tr><tr><td>Phần máy làm thay người</td><td>Phát đề, giữ giờ, lưu bài, thu bài; chấm Nghe, Ngôn ngữ, Đọc, Viết lại câu; đề xuất điểm bài viết; tổng hợp điểm; gửi thư kết quả; nhận đơn phúc khảo</td></tr><tr><td>Phần người phải làm</td><td>Đối chiếu danh tính, coi phòng, xử lý sự cố, <b>duyệt điểm bài viết</b>, quyết định khi có vi phạm</td></tr></tbody></table></div>
+<p><b>Bốn nguyên tắc</b></p>
+<ol><li><b>AI chỉ đề xuất, giáo viên quyết định.</b> Không điểm nào tới thí sinh khi giáo viên chưa duyệt.</li><li><b>Mỗi phòng luôn có một người coi thi.</b> Đây là chỗ không cắt được.</li><li><b>Không ai tự ý hủy bài hay cho thi lại.</b> Chỉ Trưởng ban quyết, căn cứ biên bản.</li><li><b>Ai cần biết gì thì chỉ biết đúng phần đó</b> (mục 8).</li></ol>
+</div></details>
+<details class="chuong" id="hd-2"><summary><h3>2. Nhân sự tối giản</h3></summary><div class="than">
+<h4>Kỳ thi 10 phòng (200–300 thí sinh, một ca)</h4>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Vai trò</th><th scope="col">Số người</th><th scope="col">Có mặt ngày thi</th><th scope="col">Ghi chú</th></tr></thead><tbody><tr><td><b>Giám thị</b></td><td><b>10</b> (1 mỗi phòng)</td><td>Tại phòng</td><td>Nên là giáo viên tiếng Anh. Những ngày sau thi, chính họ duyệt bài</td></tr><tr><td><b>Giám thị dự phòng</b></td><td><b>1</b> (khuyến nghị)</td><td>Hành lang</td><td>Thay giám thị khi cần rời phòng; hỗ trợ khâu gửi đồ đầu giờ</td></tr><tr><td><b>Điều phối viên</b></td><td><b>1</b></td><td>Máy điều hành</td><td>Một người lo toàn bộ ca thi trên hệ thống, kiêm thư ký</td></tr><tr><td><b>Kỹ thuật viên</b></td><td><b>1–2</b></td><td>Đi vòng các phòng</td><td>Các phòng cùng một tầng thì 1 người là đủ. Kỳ đầu tiên nên có 2</td></tr><tr><td><b>Giáo viên duyệt bài</b></td><td><b>2–3</b>, làm sau ngày thi</td><td>Không cần</td><td>Có thể là chính các giám thị</td></tr><tr><td><b>Trưởng ban</b></td><td>Lãnh đạo hiện có của Trung tâm</td><td>Không trực</td><td>Nghe máy để quyết các việc lớn</td></tr><tr><td><b>Hỗ trợ hệ thống</b></td><td>Đơn vị phát triển</td><td>Trực từ xa</td><td>Không chấm, không sửa điểm</td></tr></tbody></table></div>
+<p><b>Ngày thi tại chỗ: 13–14 người cho 10 phòng, tức khoảng 1,3 người mỗi phòng.</b> Mức tối thiểu tuyệt đối là 12 người (bỏ giám thị dự phòng, 1 kỹ thuật viên).<br>Sau ngày thi chỉ còn 2–3 giáo viên duyệt bài trong 1–2 ngày.</p>
+<h4>Kỳ thi thử 1 phòng (20–30 thí sinh)</h4>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Vai trò</th><th scope="col">Số người</th><th scope="col">Ghi chú</th></tr></thead><tbody><tr><td>Giám thị</td><td>1</td><td></td></tr><tr><td>Điều phối viên</td><td>1</td><td>Ngồi máy điều hành ở chỗ thí sinh không nhìn thấy màn hình. Kiêm người thứ hai trong phòng</td></tr><tr><td>Kỹ thuật viên</td><td>Trực gọi trong trường</td><td>Không cần ngồi tại phòng</td></tr><tr><td>Giáo viên chấm</td><td>2, làm sau ngày thi</td><td>Chấm tay bài viết song song để so với AI; điều phối viên có thể là một trong hai</td></tr></tbody></table></div>
+<p><b>Thi thử: 2 người tại phòng.</b></p>
+<h4>Vì sao giảm được người</h4>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Việc của kỳ thi giấy</th><th scope="col">Kỳ thi trên hệ thống</th></tr></thead><tbody><tr><td>In sao đề, đóng gói, phát đề, thu đề, đếm bài</td><td>Không còn. Đề nằm trên máy, bài tự nộp, hệ thống tự đếm số bài</td></tr><tr><td>Giám thị thứ hai canh thí sinh xem tài liệu, dùng máy</td><td>Máy khóa chỉ mở trang thi; điện thoại gửi trước giờ thi</td></tr><tr><td>Cán bộ chạy giữa các phòng để nắm tình hình</td><td>Bảng trực thi cho điều phối viên thấy cả 10 phòng: ai chưa vào, đang làm, đã nộp</td></tr><tr><td>Kỹ thuật viên ngồi từng phòng</td><td>Mỗi phòng có <b>máy dự phòng mở sẵn màn nhập mã</b>: máy hỏng thì giám thị tự chuyển thí sinh sang, bài làm hiện lại</td></tr><tr><td>Chấm Nghe, Đọc, trắc nghiệm bằng tay</td><td>Máy chấm ngay khi nộp</td></tr><tr><td>Hai giám khảo chấm mỗi bài viết</td><td>AI đề xuất, một giáo viên duyệt. Bài được hệ thống đánh dấu thì giáo viên đọc kỹ</td></tr><tr><td>Nhập điểm, in bảng, báo điểm</td><td>Hệ thống tổng hợp, xuất Excel, gửi thư cho từng thí sinh</td></tr><tr><td>Thư ký kỳ thi riêng</td><td>Điều phối viên làm trên hệ thống. Danh sách thí sinh do giáo vụ gửi, như việc thường ngày</td></tr></tbody></table></div>
+<h4>Những chỗ không được cắt</h4>
+<ul><li><b>1 giám thị mỗi phòng.</b> Nếu kỳ thi cấp chứng chỉ theo quy chế bắt buộc 2 giám thị mỗi phòng thì làm theo quy chế.</li><li><b>Điều phối viên không kiêm coi phòng</b> trong kỳ 10 phòng, vì họ phải nhìn bảng trực thi suốt ca.</li><li><b>Kỹ thuật viên không kiêm giám thị.</b> Kỹ thuật viên giữ mật khẩu máy thi.</li><li><b>Giáo viên duyệt từng bài</b> trong kỳ thi thử và các kỳ đầu. Chỉ khi báo cáo so sánh AI với giáo viên được Trung tâm chấp nhận mới chuyển sang "duyệt nhanh bài ổn, đọc kỹ bài được đánh dấu". Đây là bước giảm giờ chấm lớn nhất.</li></ul>
+</div></details>
+<details class="chuong" id="hd-3"><summary><h3>3. Việc của từng vai trò</h3></summary><div class="than">
+<h4>Điều phối viên (1 người, có tài khoản giáo viên)</h4>
+<p><b>Trước ngày thi</b></p>
+<ul><li>Nhận danh sách thí sinh từ giáo vụ, gồm họ tên, số báo danh, lớp, email; gửi giấy báo thi kèm <b>Phụ lục A</b> và thông báo dùng AI.</li><li>Chốt đề với tổ chuyên môn, <b>đối chiếu đề trên máy với bản in</b>.</li><li>Trước 2 ngày:<ul><li>tạo ca thi;</li><li><b>làm một bài thử bằng đáp án chuẩn</b>: máy phải chấm đúng tuyệt đối mới mở ca;</li><li>phát mã dự thi, in phiếu, xếp phiếu theo phòng và số máy;</li><li>tạo mã làm thử cho kỹ thuật viên.</li></ul></li><li>Ghi "không dùng AI" cho thí sinh đã báo không đồng ý.</li></ul>
+<p><b>Ngày thi</b></p>
+<ul><li>Ngồi máy điều hành. Mở ca đúng giờ, theo dõi bảng trực thi cả 10 phòng.</li><li>Cấp lại mã khi giám thị báo, sau khi giám thị đã xác minh danh tính.</li><li>Là đầu mối liên lạc của giám thị, kỹ thuật viên, Trưởng ban và hỗ trợ hệ thống.</li><li>Cuối ca: đối chiếu <b>số bài đã nộp với số thí sinh có mặt</b>.</li></ul>
+<p><b>Sau ca thi</b></p>
+<ul><li>Đóng ca khi bảng điểm sạch, chia bài cho giáo viên duyệt.</li><li>Báo Trưởng ban khi đã duyệt xong. Được đồng ý thì xem trước danh sách thư rồi <b>gửi thư kết quả</b>.</li><li>Nhận đơn phúc khảo, giao <b>một giáo viên khác người đã duyệt</b> xem lại.</li></ul>
+<h4>Giám thị (1 người mỗi phòng)</h4>
+<p><b>Trước ngày thi:</b> dự buổi phổ biến 30 phút (đọc Phụ lục A, B, D và mục 7).</p>
+<p><b>Ngày thi</b></p>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Thời điểm</th><th scope="col">Việc</th></tr></thead><tbody><tr><td>Trước giờ thi 40 phút</td><td>Nhận túi hồ sơ phòng từ điều phối viên: phiếu dự thi theo số máy, danh sách, biên bản, giấy nháp, túi đựng đồ</td></tr><tr><td>Trước 30 phút</td><td>Đón thí sinh ở cửa. Đối chiếu <b>giấy tờ có ảnh</b>. <b>Thu điện thoại, đồng hồ thông minh, tai nghe riêng, tài liệu.</b> Thí sinh ngồi đúng máy có đặt sẵn phiếu</td></tr><tr><td>Trước 10 phút</td><td>Đọc <b>lời phổ biến (Phụ lục B)</b></td></tr><tr><td>Khi ca mở</td><td>Thí sinh gõ mã và email. Đi một vòng kiểm tra <b>đúng họ tên</b> trên từng màn hình</td></tr><tr><td>Trong 90 phút</td><td>Đi lại, quan sát từ phía sau. <b>Không giải thích nội dung đề.</b> Máy hỏng: chuyển thí sinh sang <b>máy dự phòng đã mở sẵn</b>, thí sinh gõ lại mã. Việc ngoài khả năng thì gọi kỹ thuật viên. Mọi việc bất thường ghi vào biên bản</td></tr><tr><td>Hết giờ</td><td>Bài tự nộp. Xác nhận <b>từng máy hiện "Đã nộp bài thành công"</b>. Thu phiếu và giấy nháp. Trả đồ cá nhân. Ký biên bản, nộp túi hồ sơ cho điều phối viên</td></tr></tbody></table></div>
+<p><b>Giám thị được giữ</b> một điện thoại công vụ để im lặng, chỉ dùng gọi điều phối viên và kỹ thuật viên.<br><b>Không làm:</b> không cầm mật khẩu máy thi; không tự thoát hay khởi động lại máy thi; không tự hủy bài hay đuổi thí sinh; không đọc to mã dự thi; không chụp màn hình thí sinh.</p>
+<h4>Giám thị dự phòng (1 người, khuyến nghị)</h4>
+<ul><li>Đầu giờ: hỗ trợ khâu đón và gửi đồ ở các phòng đông.</li><li>Trong giờ: đứng hành lang, vào thay khi giám thị phòng nào cần rời phòng, ví dụ thí sinh ốm hay giám thị đi vệ sinh.</li></ul>
+<h4>Kỹ thuật viên (1–2 người)</h4>
+<p><b>Trước ngày thi</b> (làm trong giờ hành chính, như việc thường ngày của phòng máy)</p>
+<ul><li>Nhận từ hỗ trợ hệ thống: bộ cài <b>trình duyệt thi khóa máy</b> (Safe Exam Browser, miễn phí), file cấu hình, danh sách địa chỉ mạng được phép, mật khẩu thoát. <b>Không sao chép những thứ này ra ngoài.</b></li><li>Cài hàng loạt lên các máy bằng công cụ quản lý phòng máy sẵn có, không làm tay từng máy.</li><li>Cấu hình mạng phòng thi chỉ cho vào cổng thi.</li><li>Gỡ hoặc tắt hẳn phần mềm điều khiển từ xa, nhắn tin, chia sẻ màn hình.</li><li>Chuẩn bị <b>2 máy dự phòng mỗi phòng</b> và tai nghe có dây cho mọi máy.</li><li>Kiểm tra theo <b>Phụ lục C</b>: mỗi máy kiểm nhanh, mỗi phòng thử trọn một bài. Kiểm hai lần, trước 3 ngày và trước 1 ngày.</li><li>Giao Trưởng ban một bản mật khẩu thoát trong phong bì niêm phong.</li></ul>
+<p><b>Ngày thi</b></p>
+<ul><li>Trước giờ thi 60 phút: bật máy, mở trình duyệt thi tới màn nhập mã ở mọi máy, kể cả máy dự phòng.</li><li>Trong giờ: đi vòng các phòng, xử lý việc giám thị không tự làm được, như trình duyệt thi báo lỗi, đòi mật khẩu hay mất mạng.</li><li>Sau khi thí sinh rời phòng: <b>thoát trình duyệt thi đúng cách</b> bằng mật khẩu, không tắt ngang.</li></ul>
+<h4>Giáo viên duyệt bài (2–3 người, sau ngày thi)</h4>
+<ul><li>Duyệt bài trên hệ thống:<ul><li>xem bài và đề xuất của AI;</li><li>quyết các câu viết lại khác đáp án mẫu;</li><li>sửa điểm và nhận xét nếu cần.</li></ul></li><li><b>Kỳ thi thử:</b> chấm tay bài viết trên bản in trước, chưa xem điểm AI, rồi mới duyệt.</li><li>Nghi bài không do thí sinh tự làm: <b>không ghi vào nhận xét gửi thí sinh</b>. Báo điều phối viên và Trưởng ban.</li><li>Ước lượng khối lượng: các kỳ đầu duyệt 100%, 2–3 giáo viên xong 250–300 bài trong 1–2 ngày. Khi đã chuyển sang duyệt nhanh bài ổn, phần lớn thời gian dành cho bài được đánh dấu.</li></ul>
+<h4>Trưởng ban (lãnh đạo Trung tâm, không trực tại chỗ)</h4>
+<ul><li><b>Chốt trước bằng văn bản</b> các quyết định cho tình huống thường gặp (bảng ở mục 7). Có văn bản này thì ngày thi không cần lãnh đạo ngồi tại chỗ.</li><li>Ngày thi: nghe máy, quyết các việc ngoài văn bản đã chốt.</li><li>Sau thi: kết luận vi phạm, <b>đồng ý công bố kết quả</b>, họp tổng kết.</li></ul>
+<h4>Hỗ trợ hệ thống (đơn vị phát triển, trực từ xa)</h4>
+<ul><li>Trước thi:<ul><li>chuẩn bị hệ thống, cấp tài khoản giáo viên;</li><li>giao bộ cài máy thi;</li><li>tập huấn điều phối viên, kỹ thuật viên, giáo viên duyệt (một buổi chung khoảng 60 phút);</li><li><b>thử tải</b> (mục 4).</li></ul></li><li>Ngày thi: theo dõi hệ thống, là đầu mối duy nhất về sự cố phía hệ thống.</li><li>Sau thi: theo dõi tới khi mọi thư đã đi. Lập <b>báo cáo kỳ thi</b>: AI so với giáo viên, sự cố, góp ý của thí sinh.</li></ul>
+</div></details>
+<details class="chuong" id="hd-4"><summary><h3>4. Điều kiện an toàn khi thi 10 phòng cùng lúc</h3></summary><div class="than">
+<p>Ít người thì phải chuẩn bị kỹ hơn. Bốn việc dưới đây làm <b>trước</b> kỳ thi, thay cho người đứng trực:</p>
+<ol><li><b>Thử tải đúng quy mô.</b> Hệ thống đã thử 150 thí sinh vào thi cùng lúc. Kỳ 200–300 thí sinh phải được thử tải ở đúng mức đó trước ngày thi, kể cả mạng của trường phát bài nghe cho mọi máy. Chưa thử thì <b>chia hai ca liên tiếp</b>, mỗi ca 5 phòng, dùng mã đề khác nhau. Cách này dùng đúng bộ nhân sự trên nhưng ca thi dài gấp đôi.</li><li><b>Máy dự phòng mở sẵn trong từng phòng.</b> Đây là thứ giúp giám thị tự xử lý phần lớn sự cố máy mà không cần kỹ thuật viên.</li><li><b>Quyết định chốt trước</b> của Trưởng ban cho các tình huống ở mục 7.</li><li><b>Kênh liên lạc nhanh</b>: một nhóm gọi của ban tổ chức gồm giám thị, điều phối viên, kỹ thuật viên, Trưởng ban, hỗ trợ hệ thống. Danh bạ in sẵn trong túi hồ sơ phòng.</li></ol>
+</div></details>
+<details class="chuong" id="hd-5"><summary><h3>5. Lịch tổng thể (T = ngày thi)</h3></summary><div class="than">
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Mốc</th><th scope="col">Việc</th><th scope="col">Ai</th></tr></thead><tbody><tr><td>T − 14</td><td>Trưởng ban giao việc; chốt quy định và các quyết định cho tình huống thường gặp; cấp tài khoản</td><td>Trưởng ban, điều phối viên, hỗ trợ hệ thống</td></tr><tr><td>T − 10</td><td>Kỹ thuật viên nhận bộ cài, cài hàng loạt; hỗ trợ hệ thống chạy <b>thử tải</b></td><td>Kỹ thuật viên, hỗ trợ hệ thống</td></tr><tr><td>T − 7</td><td>Gửi giấy báo thi, quy định phòng thi, thông báo dùng AI; chốt đề, đối chiếu bản in; tập huấn chung</td><td>Điều phối viên, hỗ trợ hệ thống</td></tr><tr><td>T − 3</td><td>Kiểm tra máy lần 1</td><td>Kỹ thuật viên</td></tr><tr><td>T − 2</td><td>Tạo ca, làm bài thử đáp án chuẩn, phát mã, in phiếu theo phòng; phổ biến giám thị 30 phút</td><td>Điều phối viên, giám thị</td></tr><tr><td>T − 1</td><td>Kiểm tra máy lần 2; báo "sẵn sàng" cho Trưởng ban</td><td>Kỹ thuật viên, điều phối viên</td></tr><tr><td><b>T</b></td><td>Ca thi</td><td>Giám thị, điều phối viên, kỹ thuật viên</td></tr><tr><td>T + 1–2</td><td>Duyệt bài (thi thử: chấm tay trước)</td><td>Giáo viên duyệt</td></tr><tr><td>T + 2–3</td><td>Trưởng ban đồng ý → gửi thư kết quả</td><td>Trưởng ban, điều phối viên</td></tr><tr><td>Trong 30 ngày sau khi nhận thư</td><td>Phúc khảo bằng nút trong thư</td><td>Điều phối viên, giáo viên duyệt</td></tr><tr><td>Khoảng T + 7</td><td>Báo cáo, họp tổng kết</td><td>Hỗ trợ hệ thống, Trưởng ban</td></tr></tbody></table></div>
+</div></details>
+<details class="chuong" id="hd-6"><summary><h3>6. Ngày thi theo giờ (giờ thi = H)</h3></summary><div class="than">
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Giờ</th><th scope="col">Kỹ thuật viên</th><th scope="col">Điều phối viên</th><th scope="col">Giám thị</th></tr></thead><tbody><tr><td>H − 60</td><td>Mở trình duyệt thi trên mọi máy, kể cả máy dự phòng</td><td>Đăng nhập máy điều hành, kiểm tra ca sẵn sàng</td><td>—</td></tr><tr><td>H − 40</td><td>Đi vòng kiểm tra lần cuối</td><td>Phát túi hồ sơ phòng</td><td>Nhận túi, kiểm tra phòng và máy dự phòng</td></tr><tr><td>H − 30</td><td>—</td><td>—</td><td>Đón thí sinh, đối chiếu giấy tờ, thu điện thoại, xếp chỗ</td></tr><tr><td>H − 10</td><td>—</td><td>—</td><td>Đọc lời phổ biến</td></tr><tr><td>H</td><td>—</td><td>Mở ca</td><td>Cho thí sinh gõ mã, kiểm tra họ tên</td></tr><tr><td>H → H + 90</td><td>Đi vòng các phòng</td><td>Theo dõi bảng trực thi, nhận báo cáo</td><td>Coi phòng, ghi biên bản</td></tr><tr><td>H + 90</td><td>—</td><td>Đối chiếu số bài nộp</td><td>Xác nhận "đã nộp" từng máy, thu phiếu, trả đồ</td></tr><tr><td>H + 105</td><td>Thoát trình duyệt thi trên mọi máy</td><td>Nhận lại túi hồ sơ</td><td>Ký và nộp biên bản</td></tr></tbody></table></div>
+</div></details>
+<details class="chuong" id="hd-7"><summary><h3>7. Xử lý sự cố — ai làm, làm gì</h3></summary><div class="than">
+<p>Các dòng có dấu ★ là <b>quyết định Trưởng ban chốt trước bằng văn bản</b>, để ngày thi không phải gọi lãnh đạo.</p>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Hiện tượng</th><th scope="col">Ai xử lý</th><th scope="col">Cách xử lý</th></tr></thead><tbody><tr><td>Thí sinh đến muộn ★</td><td>Giám thị</td><td>Đề xuất: muộn quá 15 phút không được vào thi</td></tr><tr><td>Không có tên trong danh sách ★</td><td>Giám thị → điều phối viên</td><td>Đề xuất: không cho thi; ghi biên bản, báo sau</td></tr><tr><td>Màn hình hiện sai họ tên</td><td>Giám thị → điều phối viên</td><td>Thí sinh dừng lại. Điều phối viên hủy mã sai, cấp mã đúng</td></tr><tr><td>Quên hoặc mất phiếu dự thi</td><td>Giám thị → điều phối viên</td><td>Giám thị xác minh giấy tờ; điều phối viên tra mã, báo riêng cho giám thị. Không đọc to</td></tr><tr><td>Máy treo, tắt, hỏng</td><td><b>Giám thị</b></td><td>Chuyển thí sinh sang máy dự phòng đã mở sẵn, thí sinh gõ lại mã, bài làm hiện lại. Ghi giờ và thời gian gián đoạn. Hết máy dự phòng thì gọi kỹ thuật viên</td></tr><tr><td>Gián đoạn do máy hỏng quá 10 phút ★</td><td>Điều phối viên</td><td>Đề xuất: cho thí sinh thi lại ở ca bổ sung bằng mã mới</td></tr><tr><td>Không nghe được bài nghe</td><td>Giám thị</td><td>Kiểm tra tai nghe, âm lượng, nút tải lại trên trang. Vẫn lỗi thì đổi tai nghe, rồi đổi sang máy dự phòng</td></tr><tr><td>Mất mạng một hoặc nhiều phòng</td><td>Kỹ thuật viên + hỗ trợ hệ thống</td><td>Thí sinh <b>cứ làm tiếp</b>, bài không mất</td></tr><tr><td>Mất mạng hoặc mất điện quá 15 phút ★</td><td>Điều phối viên</td><td>Đề xuất: dừng ca, tổ chức thi lại bằng đề khác</td></tr><tr><td>Trình duyệt thi báo lỗi, khóa màn hình, đòi mật khẩu</td><td><b>Chỉ kỹ thuật viên</b></td><td>Giám thị không tự xử lý</td></tr><tr><td>Nghi gian lận</td><td>Giám thị</td><td>Nhắc nhở nếu nhẹ. Ghi biên bản: giờ, máy, hành vi. Giữ vật chứng. <b>Không tự hủy bài</b>; thí sinh làm tiếp. Báo điều phối viên để giáo viên xem kỹ bài đó. Trưởng ban kết luận sau ca</td></tr><tr><td>Thí sinh báo câu hỏi có lỗi</td><td>Giám thị → điều phối viên</td><td>Không giải thích. Ghi số câu và giờ. Điều phối viên xem xét</td></tr><tr><td>Thí sinh gõ sai email</td><td>Thí sinh / điều phối viên</td><td>Sửa ngay ở màn kết quả. Đã rời màn đó thì báo giám thị ghi lại, điều phối viên sửa trước khi gửi thư</td></tr><tr><td>Nộp rồi muốn làm tiếp</td><td>Giám thị</td><td>Không được, đúng quy định đã phổ biến</td></tr></tbody></table></div>
+</div></details>
+<details class="chuong" id="hd-8"><summary><h3>8. Bảo mật thông tin</h3></summary><div class="than">
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Mức</th><th scope="col">Gồm</th><th scope="col">Ai giữ</th></tr></thead><tbody><tr><td><b>Công khai</b></td><td>Quy định phòng thi (Phụ lục A), lịch thi, hướng dẫn thí sinh, thông báo dùng AI</td><td>Mọi người</td></tr><tr><td><b>Nội bộ</b></td><td>Danh sách thí sinh, sơ đồ, phân công, biên bản, bảng điểm</td><td>Ban tổ chức, theo phần việc</td></tr><tr><td><b>Mật</b></td><td>Đề thi; mã dự thi trước giờ thi; tài khoản giáo viên; mật khẩu và file cấu hình máy thi; tài liệu kỹ thuật của hệ thống; cách hệ thống ghi nhận và đánh dấu bất thường</td><td>Chỉ người phụ trách trực tiếp</td></tr></tbody></table></div>
+<ul><li>Không gửi mã dự thi hay ảnh phiếu dự thi qua nhóm chat hoặc email. Phiếu nằm trong túi hồ sơ phòng và được thu lại cuối giờ.</li><li>Màn hình máy điều hành đặt ở chỗ thí sinh không nhìn thấy, không chiếu lên màn lớn. Đăng xuất khi rời máy.</li><li>Không chụp ảnh hay quay màn hình trang giáo viên và máy thi.</li><li>Thí sinh hỏi "hệ thống phát hiện được gì": chỉ trả lời <b>"mọi thao tác trong giờ thi đều được ghi nhận và mọi bài đều được giáo viên xem xét"</b>.</li><li>Sự cố kỹ thuật chỉ trao đổi trong nhóm gọi của ban tổ chức.</li><li>Sau kỳ thi: thu hồi phiếu, xóa file danh sách và bảng điểm tải về máy cá nhân khi hết dùng, đổi mật khẩu thoát máy thi.</li><li>Dữ liệu cá nhân xử lý theo Luật Bảo vệ dữ liệu cá nhân. Yêu cầu xóa hoặc ẩn danh gửi điều phối viên, chuyển hỗ trợ hệ thống thực hiện.</li></ul>
+</div></details>
+<details class="chuong" id="hd-pl-a"><summary><h3>Phụ lục A — Quy định phòng thi (được phổ biến cho thí sinh)</h3></summary><div class="than">
+<ol><li>Có mặt <b>trước giờ thi 30 phút</b>, mang <b>giấy tờ tùy thân có ảnh</b>.</li><li><b>Không mang vào chỗ ngồi</b>: điện thoại, đồng hồ thông minh, tai nghe riêng, tài liệu, giấy riêng. Gửi đồ theo hướng dẫn của giám thị. Giấy nháp do ban tổ chức phát và thu lại.</li><li>Ngồi <b>đúng máy có đặt phiếu dự thi của mình</b>. Không tự ý tắt máy, khởi động lại máy hay thoát khỏi trang thi.</li><li><b>Giữ kín mã dự thi.</b> Vào thi xong, kiểm tra màn hình hiện <b>đúng họ tên của mình</b>; sai thì giơ tay báo ngay.</li><li>Phần Nghe dùng tai nghe của phòng máy. <b>Mỗi bài nghe tối đa 2 lần.</b></li><li>Không trao đổi, không nhìn bài người khác. Có thắc mắc thì giơ tay; giám thị không giải thích nội dung đề.</li><li><b>Mọi thao tác trong giờ thi đều được ghi nhận.</b> Bài có dấu hiệu bất thường được giáo viên xem xét; vi phạm xử lý theo quy chế của Trung tâm.</li><li>Hết giờ, bài <b>tự nộp</b>. Nộp rồi không làm tiếp được. Nộp xong, kiểm tra lại email ở màn kết quả và ngồi tại chỗ chờ giám thị hướng dẫn.</li><li>Màn hình chỉ hiện <b>điểm sơ bộ</b> phần máy chấm. <b>Điểm chính thức gửi qua email sau khi giáo viên duyệt bài.</b> Phúc khảo bằng nút trong thư, trong 30 ngày.</li></ol>
+</div></details>
+<details class="chuong" id="hd-pl-b"><summary><h3>Phụ lục B — Lời phổ biến đầu giờ (giám thị đọc, khoảng 3 phút)</h3></summary><div class="than">
+<blockquote class="trich">Chào các bạn. Hôm nay các bạn làm bài thi tiếng Anh trên máy tính, thời gian 90 phút, gồm bốn phần: Nghe, Ngôn ngữ, Đọc, Viết.<br>Trên bàn có phiếu dự thi với mã 6 ký tự. Khi tôi cho phép, các bạn gõ mã này và email của mình để nhận kết quả, rồi kiểm tra màn hình có đúng họ tên của mình không.<br>Bài làm được lưu liên tục; máy có trục trặc thì giơ tay, các bạn sẽ được chuyển máy và bài làm vẫn còn nguyên.<br>Phần Nghe: đeo tai nghe, mỗi bài nghe tối đa 2 lần.<br>Mọi thao tác trong giờ thi đều được ghi nhận. Không trao đổi, không tự thoát khỏi trang thi.<br>Hết giờ bài tự nộp. Điểm trên màn hình chỉ là điểm sơ bộ; điểm chính thức gửi qua email sau khi giáo viên duyệt.<br>Có câu hỏi nào không? … Chúng ta bắt đầu.</blockquote>
+</div></details>
+<details class="chuong" id="hd-pl-c"><summary><h3>Phụ lục C — Phiếu kiểm tra máy thi (kỹ thuật viên, mỗi phòng một tờ)</h3></summary><div class="than">
+<p><b>Phòng: …… · Số máy thi: …… · Số máy dự phòng: …… (ít nhất 2)</b></p>
+<p>Kiểm nhanh <b>từng máy</b> (đánh dấu số máy đạt, ghi số máy lỗi):</p>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Hạng mục</th><th scope="col">Máy lỗi (ghi số)</th></tr></thead><tbody><tr><td>Trình duyệt thi mở tới màn nhập mã</td><td></td></tr><tr><td>Không mở được trang hay ứng dụng khác</td><td></td></tr><tr><td>Không có phần mềm điều khiển từ xa, nhắn tin chạy</td><td></td></tr><tr><td>Tai nghe có tiếng</td><td></td></tr></tbody></table></div>
+<p>Thử <b>trọn một bài</b> bằng mã làm thử trên 2 máy của phòng (1 máy thường + 1 máy dự phòng):</p>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Máy số</th><th scope="col">Vào bài</th><th scope="col">Nghe được bài nghe</th><th scope="col">Nộp được</th><th scope="col">Thoát đúng bằng mật khẩu</th></tr></thead><tbody><tr><td></td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td></td><td>☐</td><td>☐</td><td>☐</td><td>☐</td></tr></tbody></table></div>
+<p>Lần 1 ngày …/…/…… · lần 2 ngày …/…/…… · Kỹ thuật viên ký: ……………</p>
+</div></details>
+<details class="chuong" id="hd-pl-d"><summary><h3>Phụ lục D — Biên bản phòng thi (mẫu)</h3></summary><div class="than">
+<p>Kỳ thi: …………… · Phòng: …… · Ca: ……, từ …… đến …… · Ngày …/…/……</p>
+<p>Số thí sinh theo danh sách: …… · Có mặt: …… · Vắng: …… (SBD: ……) · Số bài đã nộp (điều phối viên xác nhận): ……</p>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Giờ</th><th scope="col">Máy số / SBD</th><th scope="col">Sự việc</th><th scope="col">Đã xử lý thế nào</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Giám thị: …………… (ký) · Kỹ thuật viên (nếu có xử lý): …………… (ký)</p>
+</div></details>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var cs=[].slice.call(document.querySelectorAll('#huong-dan details.chuong'));
+    var nut=document.getElementById('hd-mo-het');
+    function capNhat(){nut.textContent=cs.every(function(d){return d.open})?'Đóng tất cả':'Mở tất cả'}
+    nut.addEventListener('click',function(){var mo=!cs.every(function(d){return d.open});cs.forEach(function(d){d.open=mo});capNhat()});
+    cs.forEach(function(d){d.addEventListener('toggle',capNhat)});
+    function moTheoDiaChi(e){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.classList.contains('chuong')){d.open=true;d.scrollIntoView({behavior:e?'smooth':'instant'})}}
+    window.addEventListener('hashchange',moTheoDiaChi);
+    window.addEventListener('load',function(){setTimeout(function(){moTheoDiaChi()},400)});
+    document.getElementById('hd-in').addEventListener('click',function(){document.body.classList.add('chi-in-hd');cs.forEach(function(d){d.open=true});window.print()});
+    window.addEventListener('beforeprint',function(){cs.forEach(function(d){d.open=true})});
+    window.addEventListener('afterprint',function(){document.body.classList.remove('chi-in-hd');capNhat()});
+  })();
+  </script>
+  <!-- HUONG-DAN:KET-THUC -->
+</main>
+
+<footer class="chan-trang">
+  <div class="khung">
+    <img src="data:image/png;base64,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" alt="">
+    <div>
+      <p><b>Cổng thi tiếng Anh trực tuyến TDU.</b> Tài liệu giới thiệu quy trình tổ chức kỳ thi thử, gửi Trung tâm Ngoại ngữ, tháng 12/2026. Phần Hướng dẫn chi tiết lưu hành trong ban tổ chức.</p>
+      <p>Các con số là kết quả đo trên bản chạy thử của hệ thống. Điểm số, mã dự thi trong hoạt cảnh chỉ là ví dụ minh họa.</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><p style="padding:16px;background:#fff3c4">Trình duyệt đang tắt JavaScript nên không chạy được hoạt cảnh. Nội dung bên dưới vẫn đọc được đầy đủ.</p></noscript>
+
+<script type="module">
+/* ============================================================
+   DỮ LIỆU — 11 bước, 4 chặng
+   ============================================================ */
+const PHA = ['Trước ngày thi', 'Trong giờ thi', 'Chấm bài', 'Trả kết quả'];
+const VAI = { tt:'Trưởng ban', dp:'Điều phối viên', gv:'Giáo viên', gt:'Giám thị', kt:'Kỹ thuật viên', hd:'Hỗ trợ hệ thống', ts:'Thí sinh', ht:'Hệ thống', ai:'AI chấm viết' };
+const BUOC = [
+  { pha:0, ngan:'Phân công, chuẩn bị đề', tieu:'Phân công nhân sự và chuẩn bị đề thi', vai:['tt','dp','hd'], khi:'Trước ngày thi khoảng 2 tuần',
+    noi:'Trưởng ban tổ chức họp khởi động: chốt ngày giờ, phòng máy và giao việc cho một nhóm gọn: mỗi phòng một giám thị, một điều phối viên cho cả kỳ thi, một đến hai kỹ thuật viên. Đề được sinh từ ngân hàng đề gốc do thầy cô soạn, không có câu nào do máy tự bịa ra. Đề qua kiểm tra tự động, rồi thầy cô đối chiếu với bản in mới đưa vào dùng.',
+    yen:'Đề đã từng dùng công khai bị hệ thống chặn, không thể đưa vào ca thi thật. Mỗi người chỉ nhận đúng thông tin cần cho phần việc của mình.' },
+  { pha:0, ngan:'Khóa máy, phát mã', tieu:'Khóa phòng máy và phát mã dự thi', vai:['kt','dp'], khi:'Trước ngày thi 1–3 ngày',
+    noi:'Kỹ thuật viên cài trình duyệt thi khóa máy lên từng máy: mở lên là vào thẳng trang thi, không mở được trang web hay ứng dụng nào khác; mỗi phòng có hai máy dự phòng mở sẵn. Điều phối viên tạo ca thi, phát cho mỗi thí sinh một mã dự thi 6 ký tự, in phiếu và xếp theo phòng, theo số máy.',
+    yen:'Trước khi mở ca, điều phối viên làm một bài thử bằng đáp án chuẩn; máy phải chấm đúng tuyệt đối. Kỹ thuật viên thử trọn một bài trên máy phòng thi, kể cả phần nghe, hai lần trước ngày thi.' },
+  { pha:1, ngan:'Vào phòng thi', tieu:'Gửi điện thoại, ngồi đúng máy, nhập mã dự thi', vai:['gt','ts'], khi:'Từ 30 phút trước giờ thi',
+    noi:'Giám thị đối chiếu giấy tờ có ảnh, thu điện thoại, đồng hồ thông minh và tai nghe riêng vào túi có tên, thí sinh ngồi đúng máy có đặt sẵn phiếu của mình. Khi ca mở, thí sinh gõ mã dự thi in trên phiếu và email nhận kết quả, kiểm tra đúng họ tên trên màn hình rồi bấm Vào thi.',
+    yen:'Thí sinh ngồi cạnh nhau không cùng đề. Trước khi nhận đề, thí sinh đọc thông báo về việc dùng AI chấm bài viết và tự chọn đồng ý hay không; ai không đồng ý thì giáo viên chấm tay.' },
+  { pha:1, ngan:'Làm bài', tieu:'Làm bài 90 phút trên máy đã khóa', vai:['ts','gt','dp'], khi:'90 phút',
+    noi:'Cả bốn phần Nghe, Ngôn ngữ, Đọc, Viết nằm trên một trang, có bảng câu hỏi để chuyển nhanh và nút tìm câu còn bỏ trống. Phần Nghe phát qua tai nghe có dây của phòng máy, mỗi bài tối đa 2 lần theo quy chế. Đồng hồ đếm ngược thống nhất, không ai cộng thêm giờ được.',
+    yen:'Giám thị coi phòng, điều phối viên nhìn bảng trực thi của cả mười phòng, kỹ thuật viên đi vòng các phòng. Mọi thao tác trong giờ thi đều được ghi nhận để giáo viên xem xét khi cần.' },
+  { pha:1, ngan:'Tự lưu bài', tieu:'Bài tự lưu, máy hỏng cũng không mất', vai:['ht','gt'], khi:'Suốt giờ thi',
+    noi:'Mỗi câu trả lời được lưu liên tục. Mạng chập chờn thí sinh vẫn làm tiếp, có mạng lại thì bài tự gửi lên. Máy hỏng: giám thị chuyển thí sinh sang máy dự phòng đã mở sẵn trong phòng, nhập lại mã là bài cũ hiện lại, đồng hồ vẫn đúng giờ.',
+    yen:'Hết giờ, hệ thống tự thu bài, kể cả khi máy của thí sinh đã tắt.',
+    so:'Đã thử 150 thí sinh vào thi cùng lúc: không mất bài nào.' },
+  { pha:2, ngan:'Chấm trắc nghiệm', tieu:'Nộp bài là có điểm sơ bộ ngay', vai:['ts','ht'], khi:'Vài giây sau khi nộp',
+    noi:'Máy chấm ngay phần trắc nghiệm và điền từ, tối đa 8 trên 10 điểm: Nghe 3, Ngôn ngữ 1, Đọc 3, Viết lại câu 1. Máy hiểu cách viết đúng: chữ hoa hay chữ thường, “37” hay “thirty-seven”, “It’s” hay “It is” đều được tính.',
+    yen:'Câu viết lại khác đáp án mẫu không bị máy cho 0 ngay mà chuyển giáo viên quyết từng câu.',
+    so:'Thử hơn 400.000 câu trả lời sai mô phỏng: không câu nào được chấm đúng.' },
+  { pha:2, ngan:'AI chấm bài viết', tieu:'AI đề xuất điểm bài viết', vai:['ai','ht'], khi:'Ngay sau ca, thường xong trong ngày',
+    noi:'Đoạn văn (2 điểm) được AI chấm theo bốn tiêu chí của thang chấm: hoàn thành yêu cầu, mạch lạc, từ vựng, ngữ pháp. Mỗi lỗi AI nêu đều chỉ đúng chỗ trong bài để giáo viên kiểm tra lại. Kết quả được hệ thống soát lại trước khi tới tay giáo viên.',
+    yen:'AI không biết thí sinh là ai, chỉ nhận đề và bài viết. Bài có dấu hiệu bất thường được đánh dấu để giáo viên đọc kỹ. Điểm của AI chỉ là đề xuất.' },
+  { pha:2, ngan:'Giáo viên duyệt', tieu:'Giáo viên duyệt và quyết định điểm cuối cùng', vai:['gv'], khi:'1–3 ngày sau ca',
+    noi:'Trong kỳ thi thử, thầy cô chấm tay bài viết trên bản in trước, chưa xem điểm AI. Sau đó mở từng bài trên hệ thống: bài viết, đề xuất của AI, các ghi chú cần lưu ý và những câu viết lại đang chờ quyết. Giáo viên sửa điểm, thêm nhận xét rồi bấm Duyệt. Các kỳ sau, khi AI đã được kiểm chứng, giáo viên đọc kỹ bài được đánh dấu và duyệt nhanh bài ổn, giờ chấm giảm mạnh.',
+    yen:'Chưa duyệt thì chưa có điểm nào tới thí sinh. Mỗi lần sửa điểm đều được ghi lại: ai sửa, lúc nào, điểm cũ và điểm mới.' },
+  { pha:3, ngan:'Gửi thư kết quả', tieu:'Trưởng ban đồng ý, giáo viên gửi thư kết quả', vai:['tt','dp','ht'], khi:'Sau khi duyệt xong, vài phút là gửi hết',
+    noi:'Trưởng ban tổ chức đồng ý công bố. Điều phối viên xem trước danh sách thư rồi bấm gửi. Mỗi thí sinh nhận một thư riêng: điểm Nghe, Trắc nghiệm, Viết và tổng điểm trên 10, nhận xét bài viết, các lỗi cần lưu ý được tô đúng chỗ trong bài.',
+    yen:'Thư không kèm đáp án từng câu, nên đề còn dùng lại được. Điểm khớp nhau ở màn hình thí sinh, trang giáo viên, thư và file Excel.' },
+  { pha:3, ngan:'Phúc khảo', tieu:'Phúc khảo chỉ một lần bấm', vai:['ts','gv'], khi:'Trong 30 ngày kể từ khi nhận thư',
+    noi:'Trong thư có nút Yêu cầu phúc khảo. Thí sinh bấm, ghi lý do nếu muốn, và nhận mã đơn. Điều phối viên giao một giáo viên khác người đã duyệt mở lại bài, xem xét và kết luận.',
+    yen:'Nếu điểm được điều chỉnh, thí sinh nhận thư đính chính. Bấm nhiều lần cũng không tạo thêm đơn.' },
+  { pha:3, ngan:'Tổng kết', tieu:'Tổng kết kỳ thi thử', vai:['tt','gv','hd'], khi:'Khoảng 1 tuần sau ca thi',
+    noi:'Đóng ca, xuất bảng điểm Excel, thu biên bản phòng thi và phiếu góp ý của thí sinh. Nhóm hỗ trợ hệ thống lập báo cáo: điểm AI lệch điểm thầy cô chấm tay bao nhiêu, bao nhiêu bài phải xem kỹ, sự cố nào đã xảy ra. Thống kê từng câu (ẩn danh) cho thầy cô biết câu nào quá khó, câu nào quá dễ.',
+    yen:'Báo cáo này là căn cứ để trung tâm quyết định dùng hệ thống cho kỳ thi chính thức. Dữ liệu thí sinh được ẩn danh hoặc xóa khi có yêu cầu, theo Luật Bảo vệ dữ liệu cá nhân.' },
+];
+
+/* ============================================================
+   GIAO DIỆN — chạy được cả khi không có 3D
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+const stage = $('#san-khau');
+const phieu = $('#phieu');
+const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = -1, daBatDau = false, chay = false, hen = null, canh = null;
+const cham = [];
+
+// Thanh chọn bước theo chặng
+PHA.forEach((ten, p) => {
+  const nhom = document.createElement('div');
+  nhom.className = 'nhom-pha';
+  nhom.innerHTML = `<span class="ten-pha">${ten}</span><div class="cham-hang"></div>`;
+  BUOC.forEach((s, i) => {
+    if (s.pha !== p) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cham'; b.textContent = i + 1;
+    b.setAttribute('aria-label', `Bước ${i + 1}: ${s.tieu}`);
+    b.addEventListener('click', () => batDau(i, true));
+    nhom.querySelector('.cham-hang').append(b);
+    cham[i] = b;
+  });
+  $('#tien-trinh').append(nhom);
+});
+
+// Bảng 11 bước bên dưới
+const bang = $('#bang-buoc');
+PHA.forEach((ten, p) => {
+  const cot = document.createElement('div');
+  cot.className = 'cot-pha';
+  cot.innerHTML = `<h3>${ten}</h3><ol></ol>`;
+  BUOC.forEach((s, i) => {
+    if (s.pha !== p) return;
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" class="the-buoc"><span class="so">${i + 1}</span><span class="tieu">${s.tieu}</span><span class="khi-ngan">${s.khi}</span></button>`;
+    li.querySelector('button').addEventListener('click', () => {
+      stage.scrollIntoView({ behavior: giamChuyenDong ? 'auto' : 'smooth' });
+      batDau(i, true);
+    });
+    cot.querySelector('ol').append(li);
+  });
+  bang.append(cot);
+});
+
+function veThe(i) {
+  const s = BUOC[i];
+  $('#p-pha').textContent = PHA[s.pha];
+  $('#p-dem').innerHTML = `Bước <b>${i + 1}</b>/${BUOC.length}`;
+  $('#p-tieu').textContent = s.tieu;
+  $('#p-vai').innerHTML = s.vai.map((v) => `<span class="vai vai-${v}">${VAI[v]}</span>`).join(' ');
+  $('#p-khi').textContent = s.khi;
+  $('#p-noi').textContent = s.noi;
+  $('#p-yen').textContent = s.yen;
+  const so = $('#p-so');
+  so.hidden = !s.so; so.textContent = s.so || '';
+  $('#so-lon').textContent = i + 1;
+}
+let henDoi = null;
+function doiThe(i) {
+  clearTimeout(henDoi);
+  if (giamChuyenDong || !daBatDau) { veThe(i); return; }
+  phieu.classList.add('doi');
+  henDoi = setTimeout(() => { veThe(i); phieu.scrollTop = 0; phieu.classList.remove('doi'); }, 170);
+}
+
+function goTo(i, { tay = false } = {}) {
+  i = Math.max(0, Math.min(BUOC.length - 1, i));
+  if (tay) dungChay();
+  cur = i;
+  stage.classList.remove('toan-canh');
+  cham.forEach((d, k) => {
+    d.classList.toggle('da-qua', k < i);
+    if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+  });
+  $('#nut-truoc').disabled = i === 0;
+  $('#nut-tiep').disabled = i === BUOC.length - 1;
+  doiThe(i);
+  if (canh) canh.denBuoc(i);
+  if (chay) henTiep();
+}
+function batDau(i = 0, tay = false) {
+  if (!daBatDau) { daBatDau = true; stage.classList.add('da-bat-dau'); }
+  goTo(i, { tay });
+}
+
+// Tự chạy
+function thoiLuong(i) {
+  const s = BUOC[i];
+  const tu = `${s.tieu} ${s.noi} ${s.yen} ${s.so || ''}`.split(/\s+/).length;
+  return Math.min(19000, Math.max(9500, 3500 + tu * 100));
+}
+function datNutChay(trangThai) {
+  const icon = $('#bieu-tuong-chay');
+  if (trangThai === 'chay') {
+    icon.innerHTML = '<rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/>';
+    $('#chu-chay').textContent = 'Tạm dừng';
+  } else {
+    icon.innerHTML = '<path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>';
+    $('#chu-chay').textContent = trangThai === 'het' ? 'Xem lại' : 'Tự chạy';
+  }
+}
+function henTiep() {
+  clearTimeout(hen);
+  if (!chay) return;
+  const ms = thoiLuong(cur);
+  const bar = $('#doc-tien');
+  bar.style.animation = 'none'; void bar.offsetWidth;
+  bar.style.animation = `chay-thanh ${ms}ms linear forwards`;
+  hen = setTimeout(() => {
+    if (cur < BUOC.length - 1) goTo(cur + 1);
+    else dungChay(true);
+  }, ms);
+}
+function batChay() {
+  chay = true; datNutChay('chay');
+  if (!daBatDau || cur >= BUOC.length - 1) batDau(0); else henTiep();
+}
+function dungChay(het = false) {
+  chay = false; clearTimeout(hen);
+  const bar = $('#doc-tien'); bar.style.animation = 'none'; bar.style.width = '0';
+  datNutChay(het ? 'het' : 'dung');
+}
+
+$('#nut-bat-dau').addEventListener('click', () => batChay());
+$('#nut-chay').addEventListener('click', () => (chay ? dungChay() : batChay()));
+$('#nut-truoc').addEventListener('click', () => goTo(cur - 1, { tay: true }));
+$('#nut-tiep').addEventListener('click', () => batDau(daBatDau ? cur + 1 : 0, true));
+$('#nut-toan-canh').addEventListener('click', () => {
+  dungChay();
+  if (!daBatDau) { daBatDau = true; stage.classList.add('da-bat-dau'); }
+  stage.classList.add('toan-canh');
+  if (canh) canh.toanCanh();
+});
+$('#nut-thu').addEventListener('click', () => {
+  const gon = phieu.classList.toggle('thu-gon');
+  $('#nut-thu').textContent = gon ? 'Đọc tiếp' : 'Thu gọn';
+  $('#nut-thu').setAttribute('aria-expanded', String(!gon));
+});
+
+// Phím mũi tên khi sân khấu đang trong tầm nhìn
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const r = stage.getBoundingClientRect();
+  if (r.bottom < innerHeight * 0.5 || r.top > innerHeight * 0.5) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); batDau(daBatDau ? cur + 1 : 0, true); }
+  else if (e.key === 'ArrowLeft' && daBatDau) { e.preventDefault(); goTo(cur - 1, { tay: true }); }
+});
+// Vuốt ngang trên điện thoại
+let vx = null, vy = null;
+stage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button,a,.phieu')) return;
+  vx = e.clientX; vy = e.clientY;
+});
+stage.addEventListener('pointerup', (e) => {
+  if (vx === null) return;
+  const dx = e.clientX - vx, dy = e.clientY - vy; vx = null;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) {
+    if (dx < 0) batDau(daBatDau ? cur + 1 : 0, true);
+    else if (daBatDau) goTo(cur - 1, { tay: true });
+  }
+});
+
+// Chiều cao thanh điều khiển → biến CSS (phiếu né thanh điều khiển)
+const dk = $('#dieu-khien');
+const capNhatDk = () => stage.style.setProperty('--dk-cao', dk.offsetHeight + 'px');
+new ResizeObserver(capNhatDk).observe(dk);
+capNhatDk();
+veThe(0);
+
+/* Phần mô hình nằm trên màn hình phải chừa chỗ cho phiếu / màn mở đầu:
+   trả về độ dời (px) tâm hình sang phải (x) và lên trên (y). */
+function layLe() {
+  const s = stage.getBoundingClientRect();
+  const W = s.width;
+  const top = $('.thanh-tren').offsetHeight;
+  const ctl = dk.offsetHeight;
+  const toanCanh = stage.classList.contains('toan-canh');
+  const panel = !daBatDau ? $('#mo-dau') : (toanCanh ? null : phieu);
+  if (W >= 860) {
+    const x = panel ? (panel.getBoundingClientRect().right - s.left) / 2 : 0;
+    return { x, y: (ctl - top * 0.6) / 2, fW: panel ? 1 - (2 * x) / W : 1, fH: 1 - (ctl + top) / s.height };
+  }
+  const tren = panel ? panel.getBoundingClientRect().top : s.bottom - ctl;
+  const che = s.bottom - tren;
+  return { x: 0, y: (che - top) / 2, fW: 1, fH: Math.max(0.3, 1 - (che + top) / s.height) };
+}
+
+/* ============================================================
+   MÔ HÌNH 3D (three.js) — tải từ CDN, lỗi thì giữ bản không 3D
+   ============================================================ */
+const NGUON_THREE = [
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://unpkg.com/three@0.160.0/build/three.module.js',
+];
+const cho = (ms) => new Promise((r) => setTimeout(r, ms));
+async function taiThree() {
+  for (const url of NGUON_THREE) {
+    try { return await Promise.race([import(url), cho(9000).then(() => { throw new Error('quá giờ'); })]); }
+    catch (e) { /* thử nguồn sau */ }
+  }
+  return null;
+}
+
+(async () => {
+  const THREE = await taiThree();
+  if (THREE) {
+    try { canh = await dung3D(THREE); } catch (err) { console.error(err); canh = null; }
+  }
+  if (canh) {
+    stage.classList.add('co-3d');
+    if (daBatDau) {
+      if (stage.classList.contains('toan-canh')) canh.toanCanh(true); else canh.denBuoc(cur, true);
+    }
+  } else {
+    stage.classList.add('khong-3d');
+  }
+  $('#dang-tai').remove();
+})();
+
+async function dung3D(THREE) {
+  const V3 = THREE.Vector3;
+  const canvas = $('#c3d');
+  const maNho = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maNho ? 1.75 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  try {
+    await Promise.race([
+      Promise.all([document.fonts.load('64px "Patrick Hand"'), document.fonts.load('700 24px "Be Vietnam Pro"'), document.fonts.load('400 20px "Be Vietnam Pro"')]),
+      cho(2500),
+    ]);
+  } catch (e) { /* thiếu phông vẫn chạy */ }
+
+  const scene = new THREE.Scene();
+  const BAN = new THREE.Color(0x1a2350);
+  scene.background = BAN;
+  scene.fog = new THREE.Fog(BAN, 130, 260);
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8391bd, 1.55));
+  const nang = new THREE.DirectionalLight(0xfff3e4, 2.3);
+  nang.position.set(-16, 34, 20);
+  nang.castShadow = true;
+  const sm = maNho ? 2048 : Math.min(4096, renderer.capabilities.maxTextureSize);
+  nang.shadow.mapSize.set(sm, sm);
+  Object.assign(nang.shadow.camera, { left: -42, right: 42, top: 34, bottom: -34, near: 1, far: 120 });
+  nang.shadow.camera.updateProjectionMatrix();
+  nang.shadow.bias = -0.0005; nang.shadow.normalBias = 0.03; nang.shadow.radius = 4;
+  scene.add(nang);
+
+  // ---------- tiện ích ----------
+  const C = { giay: 0xfbfcfe, xanhGiay: 0xe3ebf7, troi: 0x4683bb, troiNhat: 0x9cc2e6, muc: 0x1f2a5e, dau: 0xd42a20,
+              daQuang: 0xffd84d, la: 0x1e8a57, xam: 0xc7d0df, go: 0xe8edf5, da: 0xf0e2d3 };
+  const matCache = new Map();
+  const M = (color) => { if (!matCache.has(color)) matCache.set(color, new THREE.MeshLambertMaterial({ color })); return matCache.get(color); };
+  const MUC_VIEN = new THREE.LineBasicMaterial({ color: 0x1f2a5e, transparent: true, opacity: 0.55 });
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  function ve(geo, mat, vien = true) {
+    const m = new THREE.Mesh(geo, typeof mat === 'number' ? M(mat) : mat);
+    m.castShadow = true; m.receiveShadow = true;
+    if (vien) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), MUC_VIEN));
+    return m;
+  }
+  const hop = (w, h, d, mat, x = 0, y = 0, z = 0, vien = true) => { const m = ve(new THREE.BoxGeometry(w, h, d), mat, vien); m.position.set(x, y + h / 2, z); return m; };
+  const tru = (r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 28, vien = true) => { const m = ve(new THREE.CylinderGeometry(r1, r2, h, seg), mat, vien); m.position.set(x, y + h / 2, z); return m; };
+  const cau = (r, mat, x = 0, y = 0, z = 0) => { const m = ve(new THREE.SphereGeometry(r, 24, 16), mat, false); m.position.set(x, y, z); return m; };
+  function tex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+    return t;
+  }
+  const matTren = (t, side = C.giay) => { const s = M(side); return [s, s, new THREE.MeshLambertMaterial({ map: t }), s, s, s]; };
+  const manHinh = (t, w, h) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
+  const sprite = (t, size) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(size, size, 1); return s; };
+  function nguoi(mau, k = 1) {
+    const g = new THREE.Group();
+    const than = ve(new THREE.CapsuleGeometry(0.26 * k, 0.5 * k, 4, 14), mau, false);
+    than.position.y = 0.52 * k;
+    g.add(than, cau(0.21 * k, C.da, 0, 1.22 * k, 0));
+    return g;
+  }
+  function ngauNhien(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const F = (w, s) => `${w} ${s}px "Be Vietnam Pro", system-ui, sans-serif`;
+  const TAY = (s) => `${s}px "Patrick Hand", "Segoe Print", cursive`;
+  function tronGoc(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function chuViet(g, x0, x1, y, rnd, mau = '#2a3670', day = 2.2) {
+    // nét chữ viết tay giả: những đoạn sóng ngắn cách quãng
+    g.strokeStyle = mau; g.lineWidth = day; g.lineCap = 'round';
+    let x = x0;
+    while (x < x1) {
+      const len = 14 + rnd() * 34, end = Math.min(x1, x + len);
+      g.beginPath(); g.moveTo(x, y);
+      for (let t = x; t <= end; t += 3) g.lineTo(t, y - 3 + Math.sin(t * 0.55 + rnd() * 2) * 3.2 - (rnd() < 0.08 ? 5 : 0));
+      g.stroke();
+      x = end + 6 + rnd() * 6;
+    }
+  }
+
+  // ---------- các tấm hình vẽ dùng chung ----------
+  const texTick = tex(128, 128, (g) => {
+    g.fillStyle = '#1e8a57'; g.beginPath(); g.arc(64, 64, 58, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(36, 66); g.lineTo(56, 86); g.lineTo(93, 45); g.stroke();
+  });
+  const texSo = (n) => tex(96, 96, (g) => {
+    g.fillStyle = '#ffd84d'; g.beginPath(); g.arc(48, 48, 44, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#1f2a5e'; g.lineWidth = 4; g.stroke();
+    g.fillStyle = '#1f2a5e'; g.font = F(800, 52); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 48, 52);
+  });
+  const texQR = tex(192, 128, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#1f2a5e'; g.lineWidth = 3; g.strokeRect(2, 2, w - 4, h - 4);
+    const n = 21, s = 4.6, ox = 12, oy = 16, rnd = ngauNhien(7);
+    g.fillStyle = '#1f2a5e';
+    const laDinhVi = (i, j) => (i < 8 && j < 8) || (i > n - 9 && j < 8) || (i < 8 && j > n - 9);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!laDinhVi(i, j) && rnd() < 0.5) g.fillRect(ox + i * s, oy + j * s, s, s);
+    for (const [i, j] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+      g.fillStyle = '#1f2a5e'; g.fillRect(ox + i * s, oy + j * s, 7 * s, 7 * s);
+      g.fillStyle = '#fff'; g.fillRect(ox + (i + 1) * s, oy + (j + 1) * s, 5 * s, 5 * s);
+      g.fillStyle = '#1f2a5e'; g.fillRect(ox + (i + 2) * s, oy + (j + 2) * s, 3 * s, 3 * s);
+    }
+    g.fillStyle = '#4a5375'; g.font = F(400, 14); g.fillText('Mã dự thi', 118, 40);
+    g.fillStyle = '#1f2a5e'; g.font = F(800, 21); g.fillText('K7P2QX', 116, 66);
+    g.fillStyle = '#c9d3e6'; g.fillRect(118, 82, 60, 5); g.fillRect(118, 94, 46, 5);
+  });
+  const texPhongBi = tex(200, 132, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#b9c3d6'; g.lineWidth = 3; g.beginPath(); g.moveTo(4, 4); g.lineTo(w / 2, 74); g.lineTo(w - 4, 4); g.stroke();
+    g.fillStyle = '#1f2a5e'; g.fillRect(w - 46, 12, 32, 38);
+    g.fillStyle = '#fff'; g.font = F(800, 11); g.textAlign = 'center'; g.fillText('TDU', w - 30, 36);
+    g.fillStyle = '#4683bb'; g.fillRect(0, h - 10, w, 10);
+  });
+
+  // ---------- tờ giấy thi khổng lồ ----------
+  const PW = 70, PD = 48;
+  const texGiay = tex(2048, Math.round(2048 * PD / PW), (g, W, H) => {
+    const u = W / PW, X = (x) => (x + PW / 2) * u, Z = (z) => (z + PD / 2) * u;
+    g.fillStyle = '#f5f8fd'; g.fillRect(0, 0, W, H);
+    const rnd = ngauNhien(3);
+    for (let i = 0; i < 26000; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(31,42,94,.035)' : 'rgba(255,255,255,.6)'; g.fillRect(rnd() * W, rnd() * H, 1.6, 1.6); }
+    g.lineWidth = 1.2;
+    for (let x = 0; x <= PW; x++) { g.strokeStyle = x % 4 === 0 ? 'rgba(70,131,187,.22)' : 'rgba(70,131,187,.10)'; g.beginPath(); g.moveTo(x * u, 0); g.lineTo(x * u, H); g.stroke(); }
+    for (let z = 0; z <= PD; z++) { g.strokeStyle = z % 4 === 0 ? 'rgba(70,131,187,.22)' : 'rgba(70,131,187,.10)'; g.beginPath(); g.moveTo(0, z * u); g.lineTo(W, z * u); g.stroke(); }
+    g.strokeStyle = 'rgba(212,42,32,.55)'; g.lineWidth = 3;
+    for (const x of [-32.2, -31.8]) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), H); g.stroke(); }
+    const viet = (txt, x, z, size, mau, xoay = 0, gach = true) => {
+      g.save(); g.translate(X(x), Z(z)); g.rotate(xoay);
+      g.font = TAY(size); g.fillStyle = mau; g.fillText(txt, 0, 0);
+      if (gach) {
+        const w = g.measureText(txt).width;
+        g.strokeStyle = mau; g.lineWidth = size / 18; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, size * 0.22);
+        for (let t = 0; t <= w; t += 8) g.lineTo(t, size * 0.22 + Math.sin(t / 22) * size * 0.04);
+        g.stroke();
+      }
+      g.restore();
+    };
+    const MUC = 'rgba(31,42,94,.86)';
+    viet('1. Trước ngày thi', -29.5, -19.4, 70, MUC, -0.015);
+    viet('2. Trong giờ thi', -6, -19.4, 70, MUC, 0.01);
+    viet('3. Chấm bài', 3, -4.4, 70, MUC, -0.012);
+    viet('4. Trả kết quả', -28, -4.4, 70, MUC, 0.012);
+    viet('Bắt đầu', -34.2, -13.6, 46, 'rgba(31,42,94,.7)', 0, false);
+    viet('giáo viên quyết định', -6.8, 7.4, 50, 'rgba(212,42,32,.85)', -0.03, false);
+    viet('Hoàn tất', -7, 20.4, 46, 'rgba(31,42,94,.7)', 0, false);
+  });
+  texGiay.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const giayVien = M(0xe7edf7);
+  const giay = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.12, PD), [giayVien, giayVien, new THREE.MeshLambertMaterial({ map: texGiay }), giayVien, giayVien, giayVien]);
+  giay.position.y = -0.06; giay.receiveShadow = true; giay.castShadow = true; scene.add(giay);
+  const giayDuoi = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.1, PD), M(0xd8e0ee));
+  giayDuoi.position.set(1.4, -0.18, 1.1); giayDuoi.rotation.y = 0.035; giayDuoi.receiveShadow = true; giayDuoi.castShadow = true; scene.add(giayDuoi);
+  const ban = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshBasicMaterial({ color: BAN }));
+  ban.rotation.x = -Math.PI / 2; ban.position.y = -0.26; scene.add(ban);
+  const bong = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.ShadowMaterial({ opacity: 0.38 }));
+  bong.rotation.x = -Math.PI / 2; bong.position.y = -0.25; bong.receiveShadow = true; scene.add(bong);
+
+  // cây bút chì nằm trên giấy — cho cảm giác bàn làm việc
+  const but = new THREE.Group();
+  const thanBut = ve(new THREE.CylinderGeometry(0.28, 0.28, 7, 6), C.troi); thanBut.rotation.z = Math.PI / 2; but.add(thanBut);
+  const goBut = ve(new THREE.CylinderGeometry(0.0, 0.28, 1.1, 6), C.da); goBut.rotation.z = -Math.PI / 2; goBut.position.x = 4.05; but.add(goBut);
+  const tay = ve(new THREE.CylinderGeometry(0.29, 0.29, 0.7, 6), 0xf3a9a4); tay.rotation.z = Math.PI / 2; tay.position.x = -3.85; but.add(tay);
+  but.position.set(22, 0.28, 18.5); but.rotation.y = 0.5; scene.add(but);
+
+  // ---------- đường đi của bài thi ----------
+  const P = (x, z) => new V3(x, 0, z);
+  const neo = [P(-27, -11), P(-15.5, -11), P(-4, -11), P(7.5, -11), P(19, -11),
+               P(20.5, 4), P(9.5, 4), P(-2, 4), P(-13.5, 4), P(-25, 4), P(-16, 17)];
+  const diem = [P(-34, -11.3), neo[0], neo[1], neo[2], neo[3], neo[4], P(27, -10.2), P(30.5, -4), P(27.5, 2.8),
+                neo[5], neo[6], neo[7], neo[8], neo[9], P(-30.5, 5.6), P(-31.5, 11.5), P(-27, 16.2), neo[10], P(-6, 17.6)];
+  const viTriNeo = [1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 17];
+  const duong = new THREE.CatmullRomCurve3(diem, false, 'centripetal');
+  const N1 = diem.length - 1;
+  const tNeo = viTriNeo.map((k) => k / N1);
+
+  const dai = duong.getLength();
+  const soGach = Math.floor(dai / 0.85);
+  const gach = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 0.03, 0.13), new THREE.MeshLambertMaterial({ color: 0xffffff }), soGach);
+  gach.receiveShadow = true;
+  const tGach = new Float32Array(soGach);
+  const tam = new THREE.Object3D();
+  for (let i = 0; i < soGach; i++) {
+    const u = (i + 0.5) / soGach;
+    const p = duong.getPointAt(u), tg = duong.getTangentAt(u);
+    tam.position.set(p.x, 0.06, p.z); tam.rotation.set(0, Math.atan2(-tg.z, tg.x), 0); tam.updateMatrix();
+    gach.setMatrixAt(i, tam.matrix);
+    tGach[i] = duong.getUtoTmapping(u);
+  }
+  const MAU_DA_DI = new THREE.Color(0x1f2a5e), MAU_CHUA = new THREE.Color(0xa9b5cc);
+  let tGachCu = -1;
+  function toGach(t) {
+    if (Math.abs(t - tGachCu) < 1e-4) return;
+    tGachCu = t;
+    for (let i = 0; i < soGach; i++) gach.setColorAt(i, tGach[i] <= t ? MAU_DA_DI : MAU_CHUA);
+    gach.instanceColor.needsUpdate = true;
+  }
+  scene.add(gach);
+  for (const p of [diem[0], diem[N1]]) { const d = tru(0.42, 0.42, 0.06, C.muc, p.x, 0, p.z, 24, false); scene.add(d); }
+
+  // ---------- 11 trạm ----------
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const tmp = new V3(), tmp2 = new V3();
+  const bezier = (out, a, c, b, p) => out.set(
+    (1 - p) * (1 - p) * a.x + 2 * (1 - p) * p * c.x + p * p * b.x,
+    (1 - p) * (1 - p) * a.y + 2 * (1 - p) * p * c.y + p * p * b.y,
+    (1 - p) * (1 - p) * a.z + 2 * (1 - p) * p * c.z + p * p * b.z);
+
+  // 1. Kho đề: kệ gói đề + chồng đề đã kiểm
+  function tram1() {
+    const g = new THREE.Group(), sx = -1.1;
+    g.add(hop(0.14, 3.3, 1.5, C.go, sx - 1.55, 0, 0), hop(0.14, 3.3, 1.5, C.go, sx + 1.55, 0, 0));
+    for (const y of [0, 1.08, 2.16, 3.2]) g.add(hop(3.1, 0.1, 1.5, C.go, sx, y, 0));
+    const mau = [C.troi, C.giay, C.muc, C.troiNhat, C.troi, C.giay];
+    [[0, -0.95, 0.75], [1, -0.95, 0.7], [1, 0.05, 0.8], [1, 0.98, 0.62], [2, -0.95, 0.75], [2, 0.1, 0.7]]
+      .forEach(([lv, x, h], k) => g.add(hop(0.8, h, 1.1, mau[k], sx + x, lv * 1.08 + 0.1, 0)));
+    const goi = hop(0.85, 0.78, 1.1, C.troi, sx + 0.25, 0.1, 0); g.add(goi);
+    const chong = new THREE.Group();
+    for (let k = 0; k < 7; k++) { const s = hop(1.5, 0.055, 2.0, C.giay, 0, k * 0.058, 0); s.rotation.y = Math.sin(k * 7.3) * 0.08; chong.add(s); }
+    chong.position.set(2.15, 0, 0.25); g.add(chong);
+    const tick = sprite(texTick, 0.75); tick.position.set(2.15, 1.25, 0.25); g.add(tick);
+    return { g, cao: 3.8, cap(t) {
+      const p = (Math.sin(t * 1.3) + 1) / 2; goi.position.z = ease(p) * 0.6;
+      tick.scale.setScalar(0.66 + 0.1 * Math.sin(t * 3));
+    } };
+  }
+  // 2. Máy in phiếu dự thi có QR
+  function tram2() {
+    const g = new THREE.Group();
+    g.add(hop(2.4, 1.0, 1.7, C.troi, -1.0, 0, 0));
+    g.add(hop(2.1, 0.16, 1.3, C.giay, -1.0, 1.0, -0.1));
+    g.add(hop(1.5, 0.08, 0.12, C.muc, -1.0, 0.72, 0.86, false));
+    const khay = hop(1.4, 1.0, 0.05, C.giay, -1.0, 1.05, -0.62); khay.rotation.x = -0.28; g.add(khay);
+    const the = [];
+    for (let k = 0; k < 6; k++) { const m = ve(new THREE.BoxGeometry(0.95, 0.035, 0.64), matTren(texQR)); g.add(m); the.push(m); }
+    const dau = new V3(-1.0, 0.75, 1.0), cuoi = new V3(), dinh = new V3();
+    return { g, cao: 2.4, cap(t) {
+      the.forEach((m, k) => {
+        const p = ((t * 0.2) + k / 6) % 1;
+        cuoi.set(0.45 + (k % 3) * 0.78, 0.02 + Math.floor(k / 3) * 0.04, 0.05 + Math.floor(k / 3) * 0.9);
+        let s = 1;
+        if (p < 0.3) { const e = ease(p / 0.3); dinh.set((dau.x + cuoi.x) / 2, 1.9, (dau.z + cuoi.z) / 2); bezier(m.position, dau, dinh, cuoi, e); m.rotation.y = e * (-0.25 + k * 0.1); }
+        else { m.position.copy(cuoi); m.rotation.y = -0.25 + k * 0.1; if (p > 0.9) s = Math.max(0.001, 1 - (p - 0.9) / 0.1); }
+        m.scale.setScalar(s);
+      });
+    } };
+  }
+  // 3. Vào phòng thi: hộp gửi điện thoại + máy thi mở sẵn màn nhập mã + thí sinh xếp hàng
+  const texManVaoThi = tex(512, 320, (g, w, h) => {
+    g.fillStyle = '#f4f7fc'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1f2a5e'; g.fillRect(0, 0, w, 50);
+    g.fillStyle = '#fff'; g.font = F(700, 20); g.fillText('Cổng thi TDU', 18, 32);
+    g.fillStyle = 'rgba(255,255,255,.16)'; tronGoc(g, w - 172, 11, 158, 28, 14); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.beginPath(); g.arc(w - 150, 23, 5, Math.PI, 0); g.stroke();
+    g.fillStyle = '#fff'; g.fillRect(w - 157, 23, 14, 10);
+    g.font = F(600, 15); g.fillText('Máy thi đã khóa', w - 136, 31);
+    g.fillStyle = '#1f2a5e'; g.font = F(800, 28); g.fillText('Vào thi', 40, 100);
+    g.fillStyle = '#4a5375'; g.font = F(400, 16); g.fillText('Mã dự thi', 40, 134); g.fillText('Email nhận kết quả', 272, 134);
+    g.fillStyle = '#fff'; g.strokeStyle = '#c3cde3'; g.lineWidth = 2;
+    tronGoc(g, 40, 144, 200, 46, 8); g.fill(); g.stroke();
+    tronGoc(g, 272, 144, 200, 46, 8); g.fill(); g.stroke();
+    g.fillStyle = '#1f2a5e'; g.font = F(800, 24); g.fillText('K7P2QX', 56, 176);
+    g.fillStyle = '#8a93ab'; g.font = F(400, 16); g.fillText('email của bạn', 288, 173);
+    g.fillStyle = '#1f2a5e'; tronGoc(g, 40, 214, 432, 52, 12); g.fill();
+    g.fillStyle = '#fff'; g.font = F(700, 22); g.textAlign = 'center'; g.fillText('Vào thi', w / 2, 248);
+    g.fillStyle = '#4a5375'; g.font = F(400, 15); g.fillText('Chỉ mở được trang thi', w / 2, 296); g.textAlign = 'left';
+  });
+  const texHopDt = tex(256, 104, (g, w, h) => {
+    g.fillStyle = '#9cc2e6'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1f2a5e'; g.font = F(700, 25); g.textAlign = 'center'; g.fillText('Gửi điện thoại', w / 2, 62);
+  });
+  function tram3() {
+    const g = new THREE.Group();
+    // máy thi: màn hình để bàn đã mở sẵn màn nhập mã
+    const may = new THREE.Group(); may.position.set(-1.05, 0, -0.45); may.rotation.y = 0.22; g.add(may);
+    may.add(hop(0.95, 0.08, 0.6, C.xam, 0, 0, 0));
+    may.add(hop(0.16, 0.72, 0.12, C.xam, 0, 0.08, -0.06));
+    const bl = new THREE.Group(); bl.position.set(0, 0.72, 0.02); bl.rotation.x = -0.06; may.add(bl);
+    bl.add(hop(2.35, 1.52, 0.1, C.muc, 0, 0, 0));
+    const man = manHinh(texManVaoThi, 2.18, 1.36); man.position.set(0, 0.76, 0.052); bl.add(man);
+    // hộp gửi điện thoại trước giờ thi
+    const hopDt = new THREE.Group(); hopDt.position.set(1.3, 0, -0.85); hopDt.rotation.y = -0.25; g.add(hopDt);
+    const sM = M(C.troiNhat);
+    hopDt.add(ve(new THREE.BoxGeometry(1.25, 0.52, 0.8), [sM, sM, M(C.muc), sM, new THREE.MeshLambertMaterial({ map: texHopDt }), sM]));
+    hopDt.children[0].position.y = 0.26;
+    const dts = [];
+    for (let k = 0; k < 3; k++) { const d = hop(0.26, 0.46, 0.05, C.muc, 0, 0, 0); hopDt.add(d); dts.push(d); }
+    // thí sinh xếp hàng
+    const ds = [];
+    [[1.55, 0.6], [2.3, 1.15], [0.75, 1.3]].forEach(([x, z], k) => {
+      const n = nguoi([C.troi, C.troiNhat, C.troi][k]); n.position.set(x, 0, z); n.rotation.y = -0.7; g.add(n); ds.push(n);
+    });
+    return { g, cao: 2.6, cap(t) {
+      dts.forEach((d, k) => {
+        const p = ((t * 0.32) + k / 3) % 1;
+        let y, s = 1;
+        if (p < 0.55) y = 1.75 - 1.3 * ease(p / 0.55);
+        else { y = 0.45 - 0.35 * Math.min(1, (p - 0.55) / 0.3); if (p > 0.85) s = Math.max(0.001, 1 - (p - 0.85) / 0.15); }
+        d.position.set(-0.32 + k * 0.32, y, 0); d.rotation.z = (k - 1) * 0.18 * (1 - Math.min(1, p / 0.55)); d.scale.setScalar(s);
+      });
+      ds.forEach((n, k) => { n.position.y = Math.abs(Math.sin(t * 2.4 + k * 1.3)) * 0.07; });
+    } };
+  }
+  // 4. Máy tính làm bài + đồng hồ 90 phút + tai nghe
+  const texManBaiThi = tex(512, 320, (g, w, h) => {
+    g.fillStyle = '#f6f8fc'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1f2a5e'; g.fillRect(0, 0, w, 46);
+    const tabs = ['Nghe', 'Ngôn ngữ', 'Đọc', 'Viết']; let x = 14;
+    g.font = F(600, 17);
+    tabs.forEach((tb, k) => { const tw = g.measureText(tb).width + 22; if (k === 2) { g.fillStyle = '#fff'; tronGoc(g, x, 9, tw, 28, 14); g.fill(); g.fillStyle = '#1f2a5e'; } else g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(tb, x + 11, 29); x += tw + 6; });
+    g.fillStyle = '#fff'; g.font = F(800, 20); g.textAlign = 'right'; g.fillText('62:15', w - 16, 30); g.textAlign = 'left';
+    const rnd = ngauNhien(11);
+    g.fillStyle = '#c4cde0'; for (let i = 0; i < 9; i++) g.fillRect(20, 70 + i * 22, 190 + rnd() * 40, 8);
+    g.fillStyle = '#1f2a5e'; g.font = F(700, 18); g.fillText('Câu 24', 270, 80);
+    g.fillStyle = '#c4cde0'; g.fillRect(270, 92, 210, 8); g.fillRect(270, 106, 150, 8);
+    ['A', 'B', 'C'].forEach((o, k) => {
+      const y = 140 + k * 40; g.strokeStyle = '#9aa6bf'; g.lineWidth = 2; tronGoc(g, 266, y - 22, 222, 32, 8); g.stroke();
+      g.beginPath(); g.arc(284, y - 6, 8, 0, Math.PI * 2); if (k === 1) { g.fillStyle = '#1f2a5e'; g.fill(); } else g.stroke();
+      g.fillStyle = '#c4cde0'; g.fillRect(302, y - 10, 120 - k * 18, 8);
+    });
+    g.fillStyle = '#e3e9f4'; g.fillRect(0, h - 40, w, 40);
+    g.fillStyle = '#1f2a5e'; g.font = F(600, 16); g.fillText('Đã làm 24/41 câu', 16, h - 14);
+    g.fillStyle = '#1e8a57'; g.textAlign = 'right'; g.fillText('Đã lưu lúc 08:47', w - 16, h - 14);
+  });
+  const texMatDongHo = tex(256, 256, (g) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#1f2a5e'; g.lineCap = 'round';
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, dai = k % 3 === 0 ? 30 : 16; g.lineWidth = k % 3 === 0 ? 8 : 5;
+      g.beginPath(); g.moveTo(128 + Math.cos(a) * (112 - dai), 128 + Math.sin(a) * (112 - dai)); g.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); g.stroke(); }
+  });
+  function tram4() {
+    const g = new THREE.Group();
+    g.add(hop(2.5, 0.1, 1.7, C.xam, -0.9, 0, 0.25));
+    g.add(hop(2.2, 0.02, 0.9, 0xaeb8ca, -0.9, 0.1, 0.38, false));
+    const bl = new THREE.Group(); bl.position.set(-0.9, 0.1, -0.56); bl.rotation.x = -0.22; g.add(bl);
+    bl.add(hop(2.5, 1.65, 0.07, C.muc, 0, 0, 0));
+    const man = manHinh(texManBaiThi, 2.3, 1.44); man.position.set(0, 0.825, 0.04); bl.add(man);
+    const dh = new THREE.Group(); dh.position.set(1.9, 0, -0.25); g.add(dh);
+    dh.add(hop(0.55, 0.12, 0.5, C.muc, 0, 0, 0), hop(0.12, 0.62, 0.12, C.muc, 0, 0.1, 0));
+    const mat = ve(new THREE.CylinderGeometry(0.95, 0.95, 0.16, 40), [M(C.muc), new THREE.MeshLambertMaterial({ map: texMatDongHo }), M(C.muc)]);
+    mat.rotation.x = Math.PI / 2; mat.position.set(0, 1.65, 0); dh.add(mat);
+    const kimPhut = new THREE.Group(); kimPhut.position.set(0, 1.65, 0.1); dh.add(kimPhut);
+    const kp = hop(0.07, 0.72, 0.03, C.dau, 0, 0, 0, false); kp.position.y = 0.3; kimPhut.add(kp);
+    const kimGio = new THREE.Group(); kimGio.position.set(0, 1.65, 0.12); dh.add(kimGio);
+    const kg = hop(0.1, 0.48, 0.03, C.muc, 0, 0, 0, false); kg.position.y = 0.2; kimGio.add(kg);
+    const tn = new THREE.Group(); tn.position.set(0.9, 0.22, 1.05); tn.rotation.set(-0.4, 0.5, 0); g.add(tn);
+    tn.add(ve(new THREE.TorusGeometry(0.42, 0.055, 10, 28, Math.PI), C.muc, false));
+    for (const s of [-1, 1]) { const tai = ve(new THREE.CylinderGeometry(0.18, 0.18, 0.14, 20), C.troi); tai.rotation.z = Math.PI / 2; tai.position.set(s * 0.42, -0.02, 0); tn.add(tai); }
+    return { g, cao: 3.3, cap(t) { kimPhut.rotation.z = -t * 1.1; kimGio.rotation.z = -t * 0.09; } };
+  }
+  // 5. Tự lưu: các máy thi gửi nhịp lưu lên đám mây
+  function tram5() {
+    const g = new THREE.Group();
+    const may = new THREE.Group(); may.position.set(0, 3.25, -0.4); g.add(may);
+    [[0, 0, 0, 0.95], [-0.95, -0.25, 0.05, 0.68], [0.95, -0.2, 0, 0.72], [-0.42, 0.5, -0.05, 0.62], [0.5, 0.45, 0.1, 0.58], [0, -0.3, 0.35, 0.6]]
+      .forEach(([x, y, z, r]) => may.add(cau(r, C.giay, x, y, z)));
+    const tick = sprite(texTick, 0.72); tick.position.set(0, 0.05, 1.05); may.add(tick);
+    const nguon = [];
+    [-1.7, 0, 1.7].forEach((x) => {
+      const d = new THREE.Group(); d.position.set(x, 0, 0.9); g.add(d);
+      d.add(hop(0.5, 0.06, 0.36, C.xam, 0, 0, 0), hop(0.09, 0.32, 0.07, C.xam, 0, 0.06, -0.05));
+      const k = new THREE.Group(); k.position.y = 0.36; k.rotation.x = -0.08; d.add(k);
+      k.add(hop(1.05, 0.66, 0.07, C.muc, 0, 0, 0));
+      const s = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.56), new THREE.MeshBasicMaterial({ color: 0x9cc6f2 })); s.position.set(0, 0.33, 0.037); k.add(s);
+      nguon.push(new V3(x, 1.1, 0.9));
+    });
+    const hat = [];
+    for (let k = 0; k < 9; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), new THREE.MeshBasicMaterial({ color: 0x2f86e8, transparent: true })); g.add(m); hat.push(m); }
+    const dich = new V3(0, 2.55, -0.3);
+    const vong = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.035, 8, 48), new THREE.MeshBasicMaterial({ color: 0x2f86e8, transparent: true }));
+    vong.rotation.x = Math.PI / 2; vong.position.set(0, 2.6, -0.4); g.add(vong);
+    return { g, cao: 4.7, cap(t) {
+      hat.forEach((m, k) => {
+        const src = k % 3, p = ((t * 0.42) + Math.floor(k / 3) / 3 + src * 0.11) % 1;
+        const a = nguon[src]; tmp2.set((a.x + dich.x) / 2, 2.7, 0.7);
+        bezier(m.position, a, tmp2, dich, p);
+        m.material.opacity = Math.sin(Math.PI * p);
+      });
+      const q = (t * 0.6) % 1; vong.scale.setScalar(0.6 + q * 0.9); vong.material.opacity = (1 - q) * 0.7;
+      may.position.y = 3.25 + Math.sin(t * 1.1) * 0.08;
+    } };
+  }
+  // 6. Máy chấm tức thì
+  const texDiem = tex(340, 170, (g, w, h) => {
+    g.fillStyle = '#14204a'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#9fb3dc'; g.font = F(500, 22); g.fillText('Điểm sơ bộ', 22, 40);
+    g.fillStyle = '#5fe0a0'; g.font = F(800, 66); g.fillText('7,0', 22, 130);
+    g.fillStyle = '#9fb3dc'; g.font = F(600, 30); g.fillText('/ 8', 140, 130);
+  });
+  const texToCham = tex(128, 170, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 7; i++) {
+      const y = 22 + i * 21; g.fillStyle = '#c4cde0'; g.fillRect(12, y - 5, 66, 7);
+      g.strokeStyle = i === 2 ? '#a3acc2' : '#1e8a57'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
+      if (i === 2) { g.moveTo(94, y - 9); g.lineTo(108, y + 3); g.moveTo(108, y - 9); g.lineTo(94, y + 3); } else { g.moveTo(92, y - 3); g.lineTo(99, y + 3); g.lineTo(112, y - 10); }
+      g.stroke();
+    }
+  });
+  function tram6() {
+    const g = new THREE.Group();
+    g.add(hop(2.5, 1.8, 1.6, C.giay, -0.5, 0, 0));
+    g.add(hop(1.6, 0.45, 1.0, C.troiNhat, -0.5, 1.8, -0.1));
+    g.add(hop(1.2, 0.05, 0.42, C.muc, -0.5, 2.25, -0.1, false));
+    const man = manHinh(texDiem, 1.7, 0.85); man.position.set(-0.5, 1.12, 0.802); g.add(man);
+    g.add(hop(1.3, 0.05, 0.85, C.xam, -0.5, 0.32, 1.1));
+    g.add(hop(0.95, 0.03, 1.25, matTren(texToCham), -0.5, 0.37, 1.12));
+    const banh = new THREE.Group(); banh.position.set(0.98, 1.05, 0.1); g.add(banh);
+    const lo = ve(new THREE.CylinderGeometry(0.55, 0.55, 0.22, 28), C.troi); lo.rotation.z = Math.PI / 2; banh.add(lo);
+    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; const r = ve(new THREE.BoxGeometry(0.22, 0.22, 0.22), C.troi); r.position.set(0, Math.cos(a) * 0.62, Math.sin(a) * 0.62); r.rotation.x = a; banh.add(r); }
+    const truc = ve(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 16), C.muc, false); truc.rotation.z = Math.PI / 2; banh.add(truc);
+    const ticks = []; for (let k = 0; k < 4; k++) { const s = sprite(texTick, 0.5); g.add(s); ticks.push(s); }
+    return { g, cao: 3.4, cap(t) {
+      banh.rotation.x = t * 1.5;
+      ticks.forEach((s, k) => { const p = ((t * 0.5) + k / 4) % 1; s.position.set(-0.5 + (k - 1.5) * 0.42, 2.45 + p * 1.3, -0.1); s.material.opacity = Math.sin(Math.PI * p); s.scale.setScalar(0.32 + 0.22 * p); });
+    } };
+  }
+  // 7. AI soi bài viết: hai kính lúp vàng
+  const texBaiViet = tex(400, 460, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1f2a5e'; g.font = F(700, 22); g.fillText('Viết đoạn văn', 24, 42);
+    const rnd = ngauNhien(21);
+    for (let i = 0; i < 12; i++) {
+      const y = 86 + i * 30; g.fillStyle = 'rgba(70,131,187,.25)'; g.fillRect(20, y + 6, w - 40, 1.5);
+      if ([2, 5, 9].includes(i)) { g.fillStyle = 'rgba(255,216,77,.85)'; g.fillRect(60 + i * 8, y - 12, 120, 18); }
+      chuViet(g, 24, w - 30 - (i === 11 ? 160 : 0), y, rnd);
+    }
+  });
+  function tram7() {
+    const g = new THREE.Group();
+    g.add(hop(2.6, 0.05, 3.0, matTren(texBaiViet), -0.7, 0, 0.1));
+    function kinhLup() {
+      const k = new THREE.Group();
+      const vien = ve(new THREE.TorusGeometry(0.5, 0.075, 10, 36), C.daQuang, false); vien.rotation.x = Math.PI / 2; k.add(vien);
+      k.add(new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.02, 32), new THREE.MeshLambertMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.35 })));
+      const can = ve(new THREE.CylinderGeometry(0.06, 0.075, 0.85, 12), C.muc, false); can.rotation.z = Math.PI / 2 + 0.35; can.position.set(0.93, 0.15, 0); k.add(can);
+      return k;
+    }
+    const k1 = kinhLup(), k2 = kinhLup(); g.add(k1, k2);
+    const s1 = sprite(texSo('1'), 0.42); s1.position.set(0, 0.6, 0); k1.add(s1);
+    const s2 = sprite(texSo('2'), 0.42); s2.position.set(0, 0.6, 0); k2.add(s2);
+    const cot = [1.35, 1.95].map((x) => { const p = new THREE.Group(); p.position.set(x, 0, -0.35); p.add(hop(0.42, 1, 0.42, C.daQuang, 0, 0, 0)); g.add(p); return p; });
+    const co = new THREE.Group(); co.position.set(2.55, 0, 0.55); g.add(co);
+    co.add(tru(0.035, 0.035, 1.6, C.muc, 0, 0, 0, 8, false));
+    const la = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.4), new THREE.MeshLambertMaterial({ color: C.dau, side: THREE.DoubleSide }));
+    la.position.set(0.31, 1.38, 0); la.castShadow = true;
+    const laG = new THREE.Group(); laG.add(la); co.add(laG);
+    return { g, cao: 3.0, cap(t) {
+      k1.position.set(-0.7 + Math.sin(t * 0.9) * 0.75, 0.75 + Math.sin(t * 2.1) * 0.05, 0.1 + Math.cos(t * 0.63) * 0.95);
+      k2.position.set(-0.7 + Math.sin(t * 0.71 + 2) * 0.75, 1.0 + Math.sin(t * 1.7) * 0.05, 0.1 + Math.cos(t * 0.97 + 1) * 0.95);
+      cot[0].scale.y = 1.55 + Math.sin(t * 0.8) * 0.12; cot[1].scale.y = 1.4 + Math.sin(t * 0.8 + 1.3) * 0.12;
+      laG.rotation.y = Math.sin(t * 3) * 0.3;
+    } };
+  }
+  // 8. Giáo viên duyệt: bàn, con dấu đỏ
+  const texDauDuyet = tex(256, 256, (g) => {
+    g.translate(128, 128); g.rotate(-0.22);
+    g.strokeStyle = 'rgba(212,42,32,.92)'; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 112, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 94, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = 'rgba(212,42,32,.92)'; g.font = F(800, 40); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ĐÃ DUYỆT', 0, 4);
+  });
+  const texBaiCham = tex(160, 210, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    const rnd = ngauNhien(5);
+    for (let i = 0; i < 8; i++) { const y = 26 + i * 22; chuViet(g, 12, w - 14, y, rnd, '#2a3670', 1.8); }
+  });
+  function tram8() {
+    const g = new THREE.Group();
+    g.add(hop(3.4, 0.14, 1.8, C.go, 0, 0.95, 0));
+    [[-1.55, -0.75], [1.55, -0.75], [-1.55, 0.75], [1.55, 0.75]].forEach(([x, z]) => g.add(hop(0.12, 0.95, 0.12, C.go, x, 0, z)));
+    const gv = nguoi(C.muc, 1.25); gv.position.set(-0.45, 0, -1.4); g.add(gv);
+    g.add(hop(1.1, 0.03, 1.45, matTren(texBaiCham), 0.35, 1.09, 0.15));
+    const ch = new THREE.Group();
+    for (let k = 0; k < 5; k++) { const s = hop(1.0, 0.04, 1.3, C.giay, 0, k * 0.042, 0); s.rotation.y = Math.sin(k * 3.1) * 0.07; ch.add(s); }
+    ch.position.set(-1.05, 1.09, 0.25); g.add(ch);
+    const dau = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: texDauDuyet, transparent: true, depthWrite: false, opacity: 0 }));
+    dau.rotation.x = -Math.PI / 2; dau.position.set(0.35, 1.13, 0.2); g.add(dau);
+    const con = new THREE.Group(); g.add(con);
+    con.add(tru(0.3, 0.34, 0.18, C.dau, 0, 0, 0, 28), tru(0.09, 0.13, 0.4, C.go, 0, 0.18, 0, 16), cau(0.17, C.dau, 0, 0.7, 0));
+    let daDong = false;
+    return { g, cao: 3.4, cap(t) {
+      const T = 2.6, p = (t % T) / T, cao = 2.15, sat = 1.12; let y;
+      if (p < 0.5) y = cao; else if (p < 0.6) { const k = (p - 0.5) / 0.1; y = cao - (cao - sat) * k * k; }
+      else if (p < 0.72) y = sat; else y = sat + (cao - sat) * ease((p - 0.72) / 0.28);
+      con.position.set(0.35, y, 0.2);
+      if (p >= 0.6) daDong = true;
+      dau.material.opacity = daDong ? 1 : 0;
+      dau.scale.setScalar(p >= 0.6 && p < 0.75 ? 1 + 0.14 * Math.sin((p - 0.6) / 0.15 * Math.PI) : 1);
+    } };
+  }
+  // 9. Gửi thư: phong bì bay vào hộp thư
+  function tram9() {
+    const g = new THREE.Group();
+    const phongBi = (s = 1) => ve(new THREE.BoxGeometry(1.0 * s, 0.05, 0.66 * s), matTren(texPhongBi));
+    const chong = new THREE.Group();
+    for (let k = 0; k < 5; k++) { const b = phongBi(); b.position.y = k * 0.055 + 0.025; b.rotation.y = Math.sin(k * 5) * 0.12; chong.add(b); }
+    chong.position.set(-1.6, 0, 0.35); g.add(chong);
+    const hm = new THREE.Group(); hm.position.set(1.7, 0, -0.35); g.add(hm);
+    hm.add(tru(0.07, 0.07, 1.3, C.muc, 0, 0, 0, 10));
+    hm.add(hop(0.8, 0.6, 1.1, C.troi, 0, 1.3, 0));
+    const nap = ve(new THREE.CylinderGeometry(0.4, 0.4, 1.1, 24), C.troi); nap.rotation.x = Math.PI / 2; nap.position.set(0, 1.9, 0); hm.add(nap);
+    hm.add(hop(0.5, 0.05, 0.05, C.muc, 0, 1.68, 0.56, false));
+    const bay = []; for (let k = 0; k < 3; k++) { const b = phongBi(0.8); g.add(b); bay.push(b); }
+    const a = new V3(-1.6, 0.4, 0.35), c = new V3(0.1, 3.0, 0.7), b2 = new V3(1.7, 1.72, 0.35);
+    return { g, cao: 3.0, cap(t) {
+      bay.forEach((b, k) => {
+        const p = ((t * 0.34) + k / 3) % 1;
+        bezier(b.position, a, c, b2, ease(p));
+        b.rotation.set(0, -0.2 + p * 0.3, Math.sin(p * Math.PI) * 0.45);
+        b.scale.setScalar(p > 0.85 ? Math.max(0.001, (1 - p) / 0.15) : 1);
+      });
+    } };
+  }
+  // 10. Phúc khảo: vòng mũi tên quay lại + đơn phúc khảo
+  const texDonPK = tex(180, 230, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#4683bb'; g.fillRect(0, 0, w, 42);
+    g.fillStyle = '#fff'; g.font = F(700, 19); g.fillText('Phúc khảo', 14, 28);
+    g.fillStyle = '#4a5375'; g.font = F(400, 14); g.fillText('Mã đơn', 14, 70);
+    g.fillStyle = '#1f2a5e'; g.font = F(800, 24); g.fillText('PK-2611', 14, 98);
+    g.fillStyle = '#c4cde0'; for (let i = 0; i < 4; i++) g.fillRect(14, 120 + i * 18, 140 - i * 16, 7);
+    g.fillStyle = '#1f2a5e'; tronGoc(g, 14, 188, 152, 30, 8); g.fill();
+    g.fillStyle = '#fff'; g.font = F(700, 14); g.textAlign = 'center'; g.fillText('Đã ghi nhận', 90, 208);
+  });
+  function tram10() {
+    const g = new THREE.Group();
+    const vong = new THREE.Group(); vong.position.set(0.3, 1.8, -0.35); g.add(vong);
+    const cung = 1.55 * Math.PI;
+    vong.add(ve(new THREE.TorusGeometry(0.95, 0.13, 12, 64, cung), C.troi, false));
+    const mui = ve(new THREE.ConeGeometry(0.3, 0.5, 20), C.troi, false);
+    mui.position.set(Math.cos(cung) * 0.95, Math.sin(cung) * 0.95, 0); mui.rotation.z = cung; vong.add(mui);
+    g.add(tru(0.06, 0.06, 0.72, C.muc, 0.3, 0.1, -0.35, 10), tru(0.45, 0.5, 0.1, C.muc, 0.3, 0, -0.35));
+    const don = ve(new THREE.BoxGeometry(1.1, 0.04, 1.4), matTren(texDonPK)); don.position.set(-1.6, 0.02, 0.5); don.rotation.y = 0.18; g.add(don);
+    const bao = ve(new THREE.BoxGeometry(1.0, 0.05, 0.66), matTren(texPhongBi)); bao.position.set(1.9, 0.025, 0.65); bao.rotation.y = -0.2; g.add(bao);
+    return { g, cao: 3.2, cap(t) { vong.rotation.z = t * 0.9; } };
+  }
+  // 11. Tổng kết: biểu đồ cột, sổ kết quả, cờ hoàn tất
+  const texCoHT = tex(180, 120, (g, w, h) => {
+    g.fillStyle = '#1e8a57'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff'; g.font = F(800, 32); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Hoàn tất', w / 2, h / 2 + 2);
+  });
+  function tram11() {
+    const g = new THREE.Group();
+    g.add(hop(2.8, 0.08, 1.3, C.go, -0.6, 0, 0));
+    const cots = [0.9, 1.5, 1.15, 1.9, 1.6].map((h, k) => {
+      const p = new THREE.Group(); p.position.set(-1.6 + k * 0.5, 0.08, 0);
+      p.add(hop(0.34, 1, 0.34, k % 2 ? C.muc : C.troi, 0, 0, 0)); g.add(p); return [p, h];
+    });
+    const so = new THREE.Group(); so.position.set(1.55, 0, 0.5); so.rotation.y = -0.35; g.add(so);
+    so.add(hop(1.0, 0.07, 1.35, C.muc, 0, 0, 0), hop(0.92, 0.16, 1.28, C.giay, 0.03, 0.07, 0), hop(1.0, 0.07, 1.35, C.muc, 0, 0.23, 0));
+    const co = new THREE.Group(); co.position.set(2.4, 0, -0.75); g.add(co);
+    co.add(tru(0.04, 0.04, 2.4, C.muc, 0, 0, 0, 8, false));
+    const la = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.6), new THREE.MeshLambertMaterial({ map: texCoHT, side: THREE.DoubleSide }));
+    la.position.set(0.45, 2.08, 0); la.castShadow = true;
+    const laG = new THREE.Group(); laG.add(la); co.add(laG);
+    return { g, cao: 3.2, cap(t) {
+      cots.forEach(([p, h], k) => { p.scale.y = h * (0.86 + 0.14 * Math.sin(t * 1.2 + k)); });
+      laG.rotation.y = Math.sin(t * 2.2) * 0.22;
+    } };
+  }
+
+  const tram = [tram1, tram2, tram3, tram4, tram5, tram6, tram7, tram8, tram9, tram10, tram11].map((f) => f());
+  const LUI = 2.6; // trạm đặt lùi sau đường đi để bài thi đậu phía trước
+  const vongSang = new THREE.Mesh(new THREE.RingGeometry(3.15, 3.42, 72), new THREE.MeshBasicMaterial({ color: 0x4f8ff7, transparent: true, opacity: 0, depthWrite: false }));
+  vongSang.rotation.x = -Math.PI / 2; scene.add(vongSang);
+  const dinhNhan = [];
+  tram.forEach((tr, i) => {
+    const n = neo[i];
+    scene.add(tru(3.1, 3.1, 0.05, C.xanhGiay, n.x, 0, n.z - LUI, 64));
+    tr.g.position.set(n.x, 0.05, n.z - LUI);
+    scene.add(tr.g);
+    dinhNhan.push(new V3(n.x, tr.cao + 0.5, n.z - LUI));
+  });
+
+  // ---------- tờ bài thi đi theo đường ----------
+  const tokCan = document.createElement('canvas'); tokCan.width = 256; tokCan.height = 340;
+  const tg = tokCan.getContext('2d');
+  const tokTex = new THREE.CanvasTexture(tokCan); tokTex.colorSpace = THREE.SRGBColorSpace; tokTex.anisotropy = aniso;
+  const tokMesh = ve(new THREE.BoxGeometry(1.5, 0.04, 2.0), matTren(tokTex));
+  const token = new THREE.Group(); token.rotation.order = 'YXZ'; token.add(tokMesh); scene.add(token);
+  const quang = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.3, 48), new THREE.MeshBasicMaterial({ color: 0x4f8ff7, transparent: true, opacity: 0.4, depthWrite: false }));
+  quang.rotation.x = -Math.PI / 2; scene.add(quang);
+  let tokDangVe = -2;
+  function veToken(i) {
+    if (i === tokDangVe) return; tokDangVe = i;
+    const g = tg, W = 256, H = 340, rnd = ngauNhien(31);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#fdfeff'; g.fillRect(0, 0, W, H);
+    if (i >= 8) {
+      g.fillStyle = '#1f2a5e'; g.fillRect(0, 0, W, 54);
+      g.fillStyle = '#fff'; g.font = F(700, 18);
+      if (i === 10) {
+        g.fillText('Báo cáo thi thử', 16, 34);
+        const cao = [70, 120, 95, 150, 128];
+        cao.forEach((h, k) => { g.fillStyle = k % 2 ? '#1f2a5e' : '#4683bb'; g.fillRect(28 + k * 42, 250 - h, 28, h); });
+        g.fillStyle = '#c4cde0'; g.fillRect(18, 252, W - 36, 3);
+        g.fillStyle = '#4a5375'; g.font = F(500, 15); g.fillText('AI so với thầy cô', 18, 290);
+        g.fillStyle = '#c4cde0'; g.fillRect(18, 306, 180, 7);
+      } else {
+        g.fillText('Kết quả bài thi', 16, 34);
+        [['Nghe', '2,7 / 3'], ['Trắc nghiệm', '3,5 / 4'], ['Viết', '2,3 / 3']].forEach(([a, b], k) => {
+          const y = 92 + k * 34; g.fillStyle = '#4a5375'; g.font = F(500, 17); g.fillText(a, 18, y);
+          g.fillStyle = '#1f2a5e'; g.font = F(700, 17); g.textAlign = 'right'; g.fillText(b, W - 18, y); g.textAlign = 'left';
+          g.fillStyle = '#e1e7f1'; g.fillRect(18, y + 11, W - 36, 2);
+        });
+        g.fillStyle = '#1f2a5e'; g.font = F(800, 22); g.fillText('Tổng', 18, 210); g.textAlign = 'right'; g.fillText('8,5 / 10', W - 18, 210); g.textAlign = 'left';
+        g.fillStyle = '#c4cde0'; g.fillRect(18, 232, 200, 7); g.fillRect(18, 248, 170, 7);
+        if (i === 9) {
+          g.fillStyle = '#4683bb'; tronGoc(g, 18, 278, W - 36, 40, 10); g.fill();
+          g.fillStyle = '#fff'; g.font = F(700, 16); g.textAlign = 'center'; g.fillText('Yêu cầu phúc khảo', W / 2, 304);
+        } else { g.fillStyle = '#c4cde0'; g.fillRect(18, 264, 186, 7); g.fillRect(18, 280, 120, 7); }
+      }
+      tokTex.needsUpdate = true; return;
+    }
+    g.fillStyle = '#1f2a5e'; g.fillRect(0, 0, W, 46);
+    g.fillStyle = '#fff'; g.font = F(700, 16); g.fillText('Bài thi tiếng Anh', 14, 29);
+    if (i >= 1) { g.font = F(800, 14); g.textAlign = 'right'; g.fillText('K7P2QX', W - 12, 29); g.textAlign = 'left'; }
+    const dapAn = [1, 3, 0, 2, 1, 0, 3];
+    for (let r = 0; r < 7; r++) {
+      const y = 76 + r * 24;
+      g.fillStyle = '#8a93ab'; g.font = F(600, 13); g.fillText(String(r + 1), 14, y + 5);
+      for (let c = 0; c < 4; c++) {
+        g.beginPath(); g.arc(46 + c * 28, y, 8, 0, Math.PI * 2);
+        const to = i >= 3 && (i > 3 || r < 4) && c === dapAn[r];
+        if (to) { g.fillStyle = '#1f2a5e'; g.fill(); } else { g.strokeStyle = '#a3adc4'; g.lineWidth = 2; g.stroke(); }
+      }
+      if (i >= 5) {
+        g.lineWidth = 3.5; g.lineCap = 'round'; g.beginPath();
+        if (r === 2 || r === 5) { g.strokeStyle = '#a3adc4'; g.moveTo(170, y - 6); g.lineTo(180, y + 4); g.moveTo(180, y - 6); g.lineTo(170, y + 4); }
+        else { g.strokeStyle = '#1e8a57'; g.moveTo(168, y); g.lineTo(174, y + 5); g.lineTo(185, y - 7); }
+        g.stroke();
+      }
+    }
+    if (i === 4) { g.fillStyle = '#e5f4ec'; tronGoc(g, 160, 56, 84, 26, 13); g.fill(); g.fillStyle = '#11683f'; g.font = F(700, 13); g.fillText('Đã lưu', 180, 74); }
+    if (i === 5) { g.fillStyle = '#1e8a57'; tronGoc(g, 196, 120, 50, 50, 25); g.fill(); g.fillStyle = '#fff'; g.font = F(800, 15); g.textAlign = 'center'; g.fillText('7,0', 221, 150); g.textAlign = 'left'; }
+    g.fillStyle = '#8a93ab'; g.font = F(600, 13); g.fillText('Viết', 14, 262);
+    for (let l = 0; l < 3; l++) {
+      const y = 282 + l * 20; g.fillStyle = 'rgba(70,131,187,.3)'; g.fillRect(14, y + 4, W - 28, 1.5);
+      if (i >= 6 && l === 1) { g.fillStyle = 'rgba(255,216,77,.9)'; g.fillRect(60, y - 11, 90, 15); }
+      if (i >= 3 && (i > 3 || l < 2)) chuViet(g, 16, W - 20 - (l === 2 ? 90 : 0), y, rnd, '#2a3670', 1.8);
+    }
+    if (i >= 7) {
+      g.save(); g.translate(190, 290); g.rotate(-0.3);
+      g.strokeStyle = 'rgba(212,42,32,.9)'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 44, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 37, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = 'rgba(212,42,32,.92)'; g.font = F(800, 15); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ĐÃ DUYỆT', 0, 1);
+      g.restore();
+    }
+    tokTex.needsUpdate = true;
+  }
+  veToken(0);
+
+  // ---------- máy quay ----------
+  const AZ = [-14, 9, -7, 11, -10, 16, -9, 7, -12, 10, -5];
+  const camPos = new V3(), camTgt = new V3();
+  let cheDo = 'tong', buocHt = -1, tToken = 0, chuyen = null, thoiGian = 0;
+  const le = { x: 0, y: 0, fW: 1, fH: 1 }, leHt = { x: 0, y: 0 };
+  let W = 1, H = 1;
+  const rad = THREE.MathUtils.degToRad;
+  const viTri = (tgt, r, az, el) => new V3(tgt.x + r * Math.cos(rad(el)) * Math.sin(rad(az)), tgt.y + r * Math.sin(rad(el)), tgt.z + r * Math.cos(rad(el)) * Math.cos(rad(az)));
+  const tamBuoc = (i) => new V3(neo[i].x, 0.45 + tram[i].cao * 0.2, neo[i].z - 1.9);
+  function banKinh(nuaRong, nuaCao, fWToiThieu = 0.35) {
+    const vt = Math.tan(rad(camera.fov / 2));
+    return Math.max(nuaRong / (vt * camera.aspect * Math.max(fWToiThieu, le.fW)), nuaCao / (vt * Math.max(0.3, le.fH)));
+  }
+  const tuThe = (i) => { const t = tamBuoc(i); return { t, p: viTri(t, Math.min(34, Math.max(11, banKinh(4.6, 2.1 + tram[i].cao * 0.36))), AZ[i], 37) }; };
+  const tuTheTong = (az = 0) => { const t = new V3(-1.5, 0, 3); return { t, p: viTri(t, Math.min(150, banKinh(37, 22, 0.4)), az, 54) }; };
+
+  function bat(dich, kToi, nhanh, nang = 0) {
+    const kc = Math.abs(kToi - tToken) * N1;
+    const dur = nhanh || giamChuyenDong ? 0.0001 : Math.min(3.4, Math.max(1.3, 1.2 + kc * 0.16 + nang * 0.05));
+    chuyen = { e: 0, dur, p0: camPos.clone(), p1: dich.p, t0: camTgt.clone(), t1: dich.t, k0: tToken, k1: kToi, nang: Math.min(9, kc * 0.9 + nang) };
+  }
+  function denBuoc(i, nhanh = false) {
+    cheDo = 'buoc'; buocHt = i;
+    bat(tuThe(i), tNeo[i], nhanh);
+    chuyen.giua = () => veToken(i);
+    if (nhanh) veToken(i);
+    nhan.forEach((el, k) => el.classList.toggle('dang', k === i));
+    capNhatLe();
+  }
+  function toanCanh(nhanh = false) {
+    cheDo = 'tong';
+    bat(tuTheTong(0), tToken, nhanh, 4);
+    nhan.forEach((el) => el.classList.remove('dang'));
+    capNhatLe();
+  }
+
+  // ---------- nhãn số trên trạm ----------
+  const lopNhan = $('#lop-nhan');
+  const nhan = BUOC.map((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'nhan';
+    b.innerHTML = `<span class="so">${i + 1}</span><span class="ten">${s.ngan}</span>`;
+    b.setAttribute('aria-label', `Bước ${i + 1}: ${s.tieu}`);
+    b.addEventListener('click', () => batDau(i, true));
+    lopNhan.append(b);
+    return b;
+  });
+
+  // ---------- kích thước, khung nhìn ----------
+  function capNhatLe() { requestAnimationFrame(() => { Object.assign(le, layLe()); }); }
+  function doiKichThuoc() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    Object.assign(le, layLe());
+    leHt.x = le.x; leHt.y = le.y;
+    camera.setViewOffset(W, H, -leHt.x, leHt.y, W, H);
+    if (!chuyen) {
+      const d = cheDo === 'buoc' && buocHt >= 0 ? tuThe(buocHt) : tuTheTong(0);
+      camPos.copy(d.p); camTgt.copy(d.t);
+    }
+  }
+  new ResizeObserver(doiKichThuoc).observe(stage);
+  new ResizeObserver(capNhatLe).observe(phieu);
+  doiKichThuoc();
+  { const d = tuTheTong(0); camPos.copy(d.p); camTgt.copy(d.t); }
+
+  let dangThay = true;
+  new IntersectionObserver((ents) => { dangThay = ents[0].isIntersecting; }, { threshold: 0.01 }).observe(stage);
+
+  // ---------- vòng vẽ ----------
+  const dongHo = new THREE.Clock();
+  const chieu = new V3();
+  function khung() {
+    requestAnimationFrame(khung);
+    if (!dangThay || document.hidden) { dongHo.getDelta(); return; }
+    // dtThat: giờ thật (chuyển cảnh luôn đúng thời lượng kể cả máy yếu); dt: cho chuyển động nền
+    const dtThat = Math.min(dongHo.getDelta(), 0.25);
+    const dt = Math.min(dtThat, 0.05);
+    thoiGian += dt * (giamChuyenDong ? 0.25 : 1);
+    const muot = 1 - Math.pow(0.88, dtThat * 60);
+
+    // dời tâm hình mượt theo phiếu / màn mở đầu
+    leHt.x += (le.x - leHt.x) * muot; leHt.y += (le.y - leHt.y) * muot;
+    camera.setViewOffset(W, H, -leHt.x, leHt.y, W, H);
+
+    if (chuyen) {
+      chuyen.e = Math.min(1, chuyen.e + dtThat / chuyen.dur);
+      const k = ease(chuyen.e);
+      camPos.lerpVectors(chuyen.p0, chuyen.p1, k); camPos.y += Math.sin(Math.PI * k) * chuyen.nang;
+      camTgt.lerpVectors(chuyen.t0, chuyen.t1, k);
+      tToken = chuyen.k0 + (chuyen.k1 - chuyen.k0) * k;
+      if (chuyen.giua && chuyen.e > 0.62) { chuyen.giua(); chuyen.giua = null; }
+      if (chuyen.e >= 1) chuyen = null;
+    } else if (cheDo === 'tong') {
+      const d = tuTheTong(Math.sin(thoiGian * 0.1) * 7); camPos.copy(d.p); camTgt.copy(d.t);
+    } else if (buocHt >= 0) {
+      const d = tuThe(buocHt); const k = 1 - Math.pow(0.92, dtThat * 60); camPos.lerp(d.p, k); camTgt.lerp(d.t, k);
+    }
+    camera.position.set(camPos.x + Math.sin(thoiGian * 0.35) * 0.12, camPos.y + Math.sin(thoiGian * 0.27) * 0.08, camPos.z);
+    camera.lookAt(camTgt);
+    camera.updateMatrixWorld();
+
+    // tờ bài thi
+    duong.getPoint(Math.min(1, Math.max(0, tToken)), tmp);
+    token.position.set(tmp.x, 1.05 + Math.sin(thoiGian * 2) * 0.07, tmp.z);
+    token.rotation.set(0.62, Math.atan2(camera.position.x - tmp.x, camera.position.z - tmp.z), 0);
+    quang.position.set(tmp.x, 0.085, tmp.z);
+    quang.scale.setScalar(1 + Math.sin(thoiGian * 3) * 0.06);
+    toGach(tToken);
+
+    // trạm
+    tram.forEach((tr) => tr.cap(thoiGian));
+    if (cheDo === 'buoc' && buocHt >= 0) {
+      const n = neo[buocHt]; vongSang.position.set(n.x, 0.06, n.z - LUI);
+      vongSang.material.opacity = 0.55 + Math.sin(thoiGian * 3) * 0.2;
+    } else vongSang.material.opacity = 0;
+
+    // nhãn
+    nhan.forEach((el, i) => {
+      chieu.copy(dinhNhan[i]).project(camera);
+      if (chieu.z > 1 || chieu.x < -1.2 || chieu.x > 1.2 || chieu.y < -1.2 || chieu.y > 1.2) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = 'visible';
+      el.style.transform = `translate3d(${((chieu.x + 1) / 2 * W).toFixed(1)}px,${((1 - chieu.y) / 2 * H).toFixed(1)}px,0) translate(-50%,-100%)`;
+    });
+
+    renderer.render(scene, camera);
+  }
+  khung();
+
+  return { denBuoc, toanCanh };
+}
+</script>
+</body>
+</html>
