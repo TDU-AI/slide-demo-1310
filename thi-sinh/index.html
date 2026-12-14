@@ -68,14 +68,14 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
 .chu-cai li{display:flex;gap:10px;margin:0}
 .chu-cai b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--dau);color:#fff;display:grid;place-items:center;font-size:12px;margin-top:2px}
 /* Mang theo */
-.hinh-mang{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.hinh-mang{display:block}
 .hinh-mang .cot{background:#fff;border:1px solid var(--ke);border-radius:14px;padding:16px 18px;border-top:5px solid var(--la)}
 .hinh-mang .cot-gui{border-top-color:var(--dau)}
 .hinh-mang .cot-phat{border-top-color:var(--troi)}
 .hinh-mang h5{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:16px;color:var(--muc)}
 .hinh-mang .cot-mang h5 .ic{color:var(--la)}.hinh-mang .cot-gui h5 .ic{color:var(--dau)}.hinh-mang .cot-phat h5 .ic{color:var(--troi)}
-.hinh-mang ul{list-style:none;margin:0;padding:0}
-.hinh-mang li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;max-width:none}
+.hinh-mang ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px}
+.hinh-mang li{display:flex;gap:12px;align-items:flex-start;margin:0;max-width:none}
 .hinh-mang li:last-child{margin-bottom:0}
 .hinh-mang li .ic{color:var(--muc);margin-top:1px}
 .hinh-mang .cot-gui li .ic{color:#9aa3bd}
@@ -104,11 +104,12 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
 .bieu-diem .ngoac-gv{border-color:var(--dau) !important}
 .bieu-diem .ngoac span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:13.5px;font-weight:700;color:var(--muc);line-height:1.2}
 .bieu-diem .ngoac-gv span{color:var(--dau)}
+.bieu-diem .ngoac-noi{border-color:#8d95ad !important;border-style:dashed !important}.bieu-diem .ngoac-noi span{color:#5d6580}
 .bieu-diem .thanh{display:flex;gap:6px}
 .bieu-diem .doan{border-radius:10px;padding:10px 6px;color:#fff;text-align:center;min-width:0}
 .bieu-diem .doan b{display:block;font-size:24px;line-height:1.1}
 .bieu-diem .doan span{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d1{background:#2c679f}.d2{background:#4683bb}.d3{background:#1f2a5e}.d4{background:#6f9bcf}.d5{background:var(--dau)}
+.d1{background:#2c679f}.d2{background:#4683bb}.d3{background:#1f2a5e}.d4{background:#6f9bcf}.d5{background:var(--dau)}.d6{background:repeating-linear-gradient(135deg,#8d95ad 0 8px,#a2a9bd 8px 16px)}
 .chu-giai-diem{display:none;list-style:none;margin:10px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px}
 .chu-giai-diem li{display:flex;align-items:center;gap:8px;margin:0}
 .chu-giai-diem i{width:14px;height:14px;border-radius:4px;flex:none}
@@ -150,7 +151,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
     <div class="dau-luoi"><div>
     <h1>Hướng dẫn làm bài</h1>
     <p class="phu-de">Dành cho thí sinh thi tại phòng máy · Trung tâm Ngoại ngữ · tháng 12/2026</p>
-    <div class="mo-dau"><p>Bạn làm bài thi tiếng Anh trên máy tính của phòng thi. Máy đã mở sẵn trang thi, bạn không phải cài gì, không phải tạo tài khoản.</p></div>
+    <div class="mo-dau"><p>Máy đã mở sẵn trang thi.</p></div>
     <ol class="duong-di"><li>Gõ mã dự thi</li><li>Làm bài, tự lưu</li><li>Nộp bài</li><li>Nhận điểm qua email</li></ol>
     </div><svg class="minh-hoa-dau" viewBox="0 0 300 230" aria-hidden="true" style="font-family:'Be Vietnam Pro',system-ui,sans-serif">
   <ellipse cx="150" cy="212" rx="120" ry="10" fill="rgba(0,0,0,.18)"/>
@@ -172,39 +173,29 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
   </div>
 </header>
 <main class="khung">
-  <nav class="muc-luc" aria-label="Mục lục"><b>Mục lục</b><ul><li><a href="#m1">1. Mang theo và để lại</a></li><li><a href="#m2">2. Vào phòng và vào thi</a></li><li><a href="#m3">3. Máy thi đã khóa</a></li><li><a href="#m4">4. Làm bài</a></li><li><a href="#m5">5. Máy hỏng, mất mạng</a></li><li><a href="#m6">6. Nộp bài</a></li><li><a href="#m7">7. Nhận điểm và phúc khảo</a></li><li><a href="#m8">8. Quy định phòng thi (tóm tắt)</a></li><li><a href="#m9">9. Câu hỏi thường gặp</a></li></ul></nav>
-<section class="chuong" id="m1"><h2>1. Mang theo và để lại</h2>
+  <nav class="muc-luc" aria-label="Mục lục"><b>Mục lục</b><ul><li><a href="#m1">1. Chỉ mang vào phòng thi</a></li><li><a href="#m2">2. Vào phòng và vào thi</a></li><li><a href="#m3">3. Máy thi đã khóa</a></li><li><a href="#m4">4. Làm bài</a></li><li><a href="#m5">5. Máy hỏng, mất mạng</a></li><li><a href="#m6">6. Nộp bài</a></li><li><a href="#m7">7. Nhận điểm và phúc khảo</a></li><li><a href="#m8">8. Quy định phòng thi (tóm tắt)</a></li><li><a href="#m9">9. Câu hỏi thường gặp</a></li></ul></nav>
+<section class="chuong" id="m1"><h2>1. Chỉ mang vào phòng thi</h2>
 <figure class="hinh hinh-mang">
-  <div class="cot cot-mang"><h5><svg class="ic nho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.6 17 19 7"/></svg> Mang vào phòng</h5><ul>
+  <div class="cot cot-mang"><ul>
     <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6.3 16.2c.6-1.5 1.6-2.2 2.7-2.2s2.1.7 2.7 2.2M14 10h4M14 13.5h4"/></svg><div><b>Giấy tờ tùy thân có ảnh</b><span>Thẻ sinh viên hoặc căn cước</span></div></li>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg><div><b>Phiếu dự thi</b><span>Có mã dự thi 6 ký tự</span></div></li>
+    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg><div><b>Phiếu dự thi (nếu có)</b></div></li>
     <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg><div><b>Một email bạn đang dùng</b><span>Nhớ chính xác từng ký tự: điểm gửi về đây</span></div></li>
   </ul></div>
-  <div class="cot cot-gui"><h5><svg class="ic nho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Gửi giám thị trước giờ thi</h5><ul>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.3h2"/></svg><div><b>Điện thoại</b></div></li>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4M12 10v2.4l1.6 1"/></svg><div><b>Đồng hồ thông minh</b></div></li>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/></svg><div><b>Tai nghe riêng</b></div></li>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2.6-1 5.2-1 8 1 2.8-2 5.4-2 8-1V19c-2.6-1-5.2-1-8 1-2.8-2-5.4-2-8-1z"/><path d="M12 6.5V20"/></svg><div><b>Tài liệu, giấy riêng</b></div></li>
-  </ul></div>
-  <div class="cot cot-phat"><h5><svg class="ic nho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v9H7zM5 12h14M7 12v9M17 12v9"/></svg> Phòng thi phát</h5><ul>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/></svg><div><b>Tai nghe có dây</b><span>Dùng cho phần Nghe</span></div></li>
-    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg><div><b>Giấy nháp</b><span>Thu lại cuối giờ</span></div></li>
-  </ul></div>
 </figure>
-<ul><li>Có mặt <b>trước giờ thi 30 phút</b>.</li><li><b>Giữ kín mã dự thi</b>: ai có mã là vào làm bài thay bạn được. Mã không bao giờ có chữ O, chữ I, số 0, số 1, nên không lo nhìn nhầm.</li></ul>
+<ul><li>Có mặt <b>trước giờ thi 30 phút</b>.</li></ul>
 </section>
 <section class="chuong" id="m2"><h2>2. Vào phòng và vào thi</h2>
 <figure class="hinh">
   <ol class="hanh-trinh">
-    <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6.3 16.2c.6-1.5 1.6-2.2 2.7-2.2s2.1.7 2.7 2.2M14 10h4M14 13.5h4"/></svg></span><b>Đối chiếu giấy tờ, gửi đồ</b><span class="khi">Trước giờ thi 30 phút</span></li>
-    <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v9H7zM5 12h14M7 12v9M17 12v9"/></svg></span><b>Ngồi đúng máy có phiếu của bạn</b><span class="khi">Theo hướng dẫn của giám thị</span></li>
+    <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6.3 16.2c.6-1.5 1.6-2.2 2.7-2.2s2.1.7 2.7 2.2M14 10h4M14 13.5h4"/></svg></span><b>Đối chiếu giấy tờ</b><span class="khi">Trước giờ thi 30 phút</span></li>
+    <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v9H7zM5 12h14M7 12v9M17 12v9"/></svg></span><b>Ngồi đúng vị trí</b><span class="khi">Theo hướng dẫn của giám thị</span></li>
     <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7 14h10"/></svg></span><b>Gõ mã dự thi và email</b><span class="khi">Khi giám thị cho phép</span></li>
     <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.9-3.8 3.6-6 7-6s6.1 2.2 7 6"/></svg></span><b>Kiểm tra đúng họ tên</b><span class="khi">Sai tên: giơ tay ngay</span></li>
     <li><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><b>Làm bài</b><span class="khi">90 phút, bài tự lưu</span></li>
   </ol>
   <figcaption>Ngày thi của bạn, từ lúc tới phòng đến lúc bắt đầu làm bài.</figcaption>
 </figure>
-<ol><li>Giám thị đối chiếu giấy tờ, nhận đồ cá nhân và chỉ chỗ. <b>Ngồi đúng máy có đặt phiếu của bạn.</b></li><li>Màn hình đang mở sẵn trang <b>Vào thi</b>. Chờ giám thị cho phép rồi mới gõ.</li><li>Gõ <b>mã dự thi</b> trên phiếu và <b>email nhận kết quả</b>. Đọc lại email một lượt.</li><li>Bấm <b>Vào thi</b>. Kiểm tra thanh trên cùng hiện <b>đúng họ tên và mã của bạn</b>. Sai tên thì giơ tay báo ngay.</li></ol>
+<ol><li>Giám thị gọi vào phòng thi, đối chiếu giấy tờ và <b>hướng dẫn bạn ngồi đúng vị trí</b>.</li><li>Màn hình đang mở sẵn trang <b>Vào thi</b>. Chờ giám thị cho phép rồi mới gõ.</li><li>Gõ <b>mã dự thi</b> của bạn và <b>email nhận kết quả</b>. Đọc lại email một lượt.</li><li>Bấm <b>Vào thi</b>. Kiểm tra thanh trên cùng hiện <b>đúng họ tên và mã của bạn</b>. Sai tên thì giơ tay báo ngay.</li></ol>
 <figure class="hinh">
 <svg class="mo-phong" viewBox="0 0 640 330" role="img" aria-label="Hình minh họa màn hình Vào thi: ô mã dự thi, ô email và nút Vào thi" style="font-family:'Be Vietnam Pro',system-ui,sans-serif">
   <rect x="1" y="1" width="638" height="328" rx="14" fill="#fff" stroke="#cdd6e6" stroke-width="2"/>
@@ -225,10 +216,8 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
   <g><circle cx="130" cy="160" r="13" fill="#d42a20"/><text x="130" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text></g><g><circle cx="130" cy="232" r="13" fill="#d42a20"/><text x="130" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text></g><g><circle cx="130" cy="279" r="13" fill="#d42a20"/><text x="130" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text></g>
   <path d="M143 160h27M143 232h27M143 279h27" stroke="#d42a20" stroke-width="2" stroke-dasharray="3 3"/>
 </svg>
-<figcaption><ol class="chu-so"><li>Gõ mã 6 ký tự in trên phiếu dự thi.</li><li>Gõ email nhận kết quả, đọc lại một lượt.</li><li>Bấm <b>Vào thi</b>, rồi kiểm tra họ tên của bạn ở thanh trên cùng.</li></ol>Hình minh họa; mã và email là ví dụ.</figcaption>
+<figcaption><ol class="chu-so"><li>Gõ mã dự thi 6 ký tự.</li><li>Gõ email nhận kết quả, đọc lại một lượt.</li><li>Bấm <b>Vào thi</b>, rồi kiểm tra họ tên của bạn ở thanh trên cùng.</li></ol>Hình minh họa; mã và email là ví dụ.</figcaption>
 </figure>
-<p><b>Nếu trang hiện thông báo về việc dùng AI chấm bài viết:</b> đọc thông báo, chọn <b>đồng ý</b> hoặc <b>không đồng ý</b>, rồi bấm <b>Vào thi</b>.</p>
-<ul><li>Trong lúc bạn đọc và chọn, đồng hồ làm bài <b>chưa chạy</b>.</li><li>Chọn cách nào bạn cũng được thi và chấm đầy đủ như nhau. Không đồng ý thì giáo viên chấm trực tiếp phần viết.</li><li>Trong bài, cuối trang có nút <b>Lựa chọn về việc dùng AI</b>. Bạn đổi được từ đồng ý sang không đồng ý trước khi nộp, nhưng không đổi ngược lại được.</li></ul>
 <p>Trang báo "Chưa đến giờ mở ca thi" hoặc "Ca thi chưa mở hoặc đã đóng" thì ngồi chờ giám thị hướng dẫn.</p>
 </section>
 <section class="chuong" id="m3"><h2>3. Máy thi đã khóa</h2>
@@ -283,15 +272,16 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
   <li><b>H</b> Nộp bài khi đã làm xong.</li>
 </ul>Hình minh họa; giao diện thật có thể khác đôi chút.</figcaption>
 </figure>
-<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Phần</th><th scope="col">Số câu</th><th scope="col">Cách làm</th><th scope="col">Điểm</th></tr></thead><tbody><tr><td>I. Nghe</td><td>10</td><td>Câu 1–5: bấm vào <b>tranh đúng</b> · Câu 6–10: gõ <b>một từ hoặc một số</b></td><td>3</td></tr><tr><td>II. A. Ngôn ngữ</td><td>10</td><td>Chọn đáp án đúng</td><td>1</td></tr><tr><td>II. B. Đọc</td><td>15</td><td>Ba bài đọc, chọn đáp án đúng</td><td>3</td></tr><tr><td>III. Viết — Part 1</td><td>5</td><td><b>Viết lại câu</b></td><td>1</td></tr><tr><td>III. Viết — Part 2</td><td>1 bài</td><td><b>Viết đoạn văn</b></td><td>2</td></tr></tbody></table></div>
+<div class="cuon"><table class="bang-hd"><thead><tr><th scope="col">Phần</th><th scope="col">Số câu</th><th scope="col">Cách làm</th><th scope="col">Điểm</th></tr></thead><tbody><tr><td>I. Nghe</td><td>10</td><td>Câu 1–5: <b>nghe chọn tranh</b> (bấm vào tranh đúng) · Câu 6–10: <b>nghe điền từ</b> (gõ một từ hoặc một số)</td><td>20</td></tr><tr><td>II. A. Ngôn ngữ</td><td>10</td><td>Chọn đáp án đúng</td><td>10</td></tr><tr><td>II. B. Đọc</td><td>15</td><td>Đọc thông báo ngắn (5 câu, 5 điểm) · Đọc hiểu (5 câu, 5 điểm) · Đọc điền từ (5 chỗ trống, 10 điểm): chọn đáp án đúng</td><td>20</td></tr><tr><td>III. Viết — Part 1</td><td>5</td><td><b>Viết lại câu</b></td><td>10</td></tr><tr><td>III. Viết — Part 2</td><td>1 bài</td><td><b>Viết đoạn văn / viết thư</b></td><td>20</td></tr></tbody></table></div>
+<p>Bài thi trên máy tối đa <b>80 điểm</b>. Phần <b>Nói (20 điểm)</b> thi trực tiếp với giáo viên, tính riêng. Tổng các kỹ năng là <b>100 điểm</b>.</p>
 <p>Câu sai hay bỏ trống đều 0 điểm, <b>không bị trừ điểm</b>, nên hãy trả lời hết.</p>
-<figure class="hinh bieu-diem" role="img" aria-label="Cơ cấu 10 điểm: máy chấm ngay 8 điểm gồm Nghe 3, Ngôn ngữ 1, Đọc 3, Viết câu 1; giáo viên duyệt bài viết đoạn văn 2 điểm">
-  <div class="ngoac"><div style="flex:8"><span>Máy chấm ngay khi nộp · tối đa 8 điểm (điểm sơ bộ)</span></div><div class="ngoac-gv" style="flex:2"><span>Giáo viên duyệt · 2</span></div></div>
+<figure class="hinh bieu-diem" role="img" aria-label="Thang 100 điểm: bài thi trên máy 80 điểm, gồm máy chấm ngay 60 điểm (Nghe 20, Ngôn ngữ 10, Đọc 20, Viết lại câu 10) và giáo viên duyệt bài viết đoạn văn 20 điểm; phần Nói 20 điểm thi riêng với giáo viên">
+  <div class="ngoac"><div style="flex:60"><span>Máy chấm ngay khi nộp · tối đa 60 (điểm sơ bộ)</span></div><div class="ngoac-gv" style="flex:20"><span>Giáo viên duyệt · 20</span></div><div class="ngoac-noi" style="flex:20"><span>Thi Nói riêng · 20</span></div></div>
   <div class="thanh">
-    <div class="doan d1" style="flex:3"><b>3</b><span>Nghe</span></div><div class="doan d2" style="flex:1"><b>1</b><span>Ngôn ngữ</span></div><div class="doan d3" style="flex:3"><b>3</b><span>Đọc</span></div><div class="doan d4" style="flex:1"><b>1</b><span>Viết câu</span></div><div class="doan d5" style="flex:2"><b>2</b><span>Đoạn văn</span></div>
+    <div class="doan d1" style="flex:20"><b>20</b><span>Nghe</span></div><div class="doan d2" style="flex:10"><b>10</b><span>Ngôn ngữ</span></div><div class="doan d3" style="flex:20"><b>20</b><span>Đọc</span></div><div class="doan d4" style="flex:10"><b>10</b><span>Viết câu</span></div><div class="doan d5" style="flex:20"><b>20</b><span>Đoạn văn</span></div><div class="doan d6" style="flex:20"><b>20</b><span>Nói</span></div>
   </div>
-  <ul class="chu-giai-diem"><li><i class="d1"></i>Nghe 3</li><li><i class="d2"></i>Ngôn ngữ 1</li><li><i class="d3"></i>Đọc 3</li><li><i class="d4"></i>Viết câu 1</li><li><i class="d5"></i>Đoạn văn 2</li></ul>
-  <figcaption>Thang 10 điểm. Câu viết lại khác đáp án mẫu cũng do giáo viên quyết. Điểm chính thức chỉ có sau khi giáo viên duyệt.</figcaption>
+  <ul class="chu-giai-diem"><li><i class="d1"></i>Nghe 20</li><li><i class="d2"></i>Ngôn ngữ 10</li><li><i class="d3"></i>Đọc 20</li><li><i class="d4"></i>Viết câu 10</li><li><i class="d5"></i>Đoạn văn 20</li><li><i class="d6"></i>Nói 20 (thi riêng)</li></ul>
+  <figcaption>Thang 100 điểm: bài thi trên máy 80 điểm, phần Nói 20 điểm thi trực tiếp với giáo viên. Câu viết lại khác đáp án mẫu cũng do giáo viên quyết. Điểm chính thức chỉ có sau khi giáo viên duyệt.</figcaption>
 </figure>
 <h4>Phần Nghe</h4>
 <ul><li>Đeo tai nghe của phòng thi, chỉnh âm lượng trước khi bấm phát.</li><li><b>Mỗi bài nghe tối đa 2 lần.</b> Nhãn trên trình phát đếm giúp bạn ("Đã nghe 1/2 lần"). Tạm dừng rồi nghe tiếp không tính thêm lần. Nghe quá 2 lần là vượt quy chế và được ghi lại.</li><li>Không có tiếng: kiểm tra tai nghe và âm lượng, bấm <b>Thử tải lại</b> hoặc <b>Dùng trình phát mặc định</b>. Vẫn không được thì giơ tay báo giám thị.</li><li>Ô điền từ đã tắt tự sửa chính tả: gõ thế nào, máy chấm thế ấy, như nhau cho mọi thí sinh.</li></ul>
@@ -301,7 +291,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
 <p>Gõ <b>cả câu, bắt đầu bằng phần cho sẵn</b>. Chữ mờ "Bắt đầu: …" trong ô chỉ là gợi ý, bạn phải tự gõ. Ví dụ (tự soạn, không có trong đề):</p>
 <blockquote class="trich">I started learning English two years ago.<br>→ I have been …</blockquote>
 <p>Gõ cả câu: <b>I have been learning English for two years.</b> Câu khác đáp án mẫu không bị máy tự cho 0 điểm: giáo viên xem và quyết từng câu.</p>
-<h4>Viết Part 2 — Đoạn văn</h4>
+<h4>Viết Part 2 — Đoạn văn / viết thư</h4>
 <ul><li>Đọc kỹ chủ đề, các ý cần viết và <b>độ dài đề yêu cầu</b>.</li><li>Bấm vào ô viết là vào chế độ viết: màn hình gọn lại, vẫn thấy đồng hồ và <b>bộ đếm từ</b>. Nhãn của bộ đếm ("quá ngắn", "viết thêm", "đạt", "hơi dài") chỉ là gợi ý; luôn theo độ dài đề yêu cầu.</li><li>Mẹo: đúng chủ đề, đủ ý; có mở bài, thân bài, kết bài; dùng từ nối (and, but, because, so, first, then…); tránh lặp từ.</li></ul>
 </section>
 <section class="chuong" id="m5"><h2>5. Máy hỏng, mất mạng</h2>
@@ -318,28 +308,28 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacin
 <ul><li><b>Đồng hồ tính từ lúc bạn vào thi:</b> đổi máy hay mất mạng, đồng hồ không chạy lại từ đầu.</li></ul>
 </section>
 <section class="chuong" id="m6"><h2>6. Nộp bài</h2>
-<ol><li>Làm xong, bấm <b>Nộp bài</b>. Hộp xác nhận cho biết còn câu nào chưa làm; bấm số câu để quay lại.</li><li>Bấm <b>Nộp bài</b> lần nữa để xác nhận, hoặc <b>Làm tiếp</b>. <b>Nộp rồi không làm tiếp được.</b></li><li><b>Hết giờ, bài tự nộp.</b> Giữ nguyên màn hình tới khi thấy <b>"Đã nộp bài thành công"</b>.</li><li>Ngồi tại chỗ, chờ giám thị hướng dẫn rời phòng và nhận lại đồ.</li></ol>
+<ol><li>Làm xong, bấm <b>Nộp bài</b>. Hộp xác nhận cho biết còn câu nào chưa làm; bấm số câu để quay lại.</li><li>Bấm <b>Nộp bài</b> lần nữa để xác nhận, hoặc <b>Làm tiếp</b>. <b>Nộp rồi không làm tiếp được.</b></li><li><b>Hết giờ, bài tự nộp.</b> Giữ nguyên màn hình tới khi thấy <b>"Đã nộp bài thành công"</b>.</li><li>Ngồi tại chỗ, chờ giám thị hướng dẫn.</li></ol>
 <p><b>Màn "Đã nộp bài thành công":</b></p>
-<ul><li>Hiện <b>điểm sơ bộ</b> phần máy chấm, tối đa 8 điểm (Nghe 3 · Ngôn ngữ 1 · Đọc 3 · Viết câu 1). Câu viết lại đang chờ giáo viên xem có thể làm điểm này thay đổi.</li><li>Bài viết đoạn văn hiện "đang chờ giáo viên duyệt".</li><li><b>Gõ sai email?</b> Bấm <b>Sửa email</b>, gõ lại, bấm <b>Lưu</b> ngay tại màn này. Đã rời màn này thì báo giám thị.</li></ul>
+<ul><li>Hiện <b>điểm sơ bộ</b> phần máy chấm, tối đa 60 điểm.</li><li>Bài viết đoạn văn hiện "đang chờ giáo viên duyệt".</li><li><b>Gõ sai email?</b> Bấm <b>Sửa email</b>, gõ lại, bấm <b>Lưu</b> ngay tại màn này. Đã rời màn này thì báo giám thị.</li></ul>
 </section>
 <section class="chuong" id="m7"><h2>7. Nhận điểm và phúc khảo</h2>
 <figure class="hinh">
   <ol class="hanh-trinh moc-thoi-gian">
-    <li class=""><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v5.5h14V14"/></svg></span><b>Nộp bài</b><span class="khi">Thấy ngay điểm sơ bộ, tối đa 8</span></li>
+    <li class=""><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v5.5h14V14"/></svg></span><b>Nộp bài</b><span class="khi">Thấy ngay điểm sơ bộ, tối đa 60</span></li>
     <li class="gv"><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.2"/><path d="M3 20c.8-3.5 3.2-5.6 6-5.6s5.2 2.1 6 5.6"/><path d="m15 10 2 2 4-4.5"/></svg></span><b>Giáo viên duyệt</b><span class="khi">Thường trong 1–3 ngày</span></li>
-    <li class=""><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg></span><b>Email điểm chính thức</b><span class="khi">Thang 10, kèm nhận xét bài viết</span></li>
+    <li class=""><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg></span><b>Email điểm chính thức</b><span class="khi">Tối đa 80, kèm nhận xét bài viết</span></li>
     <li class=""><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><b>Phúc khảo nếu cần</b><span class="khi">Bấm nút trong thư, trong 30 ngày</span></li>
     <li class="gv"><span class="vong"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.2"/><path d="M3 20c.8-3.5 3.2-5.6 6-5.6s5.2 2.1 6 5.6"/><path d="m15 10 2 2 4-4.5"/></svg></span><b>Giáo viên khác xem lại</b><span class="khi">Điều chỉnh thì có thư đính chính</span></li>
   </ol>
   <figcaption>Từ lúc nộp bài đến khi có điểm chính thức.</figcaption>
 </figure>
-<ul><li><b>Điểm chính thức</b> trên thang 10 gửi qua email <b>sau khi giáo viên duyệt bài</b>, không phải ngay lúc nộp. Tiêu đề thư có chữ <b>"Kết quả bài thi"</b>. Kiểm cả mục <b>Thư rác (Spam)</b> và tab <b>Quảng cáo</b> của Gmail.</li><li>Thư gồm điểm từng phần, nhận xét bài viết và nút <b>Yêu cầu phúc khảo bài thi</b>. Thư không kèm đáp án từng câu.</li><li><b>Phúc khảo:</b> bấm nút trong thư (hiệu lực <b>30 ngày</b>) → ghi lý do nếu muốn → <b>Gửi yêu cầu phúc khảo</b>. Trang báo đã ghi nhận kèm <b>mã đơn PK-…</b>, hãy ghi lại mã này. Một giáo viên khác xem lại bài; điểm được điều chỉnh thì bạn nhận thư đính chính.</li></ul>
+<ul><li><b>Điểm chính thức</b> bài thi trên máy (tối đa 80) gửi qua email <b>sau khi giáo viên duyệt bài</b>, không phải ngay lúc nộp. Tiêu đề thư có chữ <b>"Kết quả bài thi"</b>. Kiểm cả mục <b>Thư rác (Spam)</b> và tab <b>Quảng cáo</b> của Gmail.</li><li>Thư gồm điểm từng phần, nhận xét bài viết và nút <b>Yêu cầu phúc khảo bài thi</b>. Thư không kèm đáp án từng câu.</li><li><b>Phúc khảo:</b> bấm nút trong thư (hiệu lực <b>30 ngày</b>) → ghi lý do nếu muốn → <b>Gửi yêu cầu phúc khảo</b>. Trang báo đã ghi nhận kèm <b>mã đơn PK-…</b>, hãy ghi lại mã này. Một giáo viên khác xem lại bài; điểm được điều chỉnh thì bạn nhận thư đính chính.</li></ul>
 </section>
 <section class="chuong" id="m8"><h2>8. Quy định phòng thi (tóm tắt)</h2>
 <ol><li>Đến trước giờ thi 30 phút, mang giấy tờ có ảnh.</li><li>Không mang điện thoại, đồng hồ thông minh, tai nghe riêng, tài liệu vào chỗ ngồi.</li><li>Ngồi đúng máy; không tắt máy, không thoát trang thi.</li><li>Giữ kín mã dự thi; kiểm tra đúng họ tên khi vào thi.</li><li>Mỗi bài nghe tối đa 2 lần.</li><li>Không trao đổi, không nhìn bài người khác. Có thắc mắc thì giơ tay; giám thị không giải thích nội dung đề.</li><li>Mọi thao tác đều được ghi nhận; vi phạm xử lý theo quy chế của Trung tâm.</li><li>Hết giờ bài tự nộp; nộp rồi không làm tiếp được.</li></ol>
 </section>
 <section class="chuong" id="m9"><h2>9. Câu hỏi thường gặp</h2>
-<ol><li><b>Trang báo lỗi khi gõ mã?</b> "Không tìm thấy mã dự thi này": soát lại 6 ký tự trên phiếu. "Mã dự thi này đã nộp bài": bài đã nộp, không vào lại được. "Đã bị hủy": báo giám thị. "Nhập mã quá nhiều lần": đợi 1 phút rồi thử lại.</li><li><b>Sao điểm trên màn hình khác điểm trong thư?</b> Màn hình chỉ có phần máy chấm (tối đa 8), là điểm sơ bộ. Thư là điểm chính thức trên thang 10, có thêm bài viết và các câu viết lại giáo viên đã quyết.</li><li><b>Chưa nhận được thư?</b> Thư chỉ gửi sau khi giáo viên duyệt. Kiểm Thư rác và tab Quảng cáo; vẫn không có thì liên hệ Trung tâm Ngoại ngữ.</li><li><b>Bài viết có dùng AI chấm không?</b> AI chỉ gợi ý điểm; <b>điểm cuối cùng do giáo viên quyết</b>. Bạn hoặc phụ huynh không đồng ý dùng AI thì chọn "không đồng ý" khi vào thi (nếu trang có hỏi) hoặc báo Trung tâm <b>trước kỳ thi</b> để bài viết được chấm tay. Dữ liệu thí sinh được xóa hoặc ẩn danh theo Luật Bảo vệ dữ liệu cá nhân khi có yêu cầu.</li></ol>
+<ol><li><b>Trang báo lỗi khi gõ mã?</b> "Không tìm thấy mã dự thi này": soát lại 6 ký tự của mã. "Mã dự thi này đã nộp bài": bài đã nộp, không vào lại được. "Đã bị hủy": báo giám thị. "Nhập mã quá nhiều lần": đợi 1 phút rồi thử lại.</li><li><b>Sao điểm trên màn hình khác điểm trong thư?</b> Màn hình chỉ có phần máy chấm (tối đa 60), là điểm sơ bộ. Thư là điểm chính thức bài thi trên máy (tối đa 80), có thêm bài viết và các câu viết lại giáo viên đã quyết. Phần Nói thi riêng với giáo viên.</li><li><b>Chưa nhận được thư?</b> Thư chỉ gửi sau khi giáo viên duyệt. Kiểm Thư rác và tab Quảng cáo; vẫn không có thì liên hệ Trung tâm Ngoại ngữ.</li><li><b>Bài viết có dùng AI chấm không?</b> AI chỉ gợi ý điểm; <b>điểm cuối cùng do giáo viên quyết</b>. Dữ liệu thí sinh được xóa hoặc ẩn danh theo Luật Bảo vệ dữ liệu cá nhân khi có yêu cầu.</li></ol>
 <blockquote class="trich"><b>Gặp bất kỳ sự cố nào trong giờ thi: giơ tay báo giám thị.</b> Đó luôn là cách xử lý đúng nhất.</blockquote>
 </section>
   <button type="button" class="nut-in" onclick="window.print()">In hướng dẫn này</button>

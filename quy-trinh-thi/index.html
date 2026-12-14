@@ -541,7 +541,7 @@ button{font-family:inherit}
         <details><summary>Thí sinh hoặc phụ huynh không muốn bài viết được gửi cho AI?</summary>
           <p>Thí sinh tự chọn “Không đồng ý” ngay trên trang thi trước khi nhận đề, hoặc báo điều phối viên trước kỳ thi. Khi đó bài viết không được gửi cho AI ở bất kỳ bước nào và giáo viên chấm tay. Thí sinh vẫn được thi và chấm đầy đủ như mọi người.</p></details>
         <details><summary>Bao lâu thì thí sinh có điểm?</summary>
-          <p>Điểm sơ bộ phần máy chấm (tối đa 8 trên 10) hiện ngay khi nộp bài. Điểm chính thức trên thang 10, gồm cả bài viết, gửi qua email sau khi giáo viên duyệt và Trưởng ban đồng ý công bố, thường trong 1–3 ngày.</p></details>
+          <p>Điểm sơ bộ phần máy chấm (tối đa 60) hiện ngay khi nộp bài. Điểm chính thức bài thi trên máy (tối đa 80; phần Nói 20 điểm thi riêng với giáo viên), gồm cả bài viết, gửi qua email sau khi giáo viên duyệt và Trưởng ban đồng ý công bố, thường trong 1–3 ngày.</p></details>
         <details><summary>Cần bao nhiêu người để tổ chức?</summary>
           <p>Kỳ thi 10 phòng (200–300 thí sinh) cần 13–14 người có mặt ngày thi: 10 giám thị (mỗi phòng một), 1 giám thị dự phòng, 1 điều phối viên, 1–2 kỹ thuật viên. Sau ngày thi, 2–3 giáo viên duyệt bài trong 1–2 ngày, có thể chính là các giám thị. Lãnh đạo không phải trực; nhóm hỗ trợ hệ thống trực từ xa. Kỳ thi một phòng chỉ cần 2 người tại phòng.</p></details>
         <details><summary>Trung tâm cần chuẩn bị thiết bị gì?</summary>
@@ -839,11 +839,11 @@ const BUOC = [
     yen:'Hết giờ, hệ thống tự thu bài, kể cả khi máy của thí sinh đã tắt.',
     so:'Đã kiểm tra với 150 thí sinh vào thi cùng lúc: không mất bài nào.' },
   { pha:2, ngan:'Chấm trắc nghiệm', tieu:'Nộp bài là có điểm sơ bộ ngay', vai:['ts','ht'], khi:'Vài giây sau khi nộp',
-    noi:'Máy chấm ngay phần trắc nghiệm và điền từ, tối đa 8 trên 10 điểm: Nghe 3, Ngôn ngữ 1, Đọc 3, Viết lại câu 1. Máy hiểu cách viết đúng: chữ hoa hay chữ thường, “37” hay “thirty-seven”, “It’s” hay “It is” đều được tính.',
+    noi:'Máy chấm ngay phần trắc nghiệm và điền từ, tối đa 60 điểm: Nghe 20, Ngôn ngữ 10, Đọc 20, Viết lại câu 10. Máy hiểu cách viết đúng: chữ hoa hay chữ thường, “37” hay “thirty-seven”, “It’s” hay “It is” đều được tính.',
     yen:'Câu viết lại khác đáp án mẫu không bị máy cho 0 ngay mà chuyển giáo viên quyết từng câu.',
     so:'Kiểm tra hơn 400.000 câu trả lời sai mô phỏng: không câu nào được chấm đúng.' },
   { pha:2, ngan:'AI chấm bài viết', tieu:'AI đề xuất điểm bài viết', vai:['ai','ht'], khi:'Ngay sau ca, thường xong trong ngày',
-    noi:'Đoạn văn (2 điểm) được AI chấm theo bốn tiêu chí của thang chấm: hoàn thành yêu cầu, mạch lạc, từ vựng, ngữ pháp. Mỗi lỗi AI nêu đều chỉ đúng chỗ trong bài để giáo viên kiểm tra lại. Kết quả được hệ thống soát lại trước khi tới tay giáo viên.',
+    noi:'Đoạn văn (20 điểm) được AI chấm theo bốn tiêu chí của thang chấm: hoàn thành yêu cầu, mạch lạc, từ vựng, ngữ pháp. Mỗi lỗi AI nêu đều chỉ đúng chỗ trong bài để giáo viên kiểm tra lại. Kết quả được hệ thống soát lại trước khi tới tay giáo viên.',
     yen:'AI không biết thí sinh là ai, chỉ nhận đề và bài viết. Bài có dấu hiệu bất thường được đánh dấu để giáo viên đọc kỹ. Điểm của AI chỉ là đề xuất.' },
   { pha:2, ngan:'Giáo viên duyệt', tieu:'Giáo viên duyệt và quyết định điểm cuối cùng', vai:['gv'], khi:'1–3 ngày sau ca',
     noi:'Ở các kỳ thi đầu, thầy cô chấm tay bài viết trên bản in trước, chưa xem điểm AI. Sau đó mở từng bài trên hệ thống: bài viết, đề xuất của AI, các ghi chú cần lưu ý và những câu viết lại đang chờ quyết. Giáo viên sửa điểm, thêm nhận xét rồi bấm Duyệt. Các kỳ sau, khi AI đã được kiểm chứng, giáo viên đọc kỹ bài được đánh dấu và duyệt nhanh bài ổn, giờ chấm giảm mạnh.',
